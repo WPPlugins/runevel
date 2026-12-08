@@ -311,7 +311,117 @@ final class Runevel_SEO_Content_Model
         return $alternatives;
     }
 
-    private static function phrase_counts(array $blocks, array $p, string $locale, bool $available, ?array $alternatives = null): array
+    /** Japanese word forms may contain a different number of dictionary segments. */
+    private static function japanese_tokens(string $text): array
+    {
+        $tokens = array();
+        $adjacent = array();
+        $end = -1;
+        foreach (self::word_spans($text, 'ja') as $start => $word) {
+            $tokens[] = self::fold($word);
+            $adjacent[] = $start === $end;
+            $end = $start + strlen($word);
+        }
+        return array($tokens, $adjacent);
+    }
+
+    private static function japanese_patterns(array $phrase, Runevel_SEO_Content_Lexicon $dictionary): array
+    {
+        $patterns = array();
+        foreach (array_merge(array($phrase['phrase']), $phrase['variants'] ?? array()) as $variant) {
+            [$words, $adjacent] = self::japanese_tokens($variant);
+            $words = array_map(static fn($word) => self::lemma($word, 'ja'), $words);
+            $slots = array();
+            $has_forms = false;
+            for ($start = 0; isset($words[$start]); $start = $last + 1) {
+                $last = $start;
+                $surface = $words[$start];
+                $head = $surface;
+                $forms = array();
+                $candidate = '';
+                for ($i = $start; isset($words[$i]) && ($i === $start || $adjacent[$i]); ++$i) {
+                    $candidate .= $words[$i];
+                    if (strlen($candidate) > 96) { break; }
+                    [$lemma, $family] = $dictionary->family($candidate);
+                    if ($family || $dictionary->is_ambiguous($candidate)) {
+                        $last = $i;
+                        $surface = $candidate;
+                        $head = $lemma;
+                        $forms = $family;
+                    }
+                }
+                if (!$forms) {
+                    for ($i = $start; $i <= $last; ++$i) { $slots[] = $words[$i]; }
+                    continue;
+                }
+                $has_forms = true;
+                $forms[] = $surface;
+                $accepted = array_fill_keys($forms, true);
+                $spellings = $accepted + array_fill_keys($dictionary->japanese_exclusions($head), false);
+                $prefixes = array();
+                $max_length = 0;
+                foreach ($spellings as $form => $allowed) {
+                    if ($allowed) { $prefixes[substr($form, 0, 3)] = true; }
+                    $max_length = max($max_length, strlen($form));
+                }
+                $slots[] = array($spellings, $prefixes, $max_length);
+            }
+            if ($has_forms) { $patterns[] = $slots; }
+        }
+        return $patterns;
+    }
+
+    private static function japanese_match(array $patterns, array $tokens, array $adjacent, int $start): bool
+    {
+        foreach ($patterns as $slots) {
+            // Different forms can consume different numbers of tokens at the same slot.
+            $positions = array($start => true);
+            foreach ($slots as $slot) {
+                $next = array();
+                foreach ($positions as $position => $_) {
+                    $word = $tokens[$position] ?? '';
+                    if (is_string($slot)) {
+                        if ($word === $slot) { $next[$position + 1] = true; }
+                        continue;
+                    }
+                    [$spellings, $prefixes, $max_length] = $slot;
+                    if (!isset($prefixes[substr($word, 0, 3)])) { continue; }
+                    $candidate = '';
+                    $ends = array();
+                    for ($i = $position; isset($tokens[$i]) && ($i === $position || $adjacent[$i]); ++$i) {
+                        $candidate .= $tokens[$i];
+                        if (strlen($candidate) > $max_length) { break; }
+                        if (!isset($spellings[$candidate])) { continue; }
+                        if ($spellings[$candidate]) {
+                            $ends[$i + 1] = true;
+                        } else {
+                            $ends = array();
+                        }
+                    }
+                    $next += $ends;
+                }
+                if (!$next) { continue 2; }
+                $positions = $next;
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private static function matches_alternatives(array $alternatives, array $lemmas, int $start): bool
+    {
+        foreach ($alternatives as $terms) {
+            if (!isset($lemmas[$start + count($terms) - 1])) { continue; }
+            foreach ($terms as $position => $accepted) {
+                if (!isset($accepted[$lemmas[$start + $position]])) { continue 2; }
+            }
+            return true;
+        }
+        return false;
+    }
+
+    private static function phrase_counts(array $blocks, array $p, string $locale, bool $available,
+        ?array $alternatives = null, array $japanese = array()): array
     {
         $phrase = self::words($p['phrase'], $locale);
         $counts = array('phrase' => $p['phrase'], 'exact_matches' => $available ? 0 : null,
@@ -325,18 +435,19 @@ final class Runevel_SEO_Content_Model
                 $runs = array_merge(...array_map(static fn($run) => preg_split('/[。！？!?]+/u', $run, -1, PREG_SPLIT_NO_EMPTY) ?: array(), $runs));
             }
             foreach ($runs as $run) {
-                $tokens = self::words($run, $locale); $lemmas = array_map(static fn($w) => self::lemma($w, $locale), $tokens);
+                if ($japanese) {
+                    [$tokens, $adjacent] = self::japanese_tokens($run);
+                } else {
+                    $tokens = self::words($run, $locale);
+                }
+                $lemmas = array_map(static fn($w) => self::lemma($w, $locale), $tokens);
                 for ($i = 0; $i < count($tokens); ++$i) {
                     $exact = $phrase !== array() && array_slice($tokens, $i, count($phrase)) === $phrase;
                     if ($exact) { ++$counts['exact_matches']; }
-                    foreach ($alternatives as $terms) {
-                        if (!isset($lemmas[$i + count($terms) - 1])) { continue; }
-                        foreach ($terms as $position => $accepted) {
-                            if (!isset($accepted[$lemmas[$i + $position]])) { continue 2; }
-                        }
+                    if (self::matches_alternatives($alternatives, $lemmas, $i)
+                        || ($japanese && self::japanese_match($japanese, $lemmas, $adjacent, $i))) {
                         ++$counts['normalized_matches'];
                         if (count($counts['matches']) + count($examples) < self::MAX_MATCH_EXAMPLES) { $examples[$word_base + $i] = $exact; }
-                        break;
                     }
                 }
                 $word_base += count($tokens);
@@ -663,7 +774,8 @@ final class Runevel_SEO_Content_Model
                     );
                     $words = array_map(static fn(string $word): string => str_replace('’', "'", $word), self::words($phrase['phrase']));
                     $profiles[$index] = array(
-                        'alternatives' => self::phrase_alternatives($phrase, $locale, $dictionary),
+                        'alternatives' => self::phrase_alternatives($phrase, $locale, $locale === 'ja' ? null : $dictionary),
+                        'japanese' => $locale === 'ja' ? self::japanese_patterns($phrase, $dictionary) : array(),
                         'suggestions' => $dictionary->suggestions($words, $confirmed),
                     );
                 }
@@ -676,10 +788,12 @@ final class Runevel_SEO_Content_Model
         foreach ($phrases as $index => $p) {
             $available = $out['language_supported'] && $visible_verified;
             $profile = $profiles[$index] ?? null;
-            $counts = self::phrase_counts($main['blocks'], $p, $locale, $available, $profile['alternatives'] ?? null);
+            $counts = self::phrase_counts($main['blocks'], $p, $locale, $available,
+                $profile['alternatives'] ?? null, $profile['japanese'] ?? array());
             if ($profile !== null) { $counts['synonym_suggestions'] = $profile['suggestions']; }
             $out['source_phrases'][] = self::phrase_counts($original['blocks'], $p, $locale,
-                $out['language_supported'] && !preg_match('/<style\b|<link\b|\bclass\s*=/i', $source), $profile['alternatives'] ?? null);
+                $out['language_supported'] && !preg_match('/<style\b|<link\b|\bclass\s*=/i', $source),
+                $profile['alternatives'] ?? null, $profile['japanese'] ?? array());
             if ($available) {
                 if ($counts['normalized_matches'] === 0) { $finding('editorial_advice', 'seo.field.focus_phrase',
                     $main['blocks'][0]['locator'] ?? 'rendered:/body[1]', $main['blocks'][0]['text'] ?? '',
