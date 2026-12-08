@@ -84,6 +84,36 @@ final class Runevel_Organization_Public
     }
 
     /** Fields are escaped at this consumer boundary, never treated as imported HTML. */
+    private static function hour_text(string $state, string $opens, string $closes): string
+    {
+        if ($state === 'closed') { return Runevel_Copy::text('seo.organization.closed'); }
+        if ($state === 'all_day') { return Runevel_Copy::text('seo.organization.all_day'); }
+        return $opens . '-' . $closes;
+    }
+
+    private static function schema_times(string $state, string $opens, string $closes): array
+    {
+        return array('opens' => $state === 'open' ? $opens . ':00' : '00:00:00',
+            'closes' => $state === 'open' ? $closes . ':00' : ($state === 'all_day' ? '23:59:59' : '00:00:00'));
+    }
+
+    private static function display_periods(array $entity, bool $admin = false): array
+    {
+        $periods = $entity['special_hours'] ?? array();
+        if ($periods === array() || $admin) { return $periods; }
+        $today = current_datetime()->setTimezone(new DateTimeZone($entity['timezone']))->format('Y-m-d');
+        return array_values(array_filter($periods, static fn($period) => $period['through'] >= $today));
+    }
+
+    private static function calendar_date(string $value): string
+    {
+        // A calendar date has no wall time. Use UTC for formatting to avoid moving the date
+        // in zones that skipped a midnight or an entire local date.
+        $zone = new DateTimeZone('UTC');
+        $date = new DateTimeImmutable($value, $zone);
+        return '<time datetime="' . esc_attr($value) . '">' . esc_html(wp_date((string) get_option('date_format'), $date->getTimestamp(), $zone)) . '</time>';
+    }
+
     public static function card(array $entity, bool $admin = false): string
     {
         $html = '<article class="runevel-contact-card" data-runevel-entity="' . esc_attr($entity['id']) . '">'
@@ -134,16 +164,30 @@ final class Runevel_Organization_Public
             $rows = '';
             $by_day = array();
             foreach ($entity['hours'] as $row) {
-                $value = $row['state'] === 'closed' ? Runevel_Copy::text('seo.organization.closed')
-                    : ($row['state'] === 'all_day' ? Runevel_Copy::text('seo.organization.all_day') : $row['opens'] . '-' . $row['closes']);
-                $by_day[$row['day']][] = $value;
+                $by_day[$row['day']][] = self::hour_text($row['state'], $row['opens'], $row['closes']);
             }
             foreach ($by_day as $day => $intervals) {
                 $rows .= '<li>' . wp_kses_post(self::caption('seo.organization.day.' . strtolower($day))) . ': '
                     . esc_html(implode(', ', $intervals)) . '</li>';
             }
-            $html .= self::detail('seo.field.hours', '<ul>' . $rows . '</ul>')
-                . self::detail('seo.organization.timezone', esc_html($entity['timezone']), $admin);
+            $html .= self::detail('seo.field.hours', '<ul>' . $rows . '</ul>');
+        }
+        $periods = self::display_periods($entity, $admin);
+        if ($periods !== array()) {
+            $rows = '';
+            foreach ($periods as $period) {
+                $dates = self::calendar_date($period['from']);
+                if ($period['through'] !== $period['from']) { $dates .= ' – ' . self::calendar_date($period['through']); }
+                $hours = self::hour_text($period['state'], $period['opens'], $period['closes']);
+                if ($period['second_opens'] !== '') {
+                    $hours .= ', ' . self::hour_text('open', $period['second_opens'], $period['second_closes']);
+                }
+                $rows .= '<li>' . $dates . ': ' . esc_html($hours) . '</li>';
+            }
+            $html .= self::detail('seo.organization.special_hours', '<ul>' . $rows . '</ul>', $admin);
+        }
+        if ($entity['hours'] !== array() || $periods !== array()) {
+            $html .= self::detail('seo.organization.timezone', esc_html($entity['timezone']), $admin);
         }
         $html .= '</dl>';
         if ($entity['map_url'] !== '' && $entity['map_consent'] && Runevel_Organization_Model::map_embed($entity['map_url'])) {
@@ -238,11 +282,18 @@ final class Runevel_Organization_Public
                 $hid = $id($key) . '/hours/' . strtolower($row['day']);
                 if (isset($nodes[$hid])) { $hid .= '/2'; }
                 $node['openingHoursSpecification'][] = array('@id' => $hid);
-                $nodes[$hid] = array('@id' => $hid, '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'https://schema.org/' . $row['day'],
-                    'opens' => $row['state'] === 'open' ? $row['opens'] . ':00' : '00:00:00',
-                    'closes' => $row['state'] === 'open' ? $row['closes'] . ':00' : ($row['state'] === 'all_day' ? '23:59:59' : '00:00:00'));
+                $nodes[$hid] = array('@id' => $hid, '@type' => 'OpeningHoursSpecification', 'dayOfWeek' => 'https://schema.org/' . $row['day'])
+                    + self::schema_times($row['state'], $row['opens'], $row['closes']);
             }
-            if ($entity['hours'] !== array()) {
+            $periods = self::display_periods($entity);
+            foreach ($periods as $period) {
+                $date = array('@type' => 'OpeningHoursSpecification', 'validFrom' => $period['from'], 'validThrough' => $period['through']);
+                $node['specialOpeningHoursSpecification'][] = $date + self::schema_times($period['state'], $period['opens'], $period['closes']);
+                if ($period['second_opens'] !== '') {
+                    $node['specialOpeningHoursSpecification'][] = $date + self::schema_times('open', $period['second_opens'], $period['second_closes']);
+                }
+            }
+            if ($entity['hours'] !== array() || $periods !== array()) {
                 $pid = $id($key) . '/timezone'; $node['additionalProperty'][] = array('@id' => $pid);
                 $nodes[$pid] = array('@id' => $pid, '@type' => 'PropertyValue', 'name' => 'scheduleTimezone', 'value' => $entity['timezone']);
             }

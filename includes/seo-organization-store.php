@@ -33,6 +33,10 @@ final class Runevel_Organization_Store
             foreach ($entity['same_as'] as $url) { if (!is_string($url) || $url === '') { return false; } }
             foreach ($entity['posts'] as $post) { if (!is_int($post) || $post < 1) { return false; } }
             if (is_wp_error(Runevel_Organization_Model::hours($entity['hours'], $entity['timezone']))) { return false; }
+            if (array_key_exists('special_hours', $entity)
+                && is_wp_error(Runevel_Organization_Model::special_hours($entity['special_hours'], $entity['timezone'], $entity['kind']))) {
+                return false;
+            }
         }
         return true;
     }
@@ -56,6 +60,10 @@ final class Runevel_Organization_Store
                 }
             }
             foreach ($entity->hours as $row) { if (!$row instanceof stdClass) { return false; } }
+            if (property_exists($entity, 'special_hours')) {
+                if (!is_array($entity->special_hours)) { return false; }
+                foreach ($entity->special_hours as $period) { if (!$period instanceof stdClass) { return false; } }
+            }
         }
         return true;
     }
@@ -112,6 +120,11 @@ final class Runevel_Organization_Store
         $before = self::read(); $owner = Runevel_SEO_Owner::read();
         if (is_wp_error($before) || is_wp_error($owner)) { return is_wp_error($before) ? $before : $owner; }
         if ($before['version'] !== $version || $version > PHP_INT_MAX - 2) { return Runevel_Organization_Model::error('version', 'version', 409); }
+        // A form loaded before the date editor existed cannot clear the published exceptions.
+        if (!array_key_exists('special_hours', $candidate) && is_string($candidate['id'] ?? null)
+            && isset($before['entities'][$candidate['id']]['special_hours'])) {
+            $candidate['special_hours'] = $before['entities'][$candidate['id']]['special_hours'];
+        }
         $entity = Runevel_Organization_Model::validate($candidate, $before['entities']);
         if (is_wp_error($entity)) { return $entity; }
         $current = $before['entities'][$entity['id']] ?? array();

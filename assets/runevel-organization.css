@@ -19,6 +19,12 @@
 .runevel-organization-extra-hours { grid-column: 3 / -1; margin-bottom: .65rem; }
 .runevel-organization-extra-hours summary { cursor: pointer; }
 .runevel-organization-extra-hours > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.runevel-organization-special-period { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 .7rem; padding: .3rem 0 .7rem; border-bottom: 1px solid var(--runevel-border, #CBD5E1); }
+.runevel-organization-special-period > button { justify-self: start; align-self: end; }
+.runevel-organization-special-interval, .runevel-organization-special-interval > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.runevel-organization-special-interval > summary, .runevel-organization-special-interval > div { grid-column: 1 / -1; }
+.runevel-organization-special-interval > summary { cursor: pointer; }
+.runevel-organization-editor [data-special-hours-add] { margin-top: .65rem; }
 .runevel-organization-saved, .runevel-organization-compare > div { border: 1px solid var(--runevel-border, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; padding: 1rem; min-width: 0; }
 .runevel-organization-loading { border-left: 4px solid var(--runevel-brand, #1D4ED8); padding: .6rem; }
 .runevel-organization-editor input:focus-visible, .runevel-organization-editor select:focus-visible, .runevel-organization-editor textarea:focus-visible, .runevel-organization-editor button:focus-visible, .runevel-organization-editor a:focus-visible { outline: 2px solid var(--runevel-brand, #1D4ED8); outline-offset: 2px; }
@@ -67,4 +73,6 @@
     .runevel-organization-fields, .runevel-organization-list, .runevel-organization-compare { grid-template-columns: minmax(0, 1fr); }
     .runevel-organization-day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: .6rem 0; }
     .runevel-organization-day > label:nth-of-type(-n + 2), .runevel-organization-extra-hours { grid-column: 1 / -1; }
+    .runevel-organization-special-period { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .runevel-organization-special-interval { grid-column: 1 / -1; }
 }

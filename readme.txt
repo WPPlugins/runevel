@@ -4,7 +4,7 @@ Tags: seo, sitemap, structured data, redirects
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.1
-Stable tag: 1.4.96
+Stable tag: 1.4.97
 License: GPLv3
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
 
@@ -111,7 +111,7 @@ The adapted IANA Language Subtag Registry data is covered by the CC0 1.0 dedicat
 
 == Changelog ==
 
-= 1.4.96 =
+= 1.4.97 =
 * Use less memory when opening the admin area and activity log.
 
 = 1.4.23 =

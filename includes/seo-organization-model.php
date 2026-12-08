@@ -7,6 +7,8 @@ if (!defined('ABSPATH')) { exit; }
 final class Runevel_Organization_Model
 {
     public const HOURS_LIMIT = 14;
+    public const SPECIAL_HOURS_LIMIT = 16;
+    public const SPECIAL_HOURS_FIELDS = array('from', 'through', 'state', 'opens', 'closes', 'second_opens', 'second_closes');
     public const DAYS = array('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday');
     public const COORDINATE_LIMITS = array('latitude' => 90, 'longitude' => 180);
     public const AUTHOR_PROFILE_FIELDS = array('job_title', 'biography', 'topics');
@@ -137,29 +139,15 @@ final class Runevel_Organization_Model
                 || !is_string($row['opens'] ?? null) || !is_string($row['closes'] ?? null)) {
                 return self::error('hours', 'hours.' . $i);
             }
-            if ($row['state'] === 'open') {
-                // A close before opening is an explicitly entered overnight interval.
-                if (!preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $row['opens'])
-                    || !preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D', $row['closes'])
-                    || $row['opens'] === $row['closes']) { return self::error('hours', 'hours.' . $i); }
-            } elseif ($row['opens'] !== '' || $row['closes'] !== '') { return self::error('hours', 'hours.' . $i); }
+            if (!self::valid_clock($row['state'], $row['opens'], $row['closes'])) {
+                return self::error('hours', 'hours.' . $i);
+            }
             $day = $row['day'];
             $prior = $by_day[$day] ?? array();
             if ($prior !== array()) {
-                if (count($prior) === 2 || $prior[0]['state'] !== 'open' || $row['state'] !== 'open') {
-                    return self::error('hours', 'hours.' . $i);
-                }
-                $first = $prior[0];
-                $second = $row;
-                if ($first['opens'] > $second['opens']) {
-                    [$first, $second] = [$second, $first];
-                }
-                // Compare both intervals on their stated opening day. An overnight first interval
-                // occupies the rest of that day and therefore overlaps any later start on it.
-                if ($first['closes'] < $first['opens'] || $first['closes'] > $second['opens']) {
-                    return self::error('hours', 'hours.' . $i);
-                }
-                $by_day[$day] = array($first, $second);
+                $pair = count($prior) === 1 ? self::ordered_intervals($prior[0], $row) : null;
+                if ($pair === null) { return self::error('hours', 'hours.' . $i); }
+                $by_day[$day] = $pair;
             } else {
                 $by_day[$day] = array($row);
             }
@@ -171,9 +159,79 @@ final class Runevel_Organization_Model
         return $ordered;
     }
 
+    private static function valid_clock(string $state, string $opens, string $closes): bool
+    {
+        if ($state === 'closed' || $state === 'all_day') {
+            return $opens === '' && $closes === '';
+        }
+        // An explicitly entered close before opening belongs to the next day.
+        $pattern = '/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/D';
+        return $state === 'open' && $opens !== $closes && preg_match($pattern, $opens) === 1 && preg_match($pattern, $closes) === 1;
+    }
+
+    private static function ordered_intervals(array $first, array $second): ?array
+    {
+        if ($first['state'] !== 'open' || $second['state'] !== 'open') { return null; }
+        if ($first['opens'] > $second['opens']) {
+            [$first, $second] = [$second, $first];
+        }
+        // An overnight first interval occupies the rest of its opening day.
+        return $first['closes'] >= $first['opens'] && $first['closes'] <= $second['opens']
+            ? array($first, $second) : null;
+    }
+
+    private static function valid_calendar_date(string $value): bool
+    {
+        return preg_match('/^\d{4}-\d{2}-\d{2}$/D', $value) === 1
+            && checkdate((int) substr($value, 5, 2), (int) substr($value, 8, 2), (int) substr($value, 0, 4));
+    }
+
+    public static function special_hours($periods, string $timezone, string $kind)
+    {
+        if ($periods === array()) { return $periods; }
+        if ($kind !== 'Location' || !is_array($periods) || !array_is_list($periods) || count($periods) > self::SPECIAL_HOURS_LIMIT) {
+            return self::error('hours', 'special_hours');
+        }
+        if (!in_array($timezone, timezone_identifiers_list(DateTimeZone::ALL_WITH_BC), true)) {
+            return self::error('hours', 'timezone');
+        }
+
+        $validated = array();
+        foreach ($periods as $i => $period) {
+            $field = 'special_hours.' . $i;
+            if (!is_array($period) || count($period) !== count(self::SPECIAL_HOURS_FIELDS)
+                || array_diff(self::SPECIAL_HOURS_FIELDS, array_keys($period))
+                || count(array_filter($period, 'is_string')) !== count($period)) {
+                return self::error('hours', $field);
+            }
+            $through = $period['through'] === '' ? $period['from'] : $period['through'];
+            if (!self::valid_calendar_date($period['from']) || !self::valid_calendar_date($through)
+                || $period['from'] > $through || !self::valid_clock($period['state'], $period['opens'], $period['closes'])) {
+                return self::error('hours', $field);
+            }
+            $period['through'] = $through;
+            if ($period['second_opens'] !== '' || $period['second_closes'] !== '') {
+                $second = array('state' => $period['state'], 'opens' => $period['second_opens'], 'closes' => $period['second_closes']);
+                if (!self::valid_clock('open', $second['opens'], $second['closes'])) { return self::error('hours', $field); }
+                $pair = self::ordered_intervals($period, $second);
+                if ($pair === null) { return self::error('hours', $field); }
+                $period['opens'] = $pair[0]['opens']; $period['closes'] = $pair[0]['closes'];
+                $period['second_opens'] = $pair[1]['opens']; $period['second_closes'] = $pair[1]['closes'];
+            }
+            $validated[] = $period;
+        }
+        usort($validated, static fn($a, $b) => $a['from'] <=> $b['from']);
+        $last_end = '';
+        foreach ($validated as $period) {
+            if ($period['from'] <= $last_end) { return self::error('hours', 'special_hours'); }
+            $last_end = $period['through'];
+        }
+        return $validated;
+    }
+
     public static function extra_fields(array $entity): array
     {
-        return array_diff(array_keys($entity), array_merge(self::FIELDS, array('geo', 'profile')));
+        return array_diff(array_keys($entity), array_merge(self::FIELDS, array('geo', 'profile', 'special_hours')));
     }
 
     private static function author_text_list($values): bool
@@ -278,6 +336,12 @@ final class Runevel_Organization_Model
         }
         $hours = self::hours($candidate['hours'], $candidate['timezone']);
         if (is_wp_error($hours)) { return $hours; }
+        if (array_key_exists('special_hours', $candidate)) {
+            $periods = self::special_hours($candidate['special_hours'], $candidate['timezone'], $candidate['kind']);
+            if (is_wp_error($periods)) { return $periods; }
+            if ($periods === array()) { unset($candidate['special_hours']); }
+            else { $candidate['special_hours'] = $periods; }
+        }
         if ($candidate['kind'] !== 'Location' && ($hours !== array() || $candidate['timezone'] !== '' || $candidate['map_url'] !== '')) {
             return self::error('field', 'kind');
         }

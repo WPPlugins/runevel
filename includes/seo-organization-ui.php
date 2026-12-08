@@ -195,6 +195,20 @@ final class Runevel_Organization_UI
                 }
             }
         }
+        if (is_array($input['special_hours'] ?? null)) {
+            $clean['special_hours'] = array();
+            foreach (array_slice($input['special_hours'], 0, Runevel_Organization_Model::SPECIAL_HOURS_LIMIT) as $period) {
+                if (!is_array($period)) { continue; }
+                $row = self::empty_period();
+                foreach ($row as $field => $default) {
+                    $value = self::scalar($period[$field] ?? null);
+                    $safe = $field === 'state' ? in_array($value, array('', 'open', 'closed', 'all_day'), true)
+                        : preg_match('/^[0-9:-]{0,10}$/D', $value) === 1;
+                    if ($safe) { $row[$field] = $value; }
+                }
+                $clean['special_hours'][] = $row;
+            }
+        }
         $clean['map_consent'] = in_array($input['map_consent'] ?? null, array('1', true), true);
         $posts = is_array($input['posts'] ?? null) ? array_slice($input['posts'], 0, 100) : array();
         foreach ($posts as $value) {
@@ -265,6 +279,28 @@ final class Runevel_Organization_UI
             array_push($hours, ...$rows);
         }
         $candidate['hours'] = $hours;
+        if (array_key_exists('special_hours_editor', $candidate)) {
+            if ($candidate['special_hours_editor'] !== '1') { return Runevel_Organization_Model::error('hours', 'special_hours'); }
+            unset($candidate['special_hours_editor']);
+            if (!array_key_exists('special_hours', $candidate)) { $candidate['special_hours'] = array(); }
+        }
+        if (array_key_exists('special_hours', $candidate)) {
+            $periods = $candidate['special_hours'];
+            if (!is_array($periods) || count($periods) > Runevel_Organization_Model::SPECIAL_HOURS_LIMIT) {
+                return Runevel_Organization_Model::error('hours', 'special_hours');
+            }
+            $candidate['special_hours'] = array();
+            foreach ($periods as $period) {
+                if (!is_array($period) || count($period) !== count(Runevel_Organization_Model::SPECIAL_HOURS_FIELDS)
+                    || array_diff(Runevel_Organization_Model::SPECIAL_HOURS_FIELDS, array_keys($period))
+                    || count(array_filter($period, 'is_string')) !== count($period)) {
+                    return Runevel_Organization_Model::error('hours', 'special_hours');
+                }
+                if (array_filter($period, static fn($value) => $value !== '') !== array()) {
+                    $candidate['special_hours'][] = $period;
+                }
+            }
+        }
         if (!in_array($candidate['map_consent'], array(false, '1'), true)) { return Runevel_Organization_Model::error('field', 'map_consent'); }
         $candidate['map_consent'] = $candidate['map_consent'] === '1';
         return $candidate;
@@ -373,17 +409,62 @@ final class Runevel_Organization_UI
             . '><span data-runevel-copy="' . esc_attr($key) . '">' . esc_html($text) . '</span></span>';
     }
 
-    private static function hour_fields(int $day, string $prefix, array $row): void
+    private static function hour_fields(string $name, string $prefix, array $row): void
     {
         foreach (array('opens', 'closes') as $key) {
             $slot = $prefix . $key;
             $copy = 'seo.organization.' . $key;
             echo '<label data-runevel-slot="' . esc_attr($slot) . '-field">' . wp_kses_post(self::caption($copy))
-                . '<input type="text" inputmode="numeric" maxlength="5" name="entity[hours][' . esc_attr((string) $day)
-                . '][' . esc_attr($slot) . ']" data-runevel-slot="' . esc_attr($slot) . '" data-runevel-copy-aria-label="' . esc_attr($copy)
+                . '<input type="text" inputmode="numeric" maxlength="5" name="' . esc_attr($name . '[' . $slot . ']')
+                . '" data-runevel-slot="' . esc_attr($slot) . '" data-runevel-copy-aria-label="' . esc_attr($copy)
                 . '" aria-label="' . esc_attr(Runevel_Copy::text($copy)) . '" data-runevel-copy-placeholder="seo.organization.hours_example" placeholder="'
-                . esc_attr(Runevel_Copy::text('seo.organization.hours_example')) . '" value="' . esc_attr($row[$key]) . '" data-organization-hour></label>';
+                . esc_attr(Runevel_Copy::text('seo.organization.hours_example')) . '" value="' . esc_attr($row[$slot] ?? $row[$key]) . '" data-organization-hour></label>';
         }
+    }
+
+    private static function empty_period(): array
+    {
+        return array_fill_keys(Runevel_Organization_Model::SPECIAL_HOURS_FIELDS, '');
+    }
+
+    private static function special_period(string $index, array $row): void
+    {
+        $prefix = 'entity[special_hours][' . $index . ']';
+        echo '<div class="runevel-organization-special-period" data-organization-hour-row data-special-hours-period>';
+        foreach (array('from', 'through') as $field) {
+            $label = 'seo.organization.special_' . $field;
+            echo '<label>' . wp_kses_post(self::caption($label)) . '<input type="date" name="'
+                . esc_attr($prefix . '[' . $field . ']') . '" value="' . esc_attr($row[$field]) . '"></label>';
+        }
+        echo '<label>' . wp_kses_post(self::caption('seo.organization.day_state')) . '<select name="'
+            . esc_attr($prefix . '[state]') . '" data-organization-hours-state>';
+        foreach (array('' => 'seo.organization.unspecified', 'open' => 'seo.organization.open',
+            'closed' => 'seo.organization.closed', 'all_day' => 'seo.organization.all_day') as $state => $label) {
+            echo '<option value="' . esc_attr($state) . '"' . selected($row['state'], $state, false) . ' data-runevel-copy="'
+                . esc_attr($label) . '">' . esc_html(Runevel_Copy::text($label)) . '</option>';
+        }
+        echo '</select></label><div class="runevel-organization-special-interval">';
+        self::hour_fields($prefix, '', $row);
+        echo '</div><details class="runevel-organization-special-interval"';
+        if ($row['second_opens'] !== '' || $row['second_closes'] !== '') { echo ' open'; }
+        echo '><summary>' . wp_kses_post(self::caption('seo.organization.second_interval')) . '</summary><div>';
+        self::hour_fields($prefix, 'second_', $row);
+        echo '</div></details><button type="button" class="button" data-special-hours-remove>'
+            . wp_kses_post(self::caption('seo.organization.special_remove')) . '</button></div>';
+    }
+
+    private static function special_hours_editor(array $periods): void
+    {
+        echo '<fieldset data-organization-location data-special-hours-editor><legend>'
+            . wp_kses_post(self::caption('seo.organization.special_hours')) . '</legend>'
+            . '<input type="hidden" name="entity[special_hours_editor]" value="1">'
+            . '<div data-special-hours-list data-next-index="' . esc_attr((string) count($periods)) . '">';
+        foreach ($periods as $i => $period) { self::special_period((string) $i, $period); }
+        echo '</div><template>';
+        self::special_period('__period__', self::empty_period());
+        echo '</template><button type="button" class="button" data-special-hours-add data-limit="'
+            . esc_attr((string) Runevel_Organization_Model::SPECIAL_HOURS_LIMIT) . '">'
+            . wp_kses_post(self::caption('seo.organization.special_add')) . '</button></fieldset>';
     }
 
     private static function field(string $name, string $key, $value, string $type = 'text', string $extra = '', string $slot = ''): void
@@ -405,7 +486,7 @@ final class Runevel_Organization_UI
             'address' => 'seo.field.address', 'organization' => 'seo.organization.organization', 'hours' => 'seo.field.hours',
             'posts' => 'seo.organization.author_posts', 'same_as' => 'seo.organization.same_as', 'aggregateRating' => 'seo.schema.property.aggregaterating',
             'confirmed' => 'seo.organization.facts_confirm', 'map_consent' => 'seo.organization.map_consent',
-            'geo' => 'seo.organization.geo', 'profile' => 'seo.field.author');
+            'geo' => 'seo.organization.geo', 'profile' => 'seo.field.author', 'special_hours' => 'seo.organization.special_hours');
         return $keys[$field] ?? (in_array($field, array('telephone', 'email', 'url', 'logo', 'timezone', 'map_url'), true)
             ? 'seo.organization.' . $field : '');
     }
@@ -428,6 +509,15 @@ final class Runevel_Organization_UI
         if (array_key_exists('profile', $candidate)
             && !Runevel_Organization_Model::valid_author_profile($candidate['profile'], $candidate['kind'])) { return false; }
         foreach ($candidate['posts'] as $id) { if (!is_int($id) || $id < 1) { return false; } }
+        if (array_key_exists('special_hours', $candidate)) {
+            if (!is_array($candidate['special_hours'])) { return false; }
+            foreach ($candidate['special_hours'] as $period) {
+                if (!is_array($period)) { return false; }
+                foreach (Runevel_Organization_Model::SPECIAL_HOURS_FIELDS as $field) {
+                    if (!is_string($period[$field] ?? null)) { return false; }
+                }
+            }
+        }
         foreach ($candidate['hours'] as $row) {
             if (!is_array($row)) { return false; }
             foreach (array('day', 'state', 'opens', 'closes') as $field) { if (!is_string($row[$field] ?? null)) { return false; } }
@@ -571,7 +661,7 @@ final class Runevel_Organization_UI
         foreach (Runevel_Organization_Model::DAYS as $i => $day) {
             $row = $by_day[$day][0] ?? array('state' => '', 'opens' => '', 'closes' => '');
             $extra = $by_day[$day][1] ?? array('opens' => '', 'closes' => '');
-            echo '<div class="runevel-organization-day" data-runevel-object-id="' . esc_attr((string) $day) . '"><label for="runevel-organization-day-' . esc_attr((string) $i) . '" data-runevel-slot="weekday-field">'
+            echo '<div class="runevel-organization-day" data-organization-hour-row data-runevel-object-id="' . esc_attr((string) $day) . '"><label for="runevel-organization-day-' . esc_attr((string) $i) . '" data-runevel-slot="weekday-field">'
                 . wp_kses_post(self::caption('seo.organization.weekday')) . '<output id="runevel-organization-day-' . esc_attr((string) $i)
                 . '" data-runevel-slot="weekday" data-runevel-copy-aria-label="seo.organization.weekday" aria-label="'
                 . esc_attr(Runevel_Copy::text('seo.organization.weekday')) . '">' . wp_kses_post(self::caption('seo.organization.day.' . strtolower($day))) . '</output></label>'
@@ -581,16 +671,18 @@ final class Runevel_Organization_UI
                 echo '<option value="' . esc_attr((string) $state) . '"' . selected(self::scalar($row['state']), $state, false) . ' data-runevel-copy="' . esc_attr($key) . '">' . esc_html(Runevel_Copy::text($key)) . '</option>';
             }
             echo '</select></label>';
-            self::hour_fields($i, '', $row);
+            $field_name = 'entity[hours][' . $i . ']';
+            self::hour_fields($field_name, '', $row);
             echo '<details class="runevel-organization-extra-hours"'
                 . ($extra['opens'] !== '' || $extra['closes'] !== '' ? ' open' : '') . '>'
                 . '<summary>' . wp_kses_post(self::caption('seo.organization.second_interval')) . '</summary>'
                 . '<div role="group" aria-label="' . esc_attr(Runevel_Copy::text('seo.organization.second_interval')) . '">';
-            self::hour_fields($i, 'second_', $extra);
+            self::hour_fields($field_name, 'second_', $extra);
             echo '</div></details></div>';
         }
         self::field('map_url', 'seo.organization.map_url', $entity['map_url'], 'url');
         echo '<label data-runevel-slot="map_consent-checkbox"><input type="checkbox" name="entity[map_consent]" value="1" data-runevel-slot="map_consent" data-runevel-copy-aria-label="seo.organization.map_consent" aria-label="' . esc_attr(Runevel_Copy::text('seo.organization.map_consent')) . '"' . checked($entity['map_consent'] === true, true, false) . '> ' . wp_kses_post(self::caption('seo.organization.map_consent')) . '</label></fieldset>';
+        self::special_hours_editor($entity['special_hours'] ?? array());
         echo '<fieldset data-organization-person data-runevel-slot="seo-field-author" data-runevel-copy-aria-label="seo.field.author" aria-label="' . esc_attr(Runevel_Copy::text('seo.field.author')) . '"><legend data-runevel-slot="seo-field-author-field">' . wp_kses_post(self::caption('seo.field.author')) . '</legend><p data-runevel-slot="author_help-help">' . wp_kses_post(self::caption('seo.organization.author_help')) . '</p>';
         $profile = $entity['profile'] ?? array('job_title' => '', 'biography' => '', 'topics' => array());
         echo '<label data-runevel-slot="author_job_title-field">' . wp_kses_post(self::caption('seo.organization.author_job_title'))

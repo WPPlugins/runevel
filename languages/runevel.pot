@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Runevel 1.4.96\n"
+"Project-Id-Version: Runevel 1.4.97\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -9014,6 +9014,26 @@ msgstr ""
 
 msgctxt "seo.organization.second_interval"
 msgid "Second opening interval"
+msgstr ""
+
+msgctxt "seo.organization.special_add"
+msgid "Add dates"
+msgstr ""
+
+msgctxt "seo.organization.special_from"
+msgid "Start date"
+msgstr ""
+
+msgctxt "seo.organization.special_hours"
+msgid "Special opening hours"
+msgstr ""
+
+msgctxt "seo.organization.special_remove"
+msgid "Remove period"
+msgstr ""
+
+msgctxt "seo.organization.special_through"
+msgid "End date, inclusive (optional)"
 msgstr ""
 
 msgctxt "seo.organization.telephone"

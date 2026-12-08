@@ -43,17 +43,44 @@
             }
             kind.addEventListener('change', updateKind);
             updateKind();
-            form.querySelectorAll('[data-organization-hours-state]').forEach(function (select) {
-                function updateHours() {
-                    var open = select.value === 'open';
-                    select.closest('.runevel-organization-day').querySelectorAll('[data-organization-hour]').forEach(function (input) {
-                        input.readOnly = !open;
-                        if (!open) { input.value = ''; }
-                    });
-                }
-                select.addEventListener('change', updateHours);
-                updateHours();
+            function updateHours(select) {
+                var open = select.value === 'open';
+                select.closest('[data-organization-hour-row]').querySelectorAll('[data-organization-hour]').forEach(function (input) {
+                    input.readOnly = !open;
+                    if (!open) { input.value = ''; }
+                });
+            }
+            form.querySelectorAll('[data-organization-hours-state]').forEach(updateHours);
+            form.addEventListener('change', function (event) {
+                if (event.target.matches('[data-organization-hours-state]')) { updateHours(event.target); }
             });
+            var special = form.querySelector('[data-special-hours-editor]');
+            if (special) {
+                var periods = special.querySelector('[data-special-hours-list]');
+                var add = special.querySelector('[data-special-hours-add]');
+                function updatePeriodLimit() { add.disabled = periods.children.length >= Number(add.dataset.limit); }
+                updatePeriodLimit();
+                add.addEventListener('click', function () {
+                    var row = special.querySelector('template').content.firstElementChild.cloneNode(true);
+                    var index = Number(periods.dataset.nextIndex);
+                    periods.dataset.nextIndex = String(index + 1);
+                    row.querySelectorAll('[name]').forEach(function (input) {
+                        input.name = input.name.replace('__period__', String(index));
+                    });
+                    periods.appendChild(row);
+                    updateHours(row.querySelector('[data-organization-hours-state]'));
+                    updatePeriodLimit();
+                    row.querySelector('input[type=date]').focus();
+                });
+                periods.addEventListener('click', function (event) {
+                    var remove = event.target.closest('[data-special-hours-remove]');
+                    if (remove) {
+                        remove.closest('[data-special-hours-period]').remove();
+                        updatePeriodLimit();
+                        add.focus();
+                    }
+                });
+            }
         }
         pane.querySelectorAll('.runevel-organization-form').forEach(function (form) {
             form.addEventListener('submit', function (event) {

@@ -451,6 +451,9 @@ final class Runevel_Schema_Graph
                 }
                 return true;
             }
+            if ($property === 'specialOpeningHoursSpecification' && array_key_exists('@type', $value)) {
+                return self::dated_opening_hours($value, $path, $references);
+            }
             if (array_keys($value) === array('@id') && is_string($value['@id'])
                 && self::http_iri($value['@id'])) {
                 $references[] = array('id' => $value['@id'], 'field' => $path,
@@ -529,6 +532,22 @@ final class Runevel_Schema_Graph
             }
         }
         return true;
+    }
+
+    /** A dated period can be embedded in the place without using a slot in the main graph. */
+    private static function dated_opening_hours(array $value, string $path, array &$references)
+    {
+        $fields = array('validFrom', 'validThrough', 'opens', 'closes');
+        if (($value['@type'] ?? null) !== 'OpeningHoursSpecification' || count($value) !== count($fields) + 1
+            || array_diff($fields, array_keys($value))) {
+            return self::error('value', $path);
+        }
+        foreach ($fields as $field) {
+            if (!is_string($value[$field])) { return self::error('value', $path . '.' . $field); }
+            $result = self::property_value($field, $value[$field], $path . '.' . $field, $references);
+            if (is_wp_error($result)) { return $result; }
+        }
+        return $value['validFrom'] <= $value['validThrough'] ? true : self::error('date', $path);
     }
 
     private static function custom_value(string $property, $value, string $path)
