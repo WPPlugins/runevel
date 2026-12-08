@@ -2314,6 +2314,8 @@ final class Runevel_Copy_Gettext
             'seo.organization.longitude' => _x('Longitude', 'seo.organization.longitude', 'runevel'),
             'seo.organization.map_consent' => _x('I allow an external map to load for the selected address.', 'seo.organization.map_consent', 'runevel'),
             'seo.organization.map_url' => _x('External map URL', 'seo.organization.map_url', 'runevel'),
+            'seo.organization.next_opening' => _x('Opens', 'seo.organization.next_opening', 'runevel'),
+            'seo.organization.next_opening_shortcode' => _x('Contact card with next opening time', 'seo.organization.next_opening_shortcode', 'runevel'),
             'seo.organization.open' => _x('Scheduled opening', 'seo.organization.open', 'runevel'),
             'seo.organization.open_now' => _x('Open now', 'seo.organization.open_now', 'runevel'),
             'seo.organization.opens' => _x('Opening time', 'seo.organization.opens', 'runevel'),

@@ -44730,6 +44730,40 @@
       "pt_BR": "Digite as horas no formato HH:MM e no fuso do horário de funcionamento. Selecione “Fechado neste dia” em dias sem expediente ou “Aberto 24 horas” para atendimento contínuo.",
       "hi_IN": "अनुसूची के समय क्षेत्र का उपयोग करके एच. एच.: एम. एम. प्रारूप में समय दर्ज करें। बंद दिन के लिए \"इस दिन बंद\" या पूरे दिन के उद्घाटन के लिए \"24 घंटे खोलें\" का चयन करें।"
     },
+    "seo.organization.next_opening": {
+      "ru_RU": "Откроется",
+      "en_US": "Opens",
+      "en_GB": "Opens",
+      "group": "seo",
+      "kind": "text",
+      "params": [],
+      "zh_CN": "下次营业",
+      "ja": "次の開店",
+      "ko_KR": "다음 영업 시작",
+      "es_ES": "Abre",
+      "es_MX": "Abre",
+      "de_DE": "Öffnet",
+      "fr_FR": "Ouvre",
+      "pt_BR": "Abre",
+      "hi_IN": "खुलेगा"
+    },
+    "seo.organization.next_opening_shortcode": {
+      "ru_RU": "Карточка со временем следующего открытия",
+      "en_US": "Contact card with next opening time",
+      "en_GB": "Contact card with next opening time",
+      "group": "seo",
+      "kind": "text",
+      "params": [],
+      "zh_CN": "显示下次营业时间的联系卡片",
+      "ja": "次の開店時刻付きの連絡先カード",
+      "ko_KR": "다음 영업 시작 시간이 표시되는 연락처 카드",
+      "es_ES": "Ficha de contacto con la próxima apertura",
+      "es_MX": "Ficha de contacto con la próxima apertura",
+      "de_DE": "Kontaktkarte mit nächster Öffnungszeit",
+      "fr_FR": "Fiche de contact avec la prochaine ouverture",
+      "pt_BR": "Cartão de contato com o próximo horário de abertura",
+      "hi_IN": "अगले खुलने के समय वाला संपर्क कार्ड"
+    },
     "seo.organization.open_now": {
       "ru_RU": "Сейчас открыто",
       "en_US": "Open now",
@@ -58947,7 +58981,7 @@
       "params": []
     }
   },
-  "message_count": 3430,
+  "message_count": 3432,
   "placements": [
     {
       "screen": "settings",
@@ -148040,6 +148074,8 @@
     "seo.organization.person_name",
     "seo.organization.same_as",
     "seo.organization.second_interval",
+    "seo.organization.next_opening",
+    "seo.organization.next_opening_shortcode",
     "seo.organization.open_now",
     "seo.organization.closed_now",
     "seo.organization.status_shortcode",

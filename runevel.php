@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Runevel
  * Description: Site checks, SEO settings and suggestions for improving pages.
- * Version: 1.4.98
+ * Version: 1.4.99
  * Requires at least: 6.6
  * Requires PHP: 8.1
  * Author: Runevel
@@ -29,8 +29,8 @@ add_action('plugins_loaded',static function(){
 
 Runevel_Shared_Bootstrap::register(array(
     'edition' => 'community',
-    'version' => '1.4.98',
-    'shared_version' => '1.4.98',
+    'version' => '1.4.99',
+    'shared_version' => '1.4.99',
     'runtime_symbols' => 'runevel',
     'file' => __FILE__,
     'dir' => plugin_dir_path(__FILE__),
@@ -52,7 +52,7 @@ if (!function_exists('runevel_activate')) {
             $owned = in_array($header['name'], array('Navira', 'Navira - Навира', 'Навира', 'Runevel'), true)
                 && strlen($header['version']) <= 64
                 && preg_match('/^[0-9]+(?:\.[0-9]+){1,3}(?:[-+][0-9A-Za-z.-]+)?$/D', $header['version']) === 1
-                && version_compare($header['version'], '1.4.98', '<=');
+                && version_compare($header['version'], '1.4.99', '<=');
             if ($owned) {
                 // Core writes activation after this hook; replace the legacy entry in that same option write.
                 $filter = $network_wide ? 'pre_update_site_option_active_sitewide_plugins' : 'pre_update_option_active_plugins';

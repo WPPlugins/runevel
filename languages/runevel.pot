@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Runevel 1.4.98\n"
+"Project-Id-Version: Runevel 1.4.99\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -8990,6 +8990,14 @@ msgstr ""
 
 msgctxt "seo.organization.map_url"
 msgid "External map URL"
+msgstr ""
+
+msgctxt "seo.organization.next_opening"
+msgid "Opens"
+msgstr ""
+
+msgctxt "seo.organization.next_opening_shortcode"
+msgid "Contact card with next opening time"
 msgstr ""
 
 msgctxt "seo.organization.open"

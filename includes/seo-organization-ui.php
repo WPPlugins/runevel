@@ -762,6 +762,8 @@ final class Runevel_Organization_UI
         if ($entity['kind'] === 'Location' && $entity['id'] !== '' && ($entity['hours'] !== array() || !empty($entity['special_hours']))) {
             echo '<p>' . wp_kses_post(self::caption('seo.organization.status_shortcode')) . ' <code>'
                 . esc_html(substr($shortcode, 0, -1) . ' show_status="yes"]') . '</code></p>';
+            echo '<p>' . wp_kses_post(self::caption('seo.organization.next_opening_shortcode')) . ' <code>'
+                . esc_html(substr($shortcode, 0, -1) . ' show_status="next"]') . '</code></p>';
         }
         echo '</section>';
     }
