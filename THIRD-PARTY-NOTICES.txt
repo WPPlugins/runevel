@@ -1,0 +1,46 @@
+# Уведомление о сторонних компонентах и лицензиях
+
+Код Runevel Community и Pro распространяется на условиях GNU GPL version 3. Полный неизменённый текст лицензии включён в LICENSE.txt. Происхождение собственной базы Runevel подтверждено владельцем; требования атрибуции и лицензирования сторонних компонентов сохраняются.
+
+## Schema.org vocabulary - производная таблица, CC-BY-SA-4.0
+
+В assets/schema-vocabulary.json поставляется адаптация Schema.org 30.1: имена классов, properties, domain/range и RDFS subClassOf; RDF prose и внешние vocabularies удалены. Исходник: https://schema.org/version/30.1/schemaorg-current-https.jsonld, SHA-256 0a4b8c4c910fc831ec8695196510973390906a5ee34dc6b862dfec4d21a12f74. Атрибуция: Schema.org sponsors Google, Yahoo, Microsoft и Yandex.
+
+Исходная Schema.org схема остаётся под CC-BY-SA-3.0 (https://creativecommons.org/licenses/by-sa/3.0/); исходные условия https://schema.org/docs/terms.html не переименованы в новую лицензию. Для уже преобразованной таблицы выбран разрешённый разделом 4(b) более поздний вариант с теми же Attribution/ShareAlike условиями: CC-BY-SA-4.0, https://creativecommons.org/licenses/by-sa/4.0/. Изменение лицензии адаптации зафиксировано 19.10.2026; значения таблицы не изменены. BY-SA-4.0 совместима с GPLv3 согласно https://creativecommons.org/compatible-licenses/. Имена спонсоров приведены для атрибуции, без заявления об одобрении Runevel.
+
+Schema.org предоставляет схему и материалы без гарантий точности, пригодности, доступности и отсутствия нарушений прав; риск использования данных остаётся у получателя. Применяются исходные disclaimer и ограничения ответственности из https://schema.org/docs/terms.html и соответствующих CC-лицензий. Код Runevel самостоятельно реализует validation/editor и не копирует реализацию Schema.org.
+
+## IANA Language Subtag Registry - CC0-1.0
+
+assets/language-subtags.json содержит преобразованный локальный снимок реестра IANA/IETF от 17.09.2026: language, preferred, script, region и variant. Источник: https://www.iana.org/assignments/language-subtag-registry/language-subtag-registry; исходный SHA-256 755fad43283be7b41ebe3c89ad054b6eaf928f404f9c0edb74799e0eab74beb1. Применяется CC0-1.0: https://creativecommons.org/publicdomain/zero/1.0/ согласно совместному заявлению IANA/IETF https://www.iana.org/help/licensing-terms. IANA/IETF не гарантируют отсутствие прав третьих лиц; применяются disclaimer CC0, права на патенты и товарные знаки не передаются.
+
+## HTML5-парсер и его зависимости - MIT
+
+Для одинакового разбора HTML в поддерживаемых версиях PHP локально поставляются:
+
+- MensBeam HTML-Parser 1.4.6 - https://github.com/mensbeam/HTML-Parser; лицензия и авторы: vendor/html5/mensbeam/html-parser/LICENSE и AUTHORS.
+- MensBeam Intl 0.9.4 - https://github.com/mensbeam/Intl; лицензия и авторы: vendor/html5/mensbeam/intl/LICENSE и AUTHORS.
+- MensBeam MIME Sniffing 0.4.0 - https://github.com/mensbeam/mime; лицензия и авторы: vendor/html5/mensbeam/mimesniff/LICENSE и AUTHORS.
+- PHP-FIG HTTP Message 2.0 - https://github.com/php-fig/http-message; лицензия: vendor/html5/psr/http-message/LICENSE.
+
+Полные исходные тексты лицензий и авторские уведомления включены без изменений. Корневые пространства имён MensBeam и Psr дополнены префиксом Runevel\Vendor\Html5 для предотвращения конфликтов с другими плагинами; в Parser/Data.php пакетная обработка валидного UTF-8 в состояниях Data и RCDATA сокращает число записей в DOM при отключённом сборе ошибок. Точные upstream commits и SHA исходных/поставляемых файлов находятся в vendor/html5/source-manifest.json. Сетевой загрузки кода при работе плагина нет.
+
+## Словоформы и синонимы в Runevel Pro
+
+Словоформы русского языка читаются из словаря OpenCorpora, редакция 417150. Данные распространяются по лицензии [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). Формат чтения автомата основан на dawg2-python 0.9.0, лицензия MIT.
+
+Английские формы собраны из словаря en_US для Hunspell (SCOWL) и списка исключений WordNet 3.0. Английские синонимы взяты из групп WordNet 3.0. Русские группы собраны из тезауруса LibreOffice на основе АОТ и словаря Абрамова. Его исходный файл поставляется в составе Pro по условиям GNU LGPL.
+
+Формы немецкого, французского, испанского, бразильского португальского и хинди собраны из наборов UniMorph и таблиц существительных английского Wiktionary, извлечённых Wiktextract. Преобразованные данные распространяются по [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Атрибуция, исходные проекты и лицензии указаны в `assets/content-dictionaries/International-Inflections-NOTICE.txt`.
+
+В `assets/content-dictionaries/` включены исходные уведомления, тексты лицензий, исходник русского тезауруса и программа `rebuild.py`. `manifest.json` содержит ссылки на использованные версии, SHA-256 входов и поставляемых данных. Словари работают локально в WordPress.
+
+## Leaflet 1.9.4 в Runevel Pro
+
+Библиотека общей карты поставляется локально с исходниками и лицензией BSD 2-Clause. Исходный выпуск опубликован на https://leafletjs.com/install.html и https://github.com/Leaflet/Leaflet/tree/v1.9.4. SHA-256 поставляемого leaflet.js равен db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a, leaflet.css равен a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6. Текст лицензии находится в vendor/leaflet/LICENSE.
+
+Тайлы OpenStreetMap подгружаются на общей карте после действия посетителя. Атрибуция и ссылка на лицензию данных видны на карте. Условия использования тайлов опубликованы на https://operations.osmfoundation.org/policies/tiles/.
+
+## QR Code generator 1.8.0 (только Pro)
+
+Project Nayuki, MIT License. Исходный проект: https://github.com/nayuki/QR-Code-generator/tree/v1.8.0/typescript-javascript. В Pro входит неизменённый файл JavaScript для ES6 из https://github.com/nayuki/QR-Code-generator/releases/tag/v1.8.0. Полный текст лицензии и copyright находятся в начале файла vendor/qrcodegen/qrcodegen-v1.8.0-es6.js. SHA-256: 6a1116192ed1dd67fa1bf31e77f5817103d71c23bbac24c382e698b7668bdd01.

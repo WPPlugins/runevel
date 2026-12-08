@@ -1,0 +1,13 @@
+.runevel-ai-readiness { min-width: 0; }
+.runevel-ai-form { display: grid; gap: 12px; padding: 18px; margin: 16px 0; border: 1px solid var(--runevel-border, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; }
+.runevel-ai-form label { display: grid; gap: 6px; min-width: 0; }
+.runevel-ai-form label:has(input[type=checkbox]) { display: flex; align-items: flex-start; gap: 8px; }
+.runevel-ai-form input:not([type=checkbox]), .runevel-ai-form textarea, .runevel-ai-form select { width: 100%; max-width: 100%; box-sizing: border-box; }
+.runevel-ai-form textarea { min-height: 76px; resize: vertical; }
+.runevel-ai-form button { justify-self: start; }
+.runevel-ai-form [hidden] { display: none; }
+.runevel-ai-observations { display: grid; gap: 16px; min-width: 0; }
+.runevel-ai-raw { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 420px; overflow: auto; font-size: 16px; line-height: 24px; padding: 12px; background: var(--runevel-surface-muted, #F5F7FA); }
+.runevel-ai-readiness dd { white-space: pre-wrap; overflow-wrap: anywhere; }
+.runevel-ai-mismatch { border-left: 3px solid var(--runevel-warning, #854D0E); background: var(--runevel-warning-soft, #fff7e6); padding: 12px; margin: 12px 0; }
+.runevel-ai-mismatch > p { margin-top: 0; font-weight: 600; }

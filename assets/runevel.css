@@ -1,0 +1,3559 @@
+#runevel-app {
+    max-width: 1280px;
+    background: #F5F7FA;
+    color: #172033;
+    font: 16px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    --runevel-ink: #172033;
+    --runevel-muted: #475569;
+    --runevel-line: #CBD5E1;
+    --runevel-soft: #F5F7FA;
+    --runevel-brand: #1D4ED8;
+    --runevel-brand-dark: #1E40AF;
+    --runevel-brand-soft: #eef2ff;
+    --runevel-danger: #B91C1C;
+    --runevel-danger-soft: #fff1f1;
+    --runevel-warning: #854D0E;
+    --runevel-warning-soft: #fff7e6;
+    --runevel-success: #166534;
+    --runevel-success-soft: #ebf8f1;
+    --runevel-shadow: 0 12px 30px rgba(28, 45, 76, 0.08);
+    --runevel-surface: #FFFFFF;
+    --runevel-border: var(--runevel-line);
+    --runevel-surface-muted: var(--runevel-soft);
+    --runevel-panel-radius: 10px;
+    --runevel-control-radius: 6px;
+}
+
+#runevel-app [hidden] {
+    display: none !important;
+}
+
+/* WordPress supplies smaller paragraph/control defaults; keep Navira's own tokens. */
+#runevel-app p {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app .description {
+    color: var(--runevel-muted);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app td p,
+#runevel-app th p {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+#runevel-app a {
+    color: var(--runevel-brand);
+}
+
+/* Include ordinary links and disclosure controls in the same native hit area. */
+#runevel-app a[href]:not(.button) {
+    display: inline-block;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 0;
+}
+
+/* Native date subcontrols may keep focus within without matching :focus-visible. */
+#runevel-app input[type="date"]:focus-within {
+    outline: 2px solid var(--runevel-brand);
+    outline-offset: 2px;
+}
+
+#runevel-app summary {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px 0;
+}
+
+#runevel-app label:has(> input[type="checkbox"]),
+#runevel-app label:has(> input[type="radio"]) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    min-height: 44px;
+    gap: 8px;
+}
+
+/* Prevent inherited WordPress motion in Navira when the user requests reduction. */
+@media (prefers-reduced-motion: reduce) {
+    #runevel-app,
+    #runevel-app *,
+    #runevel-app *::before,
+    #runevel-app *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+#runevel-app .button,
+#runevel-app button,
+#runevel-app input:not(.button):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+#runevel-app select,
+#runevel-app textarea {
+    font: inherit;
+    color: var(--runevel-ink);
+}
+
+#runevel-app label {
+    color: inherit;
+}
+
+#runevel-app .button,
+#runevel-app button {
+    min-width: 44px;
+    padding: 8px 16px;
+    border-color: var(--runevel-brand);
+    border-radius: 6px;
+    color: var(--runevel-brand);
+    background: #FFFFFF;
+}
+
+#runevel-app .button-primary {
+    color: #FFFFFF;
+    background: var(--runevel-brand);
+}
+
+#runevel-app .button:hover,
+#runevel-app button:hover {
+    color: var(--runevel-brand-dark);
+    border-color: var(--runevel-brand-dark);
+}
+
+#runevel-app .button-primary:hover {
+    color: #FFFFFF;
+    background: var(--runevel-brand-dark);
+}
+
+#runevel-app .button:disabled,
+#runevel-app button:disabled,
+#runevel-app .button[aria-disabled="true"] {
+    /* WordPress uses !important here; keep its disabled state with our contrast. */
+    color: var(--runevel-muted) !important;
+    border-color: var(--runevel-muted) !important;
+    background: var(--runevel-soft) !important;
+    cursor: not-allowed;
+}
+
+#runevel-app [data-runevel-slot="heading"] h2 {
+    margin: 0;
+    color: var(--runevel-brand);
+}
+
+#runevel-app [data-runevel-slot="intro"] {
+    margin-top: 8px;
+}
+
+#runevel-app [data-runevel-slot="intro"] p {
+    margin: 0;
+    color: var(--runevel-muted);
+}
+
+#runevel-app,
+#runevel-app *,
+#runevel-app *::before,
+#runevel-app *::after {
+    box-sizing: border-box;
+}
+
+.runevel-wizard-wrap {
+    max-width: 1280px;
+}
+
+.runevel-wizard {
+    color: #172033;
+    font: 16px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+
+.runevel-wizard p {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+.runevel-wizard .description {
+    color: #475569;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.runevel-wizard .button,
+.runevel-wizard button,
+.runevel-wizard input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+.runevel-wizard select {
+    font: inherit;
+}
+
+.runevel-wizard .button,
+.runevel-wizard button,
+.runevel-wizard input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+.runevel-wizard select {
+    min-height: 44px;
+}
+
+.runevel-wizard a:focus-visible,
+.runevel-wizard button:focus-visible,
+.runevel-wizard input:focus-visible,
+.runevel-wizard select:focus-visible {
+    outline: 2px solid #1d4ed8;
+    outline-offset: 2px;
+}
+
+.runevel-wizard *,
+.runevel-wizard *::before,
+.runevel-wizard *::after {
+    box-sizing: border-box;
+}
+
+.runevel-wizard-header {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin: 24px 0;
+}
+
+.runevel-wizard-chrome {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+    margin: 0 0 16px;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.runevel-wizard-chrome select {
+    max-width: 240px;
+}
+
+.runevel-wizard-chrome [data-runevel-slot="site"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.runevel-wizard-chrome .runevel-section-menu-toggle {
+    min-height: 44px;
+}
+
+.runevel-wizard-chrome .runevel-section-menu--mobile:not([hidden]) {
+    display: grid;
+    gap: 8px;
+    flex-basis: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+}
+
+.runevel-wizard-chrome .runevel-section-menu--mobile a {
+    align-items: center;
+    display: flex;
+    font-size: 16px;
+    line-height: 24px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 8px 12px;
+}
+
+.runevel-wizard-chrome [data-runevel-slot="language"] a {
+    align-items: center;
+    display: inline-flex;
+    min-height: 44px;
+    min-width: 44px;
+}
+
+.runevel-wizard-chrome [data-runevel-slot="language"] a + a {
+    margin-inline-start: 8px;
+}
+
+@media (min-width: 768px) {
+    .runevel-wizard-chrome [data-runevel-slot="navigation-toggle"],
+    .runevel-wizard-chrome .runevel-section-menu--mobile:not([hidden]) {
+        display: none;
+    }
+}
+
+.runevel-wizard-layout {
+    align-items: start;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: 200px minmax(0, 1fr);
+}
+
+.runevel-wizard-layout aside,
+.runevel-wizard-main {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 24px;
+    box-shadow: 0 12px 30px rgba(28, 45, 76, 0.08);
+}
+
+.runevel-wizard-layout ol {
+    display: grid;
+    gap: 12px;
+    list-style: decimal inside;
+    margin: 0;
+}
+
+.runevel-wizard-layout li.is-current {
+    color: #1d4ed8;
+    font-weight: 600;
+}
+
+.runevel-wizard-main h1 {
+    font-size: 28px;
+    line-height: 36px;
+    margin: 0 0 8px;
+}
+
+.runevel-wizard-intro {
+    color: #475569;
+    margin: 0 0 24px;
+}
+
+.runevel-wizard-fields {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.runevel-wizard-fields > * {
+    min-width: 0;
+}
+
+.runevel-wizard-fields > p {
+    margin: 0;
+}
+
+.runevel-wizard-fields input {
+    max-width: 100%;
+}
+
+.runevel-wizard-fields fieldset,
+.runevel-wizard-fields label {
+    display: grid;
+    gap: 8px;
+}
+
+.runevel-wizard-fields .runevel-wizard-choice {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+    min-height: 44px;
+}
+
+.runevel-wizard-choice input[type="radio"],
+.runevel-wizard-choice input[type="checkbox"] {
+    flex: none;
+    margin: 0;
+}
+
+.runevel-wizard-fields legend {
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-language"] .runevel-error-summary {
+    margin: 12px 0 20px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-language"] .runevel-wizard-field-error {
+    color: #B91C1C;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-language"] [data-runevel-locale-error] {
+    border-left: 4px solid #B91C1C;
+    padding-left: 12px;
+}
+
+
+.runevel-wizard[data-runevel-screen="wizard-site"] .runevel-error-summary {
+    margin: 12px 0 20px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-site"] .runevel-field-error {
+    color: #B91C1C;
+    display: block;
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: 8px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-site"] [data-runevel-timezone-error] {
+    border-left: 4px solid #B91C1C;
+    padding-left: 12px;
+}
+
+
+.runevel-wizard[data-runevel-screen="wizard-structure"] .runevel-error-summary {
+    margin: 12px 0 20px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-structure"] .runevel-wizard-field-error {
+    color: #B91C1C;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px 0 0;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-structure"] [data-runevel-post-types-error] {
+    border-left: 4px solid #B91C1C;
+    padding-left: 12px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-structure"] #runevel-wizard-post-types:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-sources"] .runevel-error-summary {
+    margin: 12px 0 20px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-sources"] .runevel-wizard-field-error {
+    color: #B91C1C;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px 0 0;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-sources"] [data-runevel-sources-storage-error] {
+    border-left: 4px solid #B91C1C;
+    padding-left: 12px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-sources"] #runevel-wizard-sources:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-review"] .runevel-error-summary {
+    margin: 12px 0 20px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-review"] [data-runevel-review-storage-error] {
+    border-left: 4px solid #B91C1C;
+    padding-left: 12px;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-review"] [data-runevel-review-storage-error] .runevel-wizard-summary {
+    margin: 0;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-review"] .runevel-wizard-field-error {
+    color: #B91C1C;
+    font-size: 14px;
+    line-height: 20px;
+    margin: 8px 0 0;
+}
+
+.runevel-wizard[data-runevel-screen="wizard-review"] #runevel-wizard-review-summary:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+}
+
+.runevel-wizard-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+.runevel-wizard-actions .button {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+    max-width: 100%;
+    min-height: 44px;
+    text-align: center;
+    white-space: normal;
+}
+
+.runevel-wizard-summary > div {
+    border-bottom: 1px solid #cbd5e1;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: minmax(140px, 1fr) minmax(0, 2fr);
+    padding: 12px 0;
+}
+
+.runevel-wizard-summary dt {
+    font-weight: 600;
+}
+
+.runevel-wizard-summary dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 767px) {
+    .runevel-wizard-chrome [data-runevel-slot="navigation"] {
+        display: none;
+    }
+
+    .runevel-wizard-main h1 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .runevel-wizard-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .runevel-wizard-layout aside,
+    .runevel-wizard-main {
+        padding: 16px;
+    }
+
+    .runevel-wizard-layout ol {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+#runevel-app *,
+#runevel-app *::before,
+#runevel-app *::after {
+    box-sizing: border-box;
+}
+
+#runevel-app h1 {
+    margin-bottom: 8px;
+    font-size: 28px;
+    line-height: 36px;
+}
+
+#runevel-app h2 {
+    font-size: 20px;
+    line-height: 28px;
+    margin-top: 0;
+}
+
+#runevel-app h3,
+#runevel-app h4,
+#runevel-app a,
+#runevel-app td,
+#runevel-app dd,
+#runevel-app p,
+#runevel-app pre,
+#runevel-app code {
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-intro {
+    max-width: 760px;
+    margin: 0 0 24px;
+    color: #475569;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app .runevel-app-layout {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+#runevel-app .runevel-section-navigation {
+    min-width: 0;
+}
+
+#runevel-app .runevel-context {
+    color: var(--runevel-muted);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app .runevel-language-options {
+    display: block;
+    margin-top: 4px;
+}
+
+#runevel-app .runevel-context-help {
+    margin: 16px 0 24px;
+    padding: 12px 16px;
+    border-left: 3px solid var(--runevel-brand);
+    border-radius: var(--runevel-panel-radius);
+    background: var(--runevel-soft);
+}
+
+/* Акцент фоном сохраняет геометрию и не красит нулевые границы углов WebKit. */
+#runevel-app .runevel-context-help {
+    border-left-color: transparent;
+    background-image: linear-gradient(to right, var(--runevel-brand) 0 3px, transparent 3px 100%);
+    background-origin: border-box;
+    background-clip: border-box;
+}
+
+#runevel-app .runevel-loading:not([hidden]) {
+    margin: 8px 0 16px;
+    padding: 8px 12px;
+    border-left: 3px solid var(--runevel-brand, #1D4ED8);
+    background: var(--runevel-soft, #F5F7FA);
+}
+
+#runevel-app .runevel-context-help p {
+    margin: 0 0 8px;
+}
+
+#runevel-app .runevel-context-help p:last-child {
+    margin-bottom: 0;
+}
+
+#runevel-app .runevel-help-topics {
+    display: grid;
+    gap: 8px;
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-actions {
+    margin: 16px 0;
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-search {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    max-width: 720px;
+    margin: 16px 0 24px;
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-search > label {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-search > input[type="search"] {
+    box-sizing: border-box;
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    height: 44px;
+    margin: 0;
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-search > button[type="submit"] {
+    box-sizing: border-box;
+    min-height: 44px;
+    height: 44px;
+    margin: 0;
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-validation {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border-left: 4px solid var(--runevel-danger);
+    background: #fef2f2;
+    color: var(--runevel-danger);
+}
+
+#runevel-app[data-runevel-screen="help"] .runevel-help-search > .runevel-help-field-error {
+    grid-column: 1 / -1;
+    margin: 0;
+    color: var(--runevel-danger);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app[data-runevel-screen="help"] #runevel-help-search[aria-invalid="true"] {
+    border-color: var(--runevel-danger);
+}
+
+#runevel-app .runevel-help-topics details {
+    padding: 12px 16px;
+    border: 1px solid var(--runevel-line);
+    border-radius: var(--runevel-panel-radius);
+    background: var(--runevel-surface);
+}
+
+#runevel-app [data-runevel-screen="help"] .runevel-help-topics summary {
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: -12px -16px;
+    padding: 12px 16px;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-common-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0 24px;
+}
+
+#runevel-app .runevel-common-filters input[type="search"] {
+    min-width: min(100%, 240px);
+}
+
+#runevel-app .runevel-section-menu {
+    display: grid;
+    gap: 8px;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid var(--runevel-line);
+    border-radius: var(--runevel-panel-radius);
+    background: var(--runevel-surface);
+    box-shadow: var(--runevel-shadow);
+}
+
+#runevel-app .runevel-section-menu--desktop {
+    width: 200px;
+}
+
+#runevel-app .runevel-section-link {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 9px 12px;
+    border-left: 3px solid transparent;
+    border-radius: var(--runevel-control-radius);
+    color: var(--runevel-ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#runevel-app .runevel-section-link:hover {
+    color: var(--runevel-brand);
+    background: var(--runevel-soft);
+}
+
+#runevel-app .runevel-section-link.is-current {
+    border-left-color: var(--runevel-brand);
+    color: var(--runevel-surface);
+    background: var(--runevel-brand);
+}
+
+#runevel-app .runevel-section-select-wrap,
+#runevel-app .runevel-section-menu-mobile {
+    display: none;
+}
+
+#runevel-app a:focus-visible,
+#runevel-app button:focus-visible,
+#runevel-app input:focus-visible,
+#runevel-app select:focus-visible,
+#runevel-app textarea:focus-visible,
+#runevel-app summary:focus-visible,
+#runevel-app [role="region"][tabindex="0"]:focus-visible {
+    outline: 2px solid var(--runevel-brand);
+    outline-offset: 2px;
+    box-shadow: none;
+}
+
+#runevel-app [data-runevel-screen="history"] summary[data-runevel-copy="common.technical_details"],
+#runevel-app [data-runevel-screen="settings"] summary[data-runevel-copy="common.technical_details"] {
+    box-sizing: border-box;
+    min-height: 44px;
+    padding: 10px 0;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+}
+
+#runevel-app [data-runevel-screen="history"] details,
+#runevel-app [data-runevel-screen="settings"] details:has(> summary[data-runevel-copy="common.technical_details"]) {
+    margin-bottom: 8px;
+}
+
+#runevel-app [data-runevel-screen="settings"] details:has(> summary[data-runevel-copy="common.technical_details"]) {
+    margin-top: 8px;
+}
+
+#runevel-app .runevel-panel {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--runevel-line);
+    border-radius: var(--runevel-panel-radius);
+    background: var(--runevel-surface);
+    box-shadow: var(--runevel-shadow);
+    container-name: runevel-panel;
+    container-type: inline-size;
+}
+
+#runevel-app .runevel-panel > :first-child:not(.notice) {
+    margin-top: 0;
+}
+
+#runevel-app .notice {
+    margin: 0 0 20px;
+}
+
+#runevel-app .runevel-upload,
+#runevel-app .runevel-form-grid,
+#runevel-app .runevel-decision {
+    display: grid;
+    gap: 16px;
+    align-items: end;
+}
+
+#runevel-app .runevel-upload {
+    max-width: 680px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#runevel-app .runevel-form-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin: 16px 0 24px;
+    padding: 16px;
+    border: 1px solid var(--runevel-line);
+    border-radius: var(--runevel-panel-radius);
+    background: var(--runevel-soft);
+}
+
+#runevel-app .runevel-link-graph [data-runevel-graph-filter] > button {
+    margin: 0;
+}
+
+@media (min-width: 961px) {
+    #runevel-app .runevel-link-graph [data-runevel-graph-filter] > label:last-of-type {
+        grid-column: span 2;
+    }
+}
+
+#runevel-app .runevel-form-grid > label,
+#runevel-app .runevel-upload > label,
+#runevel-app .runevel-decision > label {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--runevel-ink, #172033);
+    font-weight: 600;
+}
+
+#runevel-app .runevel-form-grid input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+#runevel-app .runevel-form-grid select,
+#runevel-app .runevel-form-grid textarea,
+#runevel-app .runevel-upload input:not([type="hidden"]),
+#runevel-app .runevel-upload select,
+#runevel-app .runevel-upload textarea,
+#runevel-app .runevel-decision textarea {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+}
+
+#runevel-app [data-runevel-section="graph"] [data-runevel-slot="validation-error-status"],
+#runevel-app [data-runevel-link-field-error] {
+    color: var(--runevel-danger);
+}
+
+#runevel-app [data-runevel-link-field-error] {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+}
+
+#runevel-app [data-runevel-screen="links"] .runevel-form-grid > label > span:first-child,
+#runevel-app [data-runevel-screen="links"] .runevel-common-filters > label,
+#runevel-app [data-runevel-screen="links"] .runevel-decision > label {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app [data-runevel-screen="links"] .runevel-decision textarea {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app [data-runevel-section="graph"] [data-runevel-slot="validation-error-status"] a {
+    display: inline-flex;
+    min-height: 44px;
+    max-width: 100%;
+    align-items: center;
+}
+
+#runevel-app [data-runevel-graph-filter].runevel-link-validation [aria-invalid="true"] {
+    border-color: var(--runevel-danger);
+}
+
+@media (min-width: 783px) {
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation {
+        grid-template-rows: repeat(2, auto 44px auto);
+        row-gap: 6px;
+    }
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation > label {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: 1 / span 3;
+    }
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation > label > :first-child {
+        align-self: end;
+    }
+}
+@media (min-width: 961px) {
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation > label:last-of-type {
+        grid-row: 4 / span 3;
+    }
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation > button {
+        grid-row: 5;
+        grid-column: 3;
+    }
+}
+
+@media (min-width: 783px) and (max-width: 960px) {
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation > label:nth-last-of-type(-n+2) {
+        grid-row: 4 / span 3;
+    }
+    #runevel-app [data-runevel-graph-filter].runevel-link-validation > button {
+        grid-row: 7;
+        grid-column: 1 / -1;
+    }
+}
+
+/* Field boundaries remain distinct from the gray filter form surface. */
+#runevel-app .runevel-form-grid input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not(.button):not(:disabled):not(:focus),
+#runevel-app .runevel-form-grid select:not(:disabled):not(:focus),
+#runevel-app .runevel-form-grid textarea:not(:disabled):not(:focus) {
+    border-color: var(--runevel-muted);
+}
+
+#runevel-app .runevel-upload > label:has(> input[type="checkbox"]) {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    min-height: 44px;
+}
+
+#runevel-app .runevel-upload input[type="checkbox"] {
+    flex: 0 0 16px;
+    width: 16px;
+    min-width: 16px;
+    max-width: 16px;
+    height: 16px;
+    margin: 0;
+}
+
+#runevel-app .runevel-file-control {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+#runevel-app .runevel-upload #runevel-file,
+#runevel-app .runevel-redirect-manager .runevel-redirect-field .runevel-file-control input[type="file"] {
+    font-size: 0;
+}
+
+#runevel-app input[type="file"]::file-selector-button {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+    margin: 0 8px 0 0;
+    padding: 8px 16px;
+    border: 1px solid var(--runevel-brand);
+    border-radius: 6px;
+    color: var(--runevel-brand);
+    background: #FFFFFF;
+    font: inherit;
+}
+
+#runevel-app .runevel-file-control input[type="file"]::file-selector-button {
+    width: 100%;
+    margin: 0;
+    min-height: 44px;
+    padding: 8px 16px;
+    border: 1px solid var(--runevel-line);
+    border-radius: 6px;
+    color: var(--runevel-ink);
+    background: #FFFFFF;
+    font-family: inherit;
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app .runevel-file-control input[type="file"]:disabled::file-selector-button {
+    color: var(--runevel-muted);
+    border-color: var(--runevel-muted);
+    background: var(--runevel-soft);
+    cursor: not-allowed;
+}
+
+#runevel-app .runevel-redirect-field > .runevel-file-control {
+    margin-bottom: 0;
+    font-weight: normal;
+}
+
+#runevel-app .runevel-file-name {
+    color: var(--runevel-muted);
+    font-size: 14px;
+    line-height: 20px;
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-form-grid > .runevel-checkbox-label {
+    align-items: center;
+    flex-direction: row;
+    gap: 8px;
+    min-height: 44px;
+}
+
+#runevel-app .runevel-form-grid .runevel-checkbox-label input[type="checkbox"] {
+    flex: 0 0 auto;
+    margin: 0;
+}
+
+#runevel-app .runevel-form-grid textarea,
+#runevel-app .runevel-decision textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+#runevel-app .runevel-article-preview h5 {
+    font-size: 1.25rem;
+    line-height: 1.35;
+    margin: 1.25rem 0 0.75rem;
+}
+
+#runevel-app .runevel-article-preview h6 {
+    font-size: 1rem;
+    line-height: 1.4;
+    margin: 1.1rem 0 0.5rem;
+}
+
+#runevel-app .runevel-article-editor {
+    margin-block: 1rem;
+}
+
+#runevel-app .runevel-article-editor summary {
+    cursor: pointer;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+#runevel-app .runevel-article-editor textarea[rows="2"] {
+    min-height: 4.5rem;
+}
+
+#runevel-app .runevel-article-editor-section {
+    display: grid;
+    min-width: 0;
+    gap: 0.75rem;
+}
+
+#runevel-app .runevel-article-editor-section label {
+    display: grid;
+    gap: 0.4rem;
+}
+
+#runevel-app .runevel-article-comparison-date {
+    display: inline-block;
+    font-size: 0.875em;
+    white-space: nowrap;
+}
+
+#runevel-app .runevel-form-grid select[multiple] {
+    min-height: 150px;
+}
+
+#runevel-app .button,
+#runevel-app button,
+#runevel-app input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+#runevel-app select {
+    min-height: 44px;
+}
+
+#runevel-app .button,
+#runevel-app button {
+    align-items: center;
+    display: inline-flex;
+    justify-content: center;
+}
+
+#runevel-app .runevel-form-grid .submit,
+#runevel-app .runevel-upload .submit {
+    align-self: end;
+    margin: 0;
+    padding: 0;
+}
+
+#runevel-app .runevel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 16px 0;
+}
+
+#runevel-app .runevel-actions form,
+#runevel-app .runevel-actions .submit {
+    margin: 0;
+    padding: 0;
+}
+
+#runevel-app .runevel-section {
+    min-width: 0;
+    margin: 28px 0 0;
+    padding-top: 24px;
+    border-top: 1px solid var(--runevel-line, #CBD5E1);
+}
+
+#runevel-app .runevel-section > h2,
+#runevel-app .runevel-section > h3 {
+    margin-top: 0;
+}
+
+#runevel-app .runevel-indexing {
+    color: var(--runevel-ink);
+}
+
+#runevel-app .runevel-indexing-hero {
+    display: flex;
+    gap: 24px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 24px;
+    border: 1px solid #d7def2;
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: linear-gradient(135deg, #f9fbff 0%, #eef3ff 100%);
+    box-shadow: var(--runevel-shadow);
+}
+
+#runevel-app .runevel-indexing-heading {
+    max-width: 760px;
+}
+
+#runevel-app .runevel-kicker {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--runevel-brand-dark);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+#runevel-app .runevel-indexing-heading h2 {
+    margin: 0;
+    color: var(--runevel-ink);
+    font-size: 20px;
+    line-height: 28px;
+}
+
+#runevel-app .runevel-section-lead {
+    max-width: 720px;
+    margin: 8px 0 0;
+    color: var(--runevel-muted);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app .runevel-indexing-scan {
+    flex: 0 0 auto;
+}
+
+#runevel-app .runevel-indexing-scan .button {
+    min-width: 152px;
+    min-height: 46px;
+    margin: 0;
+    padding: 0 20px;
+    border-color: var(--runevel-brand);
+    border-radius: var(--runevel-control-radius);
+    color: #fff;
+    background: var(--runevel-brand);
+    box-shadow: 0 8px 18px rgba(49, 87, 213, 0.2);
+    font-weight: 650;
+}
+
+#runevel-app .runevel-indexing-scan .button:hover,
+#runevel-app .runevel-indexing-scan .button:focus {
+    border-color: var(--runevel-brand-dark);
+    color: #fff;
+    background: var(--runevel-brand-dark);
+}
+
+#runevel-app .runevel-indexing-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+    padding: 0;
+    list-style: none;
+}
+
+#runevel-app .runevel-index-stat {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--runevel-line);
+    border-radius: 10px;
+    color: var(--runevel-muted);
+    background: #fff;
+}
+
+#runevel-app .runevel-index-stat strong {
+    color: var(--runevel-ink);
+    font-size: 24px;
+    line-height: 28px;
+}
+
+#runevel-app .runevel-index-stat--unresolved {
+    border-color: #efc8c8;
+    background: var(--runevel-danger-soft);
+}
+
+#runevel-app .runevel-index-stat--unknown {
+    background: var(--runevel-soft);
+}
+
+#runevel-app .runevel-index-stat--resolved {
+    border-color: #c7e5d5;
+    background: var(--runevel-success-soft);
+}
+
+#runevel-app .runevel-index-filters {
+    grid-template-columns: repeat(2, minmax(190px, 1fr)) minmax(150px, auto);
+    align-items: end;
+    padding: 18px;
+    border-color: var(--runevel-line);
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: #fff;
+    box-shadow: 0 5px 16px rgba(28, 45, 76, 0.05);
+}
+
+#runevel-app .runevel-index-filters .submit {
+    width: 100%;
+}
+
+#runevel-app .runevel-index-filters .button {
+    width: 100%;
+    border-radius: var(--runevel-control-radius);
+}
+
+#runevel-app .runevel-indexing-results-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 28px 0 14px;
+}
+
+#runevel-app .runevel-indexing-results-heading h3 {
+    margin: 0;
+    color: var(--runevel-ink);
+    font-size: 20px;
+    line-height: 28px;
+}
+
+#runevel-app .runevel-indexing-results-heading span {
+    color: var(--runevel-muted);
+    font-size: 14px;
+}
+
+#runevel-app .runevel-index-page-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 430px), 1fr));
+    gap: 18px;
+}
+
+#runevel-app .runevel-index-page-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--runevel-line);
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: #fff;
+    box-shadow: var(--runevel-shadow);
+}
+
+#runevel-app .runevel-index-page-header {
+    display: flex;
+    min-width: 0;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 17px 18px;
+    border-bottom: 1px solid var(--runevel-line);
+    background: linear-gradient(180deg, #f8faff 0%, #f3f6fc 100%);
+}
+
+#runevel-app .runevel-index-page-header > div {
+    min-width: 0;
+}
+
+#runevel-app .runevel-index-page-header span {
+    color: var(--runevel-muted);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 20px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#runevel-app .runevel-index-page-header h3 {
+    margin: 3px 0 0;
+    color: var(--runevel-ink);
+    font-size: 16px;
+    line-height: 24px;
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-index-page-header > strong {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    color: var(--runevel-brand-dark);
+    background: var(--runevel-brand-soft);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app .runevel-index-signal-list {
+    display: grid;
+    gap: 12px;
+    padding: 14px;
+}
+
+#runevel-app .runevel-index-signal-card {
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid var(--runevel-line);
+    border-left-width: 4px;
+    border-radius: 10px;
+    background: #fff;
+}
+
+#runevel-app .runevel-index-signal-card--unresolved {
+    border-left-color: var(--runevel-danger);
+    background: linear-gradient(90deg, var(--runevel-danger-soft) 0, #fff 28%);
+}
+
+#runevel-app .runevel-index-signal-card--unknown {
+    border-left-color: #778196;
+    background: linear-gradient(90deg, #f2f4f8 0, #fff 28%);
+}
+
+#runevel-app .runevel-index-signal-card--resolved {
+    border-left-color: var(--runevel-success);
+    background: linear-gradient(90deg, var(--runevel-success-soft) 0, #fff 28%);
+}
+
+#runevel-app .runevel-index-signal-card > header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#runevel-app .runevel-index-signal-card h4 {
+    margin: 2px 0 0;
+    color: var(--runevel-ink);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app .runevel-status-badge {
+    flex: 0 0 auto;
+    padding: 4px 9px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 20px;
+    white-space: nowrap;
+}
+
+#runevel-app .runevel-status-badge--unresolved {
+    color: var(--runevel-danger);
+    background: #f9dede;
+}
+
+#runevel-app .runevel-status-badge--unknown {
+    color: var(--runevel-muted);
+    background: #e6e9ef;
+}
+
+#runevel-app .runevel-status-badge--resolved {
+    color: var(--runevel-success);
+    background: #d6f0e1;
+}
+
+#runevel-app .runevel-index-compare,
+#runevel-app .runevel-index-meta {
+    margin: 12px 0 0;
+}
+
+#runevel-app .runevel-index-compare {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+#runevel-app .runevel-index-compare > div {
+    min-width: 0;
+    padding: 10px;
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: rgba(242, 245, 250, 0.86);
+}
+
+#runevel-app .runevel-index-compare dt,
+#runevel-app .runevel-index-meta dt {
+    color: var(--runevel-muted);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 20px;
+    letter-spacing: 0.035em;
+    text-transform: uppercase;
+}
+
+#runevel-app .runevel-index-compare dd,
+#runevel-app .runevel-index-meta dd {
+    min-width: 0;
+    margin: 3px 0 0;
+    color: var(--runevel-ink);
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-index-compare dd {
+    font-weight: 650;
+}
+
+#runevel-app .runevel-index-meta {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 14px;
+    padding-top: 11px;
+    border-top: 1px dashed #d9dfE8;
+}
+
+#runevel-app .runevel-index-meta time {
+    font-variant-numeric: tabular-nums;
+}
+
+#runevel-app .runevel-empty-state {
+    padding: 36px 24px;
+    border: 1px dashed #b9c4d3;
+    border-radius: var(--runevel-panel-radius, 10px);
+    color: var(--runevel-muted);
+    background: var(--runevel-soft);
+    text-align: center;
+}
+
+#runevel-app #runevel-comparisons .runevel-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+#runevel-app .runevel-comparison-table {
+    max-width: 100%;
+    min-width: 0;
+    margin: 16px 0;
+    overflow-x: auto;
+}
+
+#runevel-app .runevel-comparison-table table {
+    width: 100%;
+    min-width: calc(200px * var(--runevel-comparison-columns, 3));
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app .runevel-comparison-table th,
+#runevel-app .runevel-comparison-table td {
+    height: 48px;
+    padding: 12px 16px;
+    border: 1px solid var(--runevel-line, #CBD5E1);
+    text-align: left;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+#runevel-app .runevel-comparison-table thead th {
+    background: var(--runevel-soft);
+}
+
+#runevel-app .runevel-comparison-table thead th > span,
+#runevel-app .runevel-comparison-table thead th > small,
+#runevel-app .runevel-comparison-table thead th > a {
+    display: block;
+}
+
+#runevel-app .runevel-comparison-table thead th > small,
+#runevel-app .runevel-comparison-table thead th > a {
+    margin-top: 8px;
+    font-size: inherit;
+    font-weight: normal;
+}
+
+#runevel-app .runevel-comparison-table tbody .runevel-source-date,
+#runevel-app .runevel-comparison-table tbody .runevel-comparison-issue {
+    display: block;
+    margin-top: 8px;
+    font-size: inherit;
+    font-weight: normal;
+}
+
+#runevel-app .runevel-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+    gap: 16px;
+    min-width: 0;
+    margin: 16px 0;
+}
+#runevel-app #runevel-links .runevel-card-grid { align-items: start; }
+
+#runevel-app .runevel-link-graph > [data-runevel-graph-result] > .runevel-card + .runevel-card {
+    margin-block-start: 16px;
+}
+
+#runevel-app .runevel-card {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--runevel-line, #CBD5E1);
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+#runevel-app .runevel-card > :first-child {
+    margin-top: 0;
+}
+
+#runevel-app .runevel-card > :last-child {
+    margin-bottom: 0;
+}
+
+#runevel-app .runevel-card details {
+    margin: 10px 0;
+    padding: 10px 12px;
+    border: 1px solid var(--runevel-line, #CBD5E1);
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: var(--runevel-soft, #F5F7FA);
+}
+
+#runevel-app .runevel-card summary {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#runevel-app .runevel-card pre {
+    max-width: 100%;
+    margin-bottom: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+#runevel-app .runevel-decision {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid var(--runevel-line, #CBD5E1);
+}
+
+#runevel-app .runevel-decision > label {
+    grid-column: 1 / -1;
+}
+
+#runevel-app .runevel-preview {
+    max-width: 760px;
+    margin-top: 24px;
+    padding: 18px;
+    border-left: 4px solid var(--runevel-brand, #1D4ED8);
+    background: var(--runevel-soft, #F5F7FA);
+}
+
+#runevel-app .runevel-preview dl > div {
+    display: grid;
+    grid-template-columns: minmax(130px, 180px) minmax(0, 1fr);
+    gap: 12px;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--runevel-line, #CBD5E1);
+}
+
+#runevel-app .runevel-preview dl > div:last-child {
+    border-bottom: 0;
+}
+
+#runevel-app .runevel-preview dt {
+    font-weight: 600;
+}
+
+#runevel-app .runevel-preview dd {
+    min-width: 0;
+    margin: 0;
+}
+
+#runevel-app .runevel-counts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 14px 0;
+    padding: 12px 16px;
+    border-radius: 6px;
+    background: var(--runevel-soft, #F5F7FA);
+    list-style: none;
+}
+
+#runevel-app .runevel-overview-metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+    gap: 16px;
+    min-width: 0;
+    margin: 16px 0 24px;
+    padding: 0;
+    list-style: none;
+}
+
+#runevel-app .runevel-overview-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--runevel-line);
+    border-radius: var(--runevel-panel-radius, 10px);
+    background: #fff;
+}
+
+#runevel-app .runevel-overview-metric strong {
+    margin-top: auto;
+    font-size: 24px;
+    line-height: 32px;
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-overview-metric.is-unknown strong {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app .runevel-overview-metrics.runevel-page-performance-metrics {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr));
+    gap: 12px;
+}
+
+#runevel-app .runevel-page-performance-context {
+    margin-top: 24px;
+    padding-top: 12px;
+    border-top: 1px solid var(--runevel-line);
+    overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-page-performance-context dl {
+    display: grid;
+    gap: 12px;
+}
+
+#runevel-app .runevel-page-performance-context dd {
+    margin: 2px 0 0;
+}
+
+#runevel-app .runevel-page-trend-chart {
+    margin: 16px 0;
+}
+
+#runevel-app .runevel-page-trend-bars {
+    display: flex;
+    align-items: end;
+    gap: 1px;
+    height: 104px;
+    margin-top: 8px;
+    border-bottom: 1px solid var(--runevel-line);
+    background: var(--runevel-soft, #F5F7FA);
+}
+
+#runevel-app .runevel-page-trend-bars span {
+    flex: 1 1 0;
+    height: var(--runevel-trend-height, 0);
+}
+
+#runevel-app .runevel-page-trend-bars .has-value {
+    background: var(--runevel-primary, #2454EB);
+}
+
+#runevel-app .runevel-page-trend-chart p {
+    display: flex;
+    justify-content: space-between;
+    margin: 4px 0 0;
+}
+
+#runevel-app .runevel-table-wrap {
+    width: 100%;
+    min-width: 0;
+    margin: 16px 0;
+    overflow-x: auto;
+    border: 1px solid var(--runevel-line, #CBD5E1);
+    border-radius: 6px;
+    background: #fff;
+}
+
+#runevel-app .runevel-table-wrap .widefat {
+    width: 100%;
+    min-width: 680px;
+    border: 0;
+}
+
+#runevel-app .runevel-table-wrap .runevel-registry-community-table {
+    table-layout: fixed;
+}
+
+#runevel-app .runevel-registry-community-table th:first-child {
+    width: 60%;
+}
+
+#runevel-app .runevel-registry-community-table th:nth-child(2),
+#runevel-app .runevel-registry-community-table th:nth-child(3) {
+    width: 20%;
+}
+
+#runevel-app .runevel-table-wrap th,
+#runevel-app .runevel-table-wrap td {
+    height: 48px;
+    padding: 12px 16px;
+    font-size: 14px;
+    line-height: 20px;
+    vertical-align: top;
+}
+
+#runevel-app .runevel-table-wrap code {
+    display: inline-block;
+    max-width: 100%;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+@container runevel-panel (max-width: 719px) {
+    #runevel-app .runevel-table-wrap:has(.runevel-responsive-table) {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table,
+    #runevel-app .runevel-table-wrap .runevel-responsive-table tbody,
+    #runevel-app .runevel-table-wrap .runevel-responsive-table tr,
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table tr {
+        margin: 0 0 14px;
+        overflow: hidden;
+        border: 1px solid var(--runevel-line, #CBD5E1);
+        border-radius: var(--runevel-panel-radius, 10px);
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td {
+        display: grid;
+        grid-template-columns: minmax(180px, 30%) minmax(0, 1fr);
+        gap: 16px;
+        height: auto;
+        min-height: 48px;
+        padding: 10px 12px;
+        border: 0;
+        border-bottom: 1px solid var(--runevel-line, #CBD5E1);
+        background: transparent;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td:last-child {
+        border-bottom: 0;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td::before {
+        content: attr(data-label);
+        color: var(--runevel-muted, #475569);
+        font-weight: 600;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table .runevel-table-empty-row td {
+        display: block;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table .runevel-table-empty-row td::before {
+        content: none;
+    }
+}
+
+#runevel-app .runevel-danger-zone {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--runevel-line, #CBD5E1);
+}
+
+#runevel-app .runevel-dialog {
+    width: min(560px, calc(100% - 32px));
+    max-width: 560px;
+    max-height: calc(100vh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid #8c8f94;
+    border-radius: 10px;
+    color: #172033;
+    background: #fff;
+}
+
+#runevel-app .runevel-dialog::backdrop {
+    background: rgba(23, 32, 51, 0.55);
+}
+
+#runevel-app .runevel-dialog-surface {
+    min-width: 0;
+    padding: 24px;
+}
+
+#runevel-app .runevel-dialog-header {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+#runevel-app .runevel-dialog-header h3 {
+    margin: 0;
+}
+
+#runevel-app .runevel-dialog form,
+#runevel-app .runevel-dialog label {
+    display: grid;
+    gap: 8px;
+}
+
+#runevel-app .runevel-dialog input[type="text"] {
+    width: 100%;
+    max-width: 100%;
+}
+
+#runevel-app .runevel-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 24px;
+}
+
+#runevel-app .runevel-dialog-actions .button,
+#runevel-app .runevel-dialog-header .button {
+    min-height: 44px;
+}
+
+#runevel-app .runevel-empty,
+#runevel-app .runevel-state {
+    padding: 12px 14px;
+    border-left: 4px solid #72aee6;
+    background: var(--runevel-soft, #F5F7FA);
+}
+
+#runevel-app .tablenav-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 14px 0;
+}
+
+@media (max-width: 1099px) {
+    #runevel-app .runevel-app-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    #runevel-app .runevel-section-menu--desktop {
+        display: none;
+    }
+
+    #runevel-app .runevel-section-select-wrap {
+        display: block;
+        max-width: 420px;
+    }
+
+    #runevel-app .runevel-section-select-wrap label {
+        display: grid;
+        gap: 6px;
+        font-weight: 600;
+    }
+
+    #runevel-app .runevel-section-select-wrap select {
+        width: 100%;
+        max-width: none;
+        min-height: 44px;
+    }
+}
+
+@media (max-width: 960px) {
+    #runevel-app .runevel-form-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #runevel-app .runevel-index-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #runevel-app .runevel-index-filters .submit {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 782px) {
+    #runevel-app {
+        width: auto;
+        margin-right: 10px;
+    }
+
+    #runevel-app .runevel-panel {
+        padding: 18px 12px;
+    }
+
+    #runevel-app .runevel-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 14px;
+    }
+
+    #runevel-app .runevel-indexing-hero {
+        flex-direction: column;
+        padding: 20px;
+    }
+
+    #runevel-app .runevel-indexing-scan,
+    #runevel-app .runevel-indexing-scan .button {
+        width: 100%;
+    }
+
+    #runevel-app .runevel-indexing-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #runevel-app .runevel-index-filters,
+    #runevel-app .runevel-index-filters .submit {
+        grid-template-columns: minmax(0, 1fr);
+        grid-column: auto;
+    }
+
+    #runevel-app .runevel-index-page-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #runevel-app .runevel-actions,
+    #runevel-app .runevel-actions form,
+    #runevel-app .runevel-actions .button,
+    #runevel-app .runevel-form-grid .submit,
+    #runevel-app .runevel-form-grid .button,
+    #runevel-app .runevel-upload .submit,
+    #runevel-app .runevel-upload .button {
+        width: 100%;
+    }
+
+    #runevel-app .runevel-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #runevel-app .runevel-card {
+        padding: 15px;
+    }
+
+    #runevel-app .runevel-decision {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #runevel-app .runevel-decision .button {
+        width: 100%;
+    }
+
+    #runevel-app .runevel-preview dl > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
+    }
+
+    #runevel-app .runevel-table-wrap:has(.runevel-responsive-table) {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table,
+    #runevel-app .runevel-table-wrap .runevel-responsive-table tbody,
+    #runevel-app .runevel-table-wrap .runevel-responsive-table tr,
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table tr {
+        margin: 0 0 14px;
+        overflow: hidden;
+        border: 1px solid var(--runevel-line, #CBD5E1);
+        border-radius: var(--runevel-panel-radius, 10px);
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td {
+        display: grid;
+        grid-template-columns: minmax(104px, 38%) minmax(0, 1fr);
+        gap: 10px;
+        height: auto;
+        min-height: 48px;
+        padding: 10px 12px;
+        border: 0;
+        border-bottom: 1px solid var(--runevel-line, #CBD5E1);
+        background: transparent;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td:last-child {
+        border-bottom: 0;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td::before {
+        content: attr(data-label);
+        color: var(--runevel-muted, #475569);
+        font-weight: 600;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table .runevel-table-empty-row td {
+        display: block;
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table .runevel-table-empty-row td::before {
+        content: none;
+    }
+}
+
+@media (max-width: 767px) {
+    #runevel-app h1 {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    #runevel-app .runevel-section-select-wrap {
+        display: none;
+    }
+
+    #runevel-app .runevel-section-menu-mobile {
+        display: block;
+    }
+
+    #runevel-app .runevel-section-menu-toggle {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    #runevel-app .runevel-section-menu--mobile {
+        margin-top: 8px;
+    }
+
+    #runevel-app .runevel-section-menu--mobile[hidden] {
+        display: none;
+    }
+
+    #runevel-app .runevel-panel {
+        padding: 16px;
+    }
+
+    #runevel-app .runevel-dialog-surface {
+        padding: 16px;
+    }
+
+    #runevel-app .runevel-dialog-actions .button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 420px) {
+    .runevel-wizard[data-runevel-screen="wizard-review"] .runevel-wizard-summary > div {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 8px;
+    }
+
+    #runevel-app .runevel-indexing-results-heading,
+    #runevel-app .runevel-index-page-header,
+    #runevel-app .runevel-index-signal-card > header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    #runevel-app .runevel-index-page-header > strong,
+    #runevel-app .runevel-status-badge {
+        align-self: flex-start;
+    }
+
+    #runevel-app .runevel-index-compare,
+    #runevel-app .runevel-index-meta {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    #runevel-app .runevel-table-wrap .runevel-responsive-table td {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 4px;
+    }
+}
+
+@media (max-height: 500px) and (max-width: 767px) {
+    #runevel-app .runevel-dialog-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 12px;
+    }
+
+    #runevel-app .runevel-dialog-actions .button {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+#runevel-app #runevel-seo-owner {
+    scroll-margin-top: 64px;
+}
+
+/* The nine SEO owner groups fit as a real table on a wide settings panel. */
+@container runevel-panel (min-width: 720px) {
+    #runevel-app #runevel-seo-owner .runevel-table-wrap {
+        overflow-x: auto;
+        border: 1px solid var(--runevel-line, #CBD5E1);
+        border-radius: 6px;
+        background: #fff;
+    }
+
+    #runevel-app #runevel-seo-owner .runevel-owner-table {
+        display: table;
+        width: 100%;
+        min-width: 680px;
+    }
+
+    #runevel-app #runevel-seo-owner .runevel-owner-table thead {
+        display: table-header-group;
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0;
+        overflow: visible;
+        clip: auto;
+        white-space: normal;
+    }
+
+    #runevel-app #runevel-seo-owner .runevel-owner-table tbody {
+        display: table-row-group;
+        width: auto;
+        min-width: 0;
+    }
+
+    #runevel-app #runevel-seo-owner .runevel-owner-table tr {
+        display: table-row;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    #runevel-app #runevel-seo-owner .runevel-owner-table th,
+    #runevel-app #runevel-seo-owner .runevel-owner-table td {
+        display: table-cell;
+        width: auto;
+        min-width: 0;
+        height: 48px;
+        padding: 12px 16px;
+        border-bottom: 1px solid var(--runevel-line, #CBD5E1);
+        vertical-align: middle;
+    }
+
+    #runevel-app #runevel-seo-owner .runevel-owner-table td::before {
+        display: none;
+        content: none;
+    }
+}
+#runevel-app[data-runevel-screen="pages"] .runevel-metadata + details[data-runevel-section="content"] {
+  margin-top: 16px;
+}
+
+.runevel-metadata-target,
+.runevel-metadata-form,
+.runevel-editor-metadata {
+  max-width: 100%;
+}
+.runevel-metadata-target label,
+.runevel-metadata-field {
+  display: block;
+  margin: 0 0 12px;
+}
+#runevel-app .runevel-metadata-target {
+  display: grid;
+  gap: 16px;
+  max-width: 680px;
+}
+#runevel-app .runevel-metadata-target label {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  min-width: 0;
+}
+#runevel-app .runevel-metadata-target .button {
+  justify-self: start;
+}
+.runevel-metadata-field > span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.runevel-metadata-field input,
+.runevel-metadata-field textarea,
+.runevel-metadata-target input,
+.runevel-metadata-target select {
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  max-width: 100%;
+}
+.runevel-metadata pre,
+.runevel-editor-metadata pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.runevel-metadata-result span,
+.runevel-editor-metadata [data-runevel-meta-status] {
+  overflow-wrap: anywhere;
+}
+.runevel-metadata-field label > span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.runevel-metadata-image-control,
+.runevel-metadata-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.runevel-metadata-image-control input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+.runevel-metadata-choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 12px 0;
+  line-height: 1.4;
+}
+.runevel-metadata-choice input {
+  flex: 0 0 auto;
+  margin: 2px 0 0;
+}
+.runevel-metadata-actions {
+  margin: 14px 0;
+}
+#runevel-app .runevel-auto-link-types {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 24px;
+}
+#runevel-app .runevel-auto-link-types .runevel-metadata-choice {
+  align-items: center;
+  margin: 0;
+}
+#runevel-news-mark,
+#runevel-news-visibility,
+#runevel-video-mark {
+  box-sizing: border-box;
+  width: 100%;
+}
+.runevel-video-clip {
+  max-width: 46rem;
+  margin: 12px 0;
+}
+.runevel-video-clip summary {
+  cursor: pointer;
+}
+.runevel-video-clip .runevel-video-location {
+  overflow-wrap: anywhere;
+}
+.runevel-video-clip .widefat {
+  box-sizing: border-box;
+  width: 100%;
+}
+#runevel-app .runevel-news-terms {
+  margin: 14px 0;
+}
+#runevel-app .runevel-news-term-list {
+  max-height: 12rem;
+  overflow-y: auto;
+}
+#runevel-app .runevel-news-terms [hidden] {
+  display: none;
+}
+.runevel-metadata [hidden],
+.runevel-editor-metadata [hidden] {
+  display: none !important;
+}
+
+.runevel-index-policy,
+.runevel-index-policy .runevel-card,
+.runevel-index-policy form,
+.runevel-index-policy pre {
+  max-width: 100%;
+  min-width: 0;
+}
+.runevel-index-policy {
+  scroll-margin-top: 64px;
+}
+.runevel-index-policy .runevel-index-target {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+.runevel-index-policy .runevel-index-target label {
+  display: block;
+  min-width: 0;
+}
+.runevel-index-policy .runevel-index-target label > span {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+.runevel-index-policy .runevel-index-target > p {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.runevel-index-policy .runevel-index-target > .button {
+  grid-column: 3;
+  grid-row: 1;
+}
+.runevel-index-policy .runevel-card {
+  margin: 14px 0;
+}
+.runevel-index-policy .runevel-metadata-field select,
+.runevel-index-policy .runevel-metadata-field textarea {
+  box-sizing: border-box;
+  width: min(100%, 680px);
+  max-width: 100%;
+}
+.runevel-index-policy .runevel-index-target input,
+.runevel-index-policy .runevel-index-target select {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+}
+@media (max-width: 782px) {
+  .runevel-index-policy .runevel-index-target {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .runevel-index-policy .runevel-index-target .button {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+  }
+}
+.runevel-index-policy pre,
+.runevel-index-policy code {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.runevel-index-policy [hidden] {
+  display: none !important;
+}
+
+.runevel-schema-editor { margin-top: 24px; scroll-margin-top: 48px; }
+.runevel-schema-editor *, .runevel-schema-editor *::before, .runevel-schema-editor *::after { box-sizing: border-box; }
+.runevel-schema-editor form { margin: 16px 0; }
+.runevel-schema-target, .runevel-schema-add, .runevel-schema-actions { display: flex; align-items: end; flex-wrap: wrap; gap: 12px; }
+.runevel-schema-editor label { display: grid; gap: 6px; min-width: 0; }
+.runevel-schema-target label { flex: 1; max-width: 360px; }
+.runevel-schema-editor input[type="text"], .runevel-schema-editor input[type="number"],
+.runevel-schema-editor input[type="url"], .runevel-schema-editor textarea, .runevel-schema-editor select {
+  width: 100%; max-width: 100%; min-width: 0; min-height: 36px; margin: 0;
+}
+.runevel-schema-editor fieldset { min-width: 0; margin: 16px 0; padding: 18px; border: 1px solid var(--runevel-line, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); }
+.runevel-schema-editor legend { max-width: 100%; padding: 0 6px; font-weight: 600; overflow-wrap: anywhere; }
+.runevel-schema-editor .runevel-schema-node { background: #fff; }
+.runevel-schema-editor .runevel-schema-property { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; background: var(--runevel-soft, #F5F7FA); }
+.runevel-schema-editor .runevel-schema-value { grid-column: 1 / -1; }
+.runevel-schema-editor .runevel-schema-choice { display: flex; align-items: flex-start; gap: 8px; margin: 16px 0; }
+.runevel-schema-editor .runevel-schema-choice input { flex: 0 0 auto; margin: 3px 0 0; }
+.runevel-schema-editor .runevel-schema-details { margin: 14px 0; padding: 12px; border: 1px solid var(--runevel-line, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); }
+.runevel-schema-editor .runevel-schema-details summary { cursor: pointer; font-weight: 600; }
+.runevel-schema-editor .runevel-schema-json { display: block; margin-top: 12px; padding: 10px; font-family: monospace; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; resize: vertical; }
+.runevel-schema-editor .runevel-schema-preview, .runevel-schema-editor .runevel-schema-import { margin: 20px 0; padding: 16px; background: var(--runevel-soft, #F5F7FA); border-radius: var(--runevel-panel-radius, 10px); }
+#runevel-app .runevel-schema-import form[enctype="multipart/form-data"] { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; justify-items: start; }
+#runevel-app .runevel-schema-import form[enctype="multipart/form-data"] > label { width: 100%; grid-template-columns: minmax(0, 1fr); }
+#runevel-app .runevel-schema-import input[type="file"] { width: 100%; max-width: 100%; min-width: 0; margin: 0; }
+.runevel-schema-editor .runevel-schema-identity, .runevel-schema-editor code, .runevel-schema-editor pre { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; }
+.runevel-schema-editor .runevel-schema-status, .runevel-schema-editor .runevel-schema-note { margin: 12px 0; }
+.runevel-schema-editor [data-runevel-schema-nodes]:empty { display: none; }
+.runevel-schema-editor[data-runevel-schema-state="error"] .runevel-schema-status,
+.runevel-schema-editor[data-runevel-schema-state="conflict"] .runevel-schema-status,
+.runevel-schema-editor .runevel-schema-field-error { color: var(--runevel-danger, #B91C1C); }
+#runevel-app .runevel-schema-editor input[aria-invalid="true"] {
+  border-color: var(--runevel-danger, #B91C1C);
+  box-shadow: inset 0 0 0 1px var(--runevel-danger, #B91C1C);
+}
+.runevel-schema-editor[aria-busy="true"] .runevel-schema-status::before { content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 8px; border: 2px solid var(--runevel-line, #CBD5E1); border-top-color: var(--runevel-brand, #1D4ED8); border-radius: 50%; animation: runevel-schema-spin 1s linear infinite; }
+@keyframes runevel-schema-spin { to { transform: rotate(360deg); } }
+
+#runevel-app .runevel-navigation-manager { container-type: inline-size; margin: 24px 0; padding: 24px; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; color: #172033; font-size: 16px; line-height: 24px; scroll-margin-top: 48px; }
+#runevel-app .runevel-navigation-manager *, #runevel-app .runevel-navigation-manager *::before, #runevel-app .runevel-navigation-manager *::after { box-sizing: border-box; }
+#runevel-app .runevel-navigation-manager > summary { cursor: pointer; padding: 8px 0; min-height: 44px; }
+#runevel-app .runevel-navigation-manager > summary h2 { display: inline; margin: 0; font-size: 20px; line-height: 28px; }
+#runevel-app .runevel-navigation-manager p { margin: 12px 0; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
+#runevel-app .runevel-navigation-manager h3 { margin: 24px 0 12px; font-size: 18px; line-height: 26px; }
+#runevel-app .runevel-navigation-manager h4 { margin: 12px 0; font-size: 16px; line-height: 24px; }
+#runevel-app .runevel-navigation-manager fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+#runevel-app .runevel-navigation-form { margin: 16px 0 24px; }
+#runevel-app .runevel-navigation-field { display: block; min-width: 0; margin: 16px 0 8px; }
+#runevel-app .runevel-navigation-field > span { display: block; margin-bottom: 8px; font-weight: 600; }
+#runevel-app .runevel-navigation-field input, #runevel-app .runevel-navigation-field textarea, #runevel-app .runevel-navigation-field select { display: block; width: 100%; max-width: 100%; min-height: 44px; padding: 8px; font: inherit; line-height: 24px; border: 1px solid #475569; border-radius: 6px; }
+#runevel-app .runevel-navigation-field textarea { resize: vertical; }
+#runevel-app .runevel-navigation-field select { padding-right: 36px; }
+#runevel-app .runevel-navigation-field .runevel-select-wrap { display: grid; min-width: 0; margin: 0; font-weight: 400; }
+#runevel-app .runevel-select-wrap select, #runevel-app .runevel-select-display { grid-area: 1 / 1; }
+#runevel-app .runevel-navigation-field .runevel-select-wrap select { height: 100%; color: transparent; }
+#runevel-app .runevel-select-wrap option { color: #172033; background: #FFFFFF; }
+#runevel-app .runevel-select-display { box-sizing: border-box; min-width: 0; min-height: 44px; padding: 9px 36px 9px 8px; border: 1px solid transparent; line-height: 24px; overflow-wrap: anywhere; pointer-events: none; z-index: 1; }
+#runevel-app .runevel-select-wrap select:disabled + .runevel-select-display { color: #64748B; }
+#runevel-app .runevel-navigation-field input[readonly] { background: #F5F7FA; }
+#runevel-app .runevel-navigation-choice { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0; min-height: 44px; }
+#runevel-app .runevel-navigation-choice input { flex: 0 0 auto; margin: 4px 0 0; }
+#runevel-app .runevel-navigation-choice > span { min-width: 0; }
+#runevel-app .runevel-navigation-manager .button { max-width: 100%; min-height: 44px; padding: 8px 16px; font-size: 16px; line-height: 24px; height: auto; white-space: normal; overflow-wrap: anywhere; }
+#runevel-app .runevel-navigation-manager .button-primary { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+#runevel-app .runevel-navigation-manager .button-primary:hover { background: #1E40AF; border-color: #1E40AF; color: #FFFFFF; }
+#runevel-app .runevel-navigation-manager a { color: #1D4ED8; }
+#runevel-app .runevel-navigation-extra { margin: 16px 0; padding: 12px 0; border-top: 1px solid #CBD5E1; }
+#runevel-app .runevel-navigation-extra > summary, #runevel-app .runevel-navigation-request > summary, #runevel-app .runevel-navigation-preview summary { cursor: pointer; min-height: 44px; padding: 8px 0; line-height: 24px; overflow-wrap: anywhere; }
+#runevel-app .runevel-navigation-extra > summary { font-weight: 600; }
+#runevel-app .runevel-navigation-manager ul, #runevel-app .runevel-navigation-manager ol { margin: 12px 0 12px 24px; overflow-wrap: anywhere; }
+#runevel-app .runevel-navigation-manager li { margin-bottom: 8px; }
+#runevel-app .runevel-navigation-manager dt { margin-top: 12px; font-weight: 600; }
+#runevel-app .runevel-navigation-manager dd { margin: 4px 0 12px; overflow-wrap: anywhere; }
+#runevel-app .runevel-navigation-preview { margin: 24px 0; padding: 16px; border: 1px solid #CBD5E1; border-radius: 10px; background: #F5F7FA; }
+#runevel-app .runevel-navigation-preview > h3 { margin-top: 0; }
+#runevel-app .runevel-navigation-diff { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#runevel-app .runevel-navigation-diff > div { min-width: 0; }
+#runevel-app .runevel-navigation-manager pre { margin: 12px 0; padding: 12px; max-width: 100%; max-height: 24rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14px; line-height: 20px; background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 6px; }
+#runevel-app .runevel-navigation-manager[data-runevel-navigation-state="error"] .runevel-navigation-status, #runevel-app .runevel-navigation-manager[data-runevel-navigation-state="conflict"] .runevel-navigation-status, #runevel-app .runevel-navigation-error { color: #B91C1C; }
+#runevel-app .runevel-navigation-manager[data-runevel-navigation-state="success"] .runevel-navigation-status { color: #166534; }
+#runevel-app .runevel-navigation-manager :focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+
+#runevel-app .runevel-media-manager { margin: 24px 0; padding: 24px; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; color: #172033; font-size: 16px; line-height: 24px; scroll-margin-top: 48px; }
+#runevel-app .runevel-media-manager *, #runevel-app .runevel-media-manager *::before, #runevel-app .runevel-media-manager *::after { box-sizing: border-box; }
+#runevel-app .runevel-media-manager > summary { cursor: pointer; min-height: 44px; padding: 8px 0; font-size: 20px; line-height: 28px; }
+#runevel-app .runevel-media-manager p, #runevel-app .runevel-media-manager dd, #runevel-app .runevel-media-manager code { overflow-wrap: anywhere; }
+#runevel-app .runevel-media-manager form { margin: 16px 0 24px; }
+#runevel-app .runevel-media-card { min-width: 0; margin: 24px 0; padding: 20px; border: 1px solid #CBD5E1; border-radius: var(--runevel-panel-radius, 10px); }
+#runevel-app .runevel-media-card legend { padding: 0 8px; font-weight: 600; }
+#runevel-app .runevel-media-card img { max-width: 100%; height: auto; }
+#runevel-app .runevel-media-card dl { margin: 12px 0; }
+#runevel-app .runevel-media-datum dt { margin: 12px 0 4px; font-weight: 600; }
+#runevel-app .runevel-media-datum dd { margin: 0 0 12px; }
+#runevel-app .runevel-media-occurrence { margin: 24px 0; padding-top: 16px; border-top: 1px solid #CBD5E1; }
+#runevel-app .runevel-media-field { display: block; min-width: 0; margin: 16px 0; }
+#runevel-app .runevel-media-field > span { display: block; margin-bottom: 8px; font-weight: 600; }
+#runevel-app .runevel-media-field input { display: block; width: 100%; max-width: 100%; min-height: 44px; padding: 8px; border: 1px solid #475569; border-radius: 6px; font: inherit; }
+#runevel-app .runevel-media-choice { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; margin: 16px 0; padding: 8px 0; }
+#runevel-app .runevel-media-choice input { flex: 0 0 20px; width: 20px; height: 20px; margin: 2px 0; }
+#runevel-app .runevel-media-manager .button { min-height: 44px; height: auto; max-width: 100%; padding: 8px 16px; margin: 4px 0; border: 1px solid #475569; border-radius: 6px; font: inherit; line-height: 24px; white-space: normal; overflow-wrap: anywhere; }
+#runevel-app .runevel-media-manager .button-primary { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+#runevel-app .runevel-media-manager .button-primary:hover { background: #1E40AF; border-color: #1E40AF; }
+#runevel-app .runevel-media-comparison { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
+#runevel-app .runevel-media-status[role="alert"] { color: #B91C1C; }
+#runevel-app .runevel-media-manager :focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+@media (max-width: 780px) { #runevel-app .runevel-media-manager { padding: 16px; } #runevel-app .runevel-media-card { padding: 12px; } #runevel-app .runevel-media-comparison { grid-template-columns: minmax(0,1fr); } }
+@container (min-width: 900px) { #runevel-app .runevel-navigation-diff { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 780px) { #runevel-app .runevel-navigation-manager { padding: 16px; } }
+
+#runevel-app .runevel-redirect-manager { container-type: inline-size; margin: 24px 0; padding: 24px; border: 1px solid #CBD5E1; border-radius: 10px; background: #FFFFFF; color: #172033; font-size: 16px; line-height: 24px; scroll-margin-top: 48px; }
+#runevel-app .runevel-redirect-manager > summary { cursor: pointer; padding: 8px 0; min-height: 44px; box-sizing: border-box; }
+#runevel-app .runevel-redirect-manager > summary h2 { display: inline; margin: 0; font-size: 20px; line-height: 28px; }
+#runevel-app .runevel-redirect-manager p { margin: 12px 0; font-size: 16px; line-height: 24px; overflow-wrap: anywhere; }
+#runevel-app .runevel-redirect-manager .runevel-redirect-version { font-size: 14px; line-height: 20px; }
+#runevel-app .runevel-redirect-manager h3 { margin: 24px 0 12px; font-size: 18px; line-height: 26px; }
+#runevel-app .runevel-redirect-manager fieldset { min-width: 0; padding: 0; margin: 0; border: 0; }
+#runevel-app .runevel-redirect-form { margin: 16px 0; }
+#runevel-app .runevel-redirect-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+#runevel-app .runevel-redirect-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#runevel-app .runevel-redirect-field { display: block; min-width: 0; margin-bottom: 16px; }
+#runevel-app .runevel-redirect-field > span { display: block; margin-bottom: 8px; font-weight: 600; }
+#runevel-app .runevel-redirect-field input, #runevel-app .runevel-redirect-field select, #runevel-app .runevel-redirect-field textarea { box-sizing: border-box; display: block; width: 100%; max-width: 100%; min-height: 44px; padding: 8px; font: inherit; line-height: 24px; border: 1px solid #475569; border-radius: 6px; }
+#runevel-app .runevel-redirect-field textarea { resize: vertical; }
+#runevel-app [data-runevel-search-results] { display: flex; flex-wrap: wrap; gap: 8px; }
+#runevel-app [data-runevel-search-results] li { min-width: 0; max-width: 100%; }
+#runevel-app [data-runevel-search-results] .button { max-width: 100%; white-space: normal; overflow-wrap: anywhere; text-align: left; }
+#runevel-app .runevel-redirect-field select { padding-right: 36px; }
+#runevel-app .runevel-redirect-choice { display: flex; align-items: flex-start; gap: 12px; margin: 16px 0; min-height: 44px; }
+#runevel-app .runevel-redirect-choice input { flex: 0 0 auto; margin: 4px 0 0; }
+#runevel-app .runevel-redirect-choice > span { min-width: 0; }
+#runevel-app .runevel-redirect-manager .button { box-sizing: border-box; max-width: 100%; min-height: 44px; padding: 8px 16px; font-size: 16px; line-height: 24px; height: auto; white-space: normal; overflow-wrap: anywhere; }
+#runevel-app .runevel-redirect-manager .button-primary { background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF; }
+#runevel-app .runevel-redirect-manager .button-primary:hover { background: #1E40AF; border-color: #1E40AF; color: #FFFFFF; }
+#runevel-app .runevel-redirect-manager a { color: #1D4ED8; }
+#runevel-app .runevel-redirect-filters { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+#runevel-app .runevel-redirect-filters .runevel-redirect-field { min-width: 0; }
+#runevel-app .runevel-redirect-filters input[type="search"] { max-width: 100%; }
+#runevel-app .runevel-redirect-change-list { overflow-wrap: anywhere; }
+#runevel-app .runevel-redirect-table-wrap th.runevel-redirect-pick { width: 3rem; }
+#runevel-app .runevel-redirect-native-table small { display: block; margin-top: 4px; line-height: 1.5; }
+#runevel-app .runevel-redirect-table-wrap { max-width: 100%; overflow: auto; margin: 16px 0; }
+#runevel-app .runevel-redirect-table-wrap table { width: 100%; table-layout: fixed; border-color: #CBD5E1; }
+#runevel-app .runevel-redirect-table-wrap th, #runevel-app .runevel-redirect-table-wrap td { padding: 12px 16px; font-size: 14px; line-height: 20px; overflow-wrap: anywhere; vertical-align: top; }
+#runevel-app .runevel-redirect-stats { margin: 0; }
+#runevel-app .runevel-redirect-stats > div + div { margin-top: 8px; }
+#runevel-app .runevel-redirect-stats dt { font-weight: 600; }
+#runevel-app .runevel-redirect-stats dd { margin: 0; }
+#runevel-app .runevel-redirect-preview { margin: 24px 0; padding: 16px; border: 1px solid #CBD5E1; border-radius: 10px; background: #F5F7FA; }
+#runevel-app .runevel-redirect-preview > h3 { margin-top: 0; }
+#runevel-app .runevel-redirect-traces { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#runevel-app .runevel-redirect-traces ol { margin: 12px 0 12px 24px; overflow-wrap: anywhere; }
+#runevel-app .runevel-redirect-traces li { margin-bottom: 8px; }
+#runevel-app .runevel-redirect-extra { margin: 16px 0; padding: 12px 0; border-top: 1px solid #CBD5E1; }
+#runevel-app .runevel-redirect-origin-list code,
+#runevel-app .runevel-redirect-request-summary code { overflow-wrap: anywhere; }
+#runevel-app [data-runevel-request-row] { margin-bottom: 16px; }
+#runevel-app [data-runevel-request-row] input,
+#runevel-app [data-runevel-request-row] select,
+#runevel-app [data-runevel-target-search] input[type="search"],
+#runevel-app #runevel-redirect-missing .runevel-redirect-field input,
+#runevel-app #runevel-redirect-missing .runevel-redirect-field select,
+#runevel-app #runevel-redirect-log .runevel-redirect-field input,
+#runevel-app [data-runevel-response-headers] input,
+#runevel-app #runevel-redirect-native-import .runevel-redirect-field select { margin-inline: 0; }
+#runevel-app [data-runevel-header-presets] { margin-bottom: 16px; }
+#runevel-app [data-runevel-header-presets] summary { cursor: pointer; margin: 12px 0; }
+#runevel-app .runevel-redirect-traces code { overflow-wrap: anywhere; }
+#runevel-app .runevel-redirect-extra > summary { cursor: pointer; font-weight: 600; min-height: 44px; line-height: 24px; padding: 8px 0; box-sizing: border-box; }
+#runevel-app .runevel-redirect-manager[data-runevel-redirect-state="error"] .runevel-redirect-status, #runevel-app .runevel-redirect-manager[data-runevel-redirect-state="conflict"] .runevel-redirect-status, #runevel-app .runevel-redirect-error { color: #B91C1C; }
+#runevel-app .runevel-redirect-manager[data-runevel-redirect-state="success"] .runevel-redirect-status { color: #166534; }
+#runevel-app .runevel-redirect-manager[data-runevel-redirect-state="loading"] .runevel-redirect-status { color: #475569; }
+#runevel-app .runevel-redirect-manager :focus-visible { outline: 2px solid #1D4ED8; outline-offset: 2px; }
+#runevel-app .runevel-redirect-pagination { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+@container (min-width: 900px) { #runevel-app .runevel-redirect-traces { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 767px) {
+  #runevel-app .runevel-redirect-manager { padding: 16px; }
+  #runevel-app .runevel-redirect-grid, #runevel-app .runevel-redirect-grid--two { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  #runevel-app .runevel-redirect-table-wrap thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
+  #runevel-app .runevel-redirect-table-wrap tr { display: block; border-bottom: 1px solid #CBD5E1; }
+  #runevel-app .runevel-redirect-table-wrap td { display: block; }
+  #runevel-app .runevel-redirect-table-wrap td::before { content: attr(data-label); display: block; font-weight: 600; margin-bottom: 4px; }
+  #runevel-app .runevel-redirect-table-wrap td.runevel-redirect-pick::before { content: none; }
+  #runevel-app .runevel-redirect-native-table td { padding: 5px 12px; }
+  #runevel-app .runevel-redirect-native-table td:empty { display: none; }
+  #runevel-app .runevel-redirect-native-table td:first-child { padding-top: 10px; }
+  #runevel-app .runevel-redirect-native-table td:last-child { padding-bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .runevel-schema-editor[aria-busy="true"] .runevel-schema-status::before { animation: none; } }
+@media (max-width: 782px) {
+  .runevel-schema-editor fieldset { padding: 12px; }
+  .runevel-schema-editor .runevel-schema-property { grid-template-columns: minmax(0, 1fr); }
+  .runevel-schema-editor .runevel-schema-add, .runevel-schema-editor .runevel-schema-target { display: grid; grid-template-columns: minmax(0, 1fr); }
+  .runevel-schema-editor .runevel-schema-target label { max-width: none; }
+  .runevel-schema-editor .button { max-width: 100%; height: auto; min-height: 36px; white-space: normal; overflow-wrap: anywhere; }
+}
+
+/* Own SEO transfer interface. */
+#runevel-app .runevel-seo-import-form { display: block; max-width: 100%; }
+#runevel-app .runevel-seo-import-form > p { max-width: 100%; }
+#runevel-app .runevel-seo-import-form > p > label { display: block; margin-bottom: .5rem; }
+#runevel-app .runevel-seo-import-form input[type="file"] { max-width: 100%; }
+#runevel-app .runevel-seo-import-form + .runevel-seo-import-form { border-top: 1px solid #D1D5DB; margin-top: 1.5rem; padding-top: 1.5rem; }
+#runevel-app .runevel-import-format-help { margin-bottom: 1.5rem; }
+#runevel-app .runevel-seo-import-form textarea { width: min(100%, 36rem); box-sizing: border-box; }
+#runevel-app .runevel-seo-import-form button[data-runevel-slot="dry_run"] { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+#runevel-app .runevel-import-table { table-layout: fixed; width: 100%; }
+#runevel-app .runevel-import-table td, #runevel-app .runevel-import-table th { overflow-wrap: anywhere; vertical-align: top; }
+#runevel-app .runevel-import-value { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; margin: 0; }
+#runevel-app .runevel-import-fields { margin: 0; }
+#runevel-app .runevel-import-fields dt { font-weight: 600; }
+#runevel-app .runevel-import-fields dd { margin: 0 0 .75em; }
+#runevel-app .runevel-import-mobile-caption { display: none; }
+@media (max-width: 782px) {
+  #runevel-app .runevel-table-wrap .runevel-import-table td { display: block; }
+  #runevel-app .runevel-table-wrap .runevel-import-table td::before { content: none; }
+  #runevel-app .runevel-table-wrap .runevel-import-table .runevel-import-mobile-caption { display: block; color: var(--runevel-muted, #475569); font-weight: 600; margin-bottom: 4px; }
+}
+
+/* Commerce keeps every public field readable in a keyboard-accessible scroll region. */
+#runevel-app .runevel-commerce-table-scroll { max-width: 100%; overflow-x: auto; margin: 24px 0; border: 1px solid var(--runevel-line); border-radius: 6px; }
+#runevel-app .runevel-commerce-table { min-width: 1520px; width: 100%; border: 0; table-layout: auto; }
+#runevel-app .runevel-commerce-table th, #runevel-app .runevel-commerce-table td { padding: 12px 16px; font-size: 14px; line-height: 20px; vertical-align: top; overflow-wrap: normal; word-break: normal; }
+#runevel-app .runevel-commerce-table th:first-child { min-width: 220px; }
+#runevel-app .runevel-commerce-table a { overflow-wrap: break-word; }
+#runevel-app .runevel-commerce-table [data-runevel-slot="sku-value"], #runevel-app .runevel-commerce-table [data-runevel-slot="price-value"], #runevel-app .runevel-commerce-table [data-runevel-slot="currency-value"], #runevel-app .runevel-commerce-table [data-runevel-slot="gtin-value"] { white-space: nowrap; }
+#runevel-app .runevel-commerce-table-scroll:focus-visible { outline: 2px solid var(--runevel-brand); outline-offset: 2px; }
+#runevel-app .runevel-commerce-product-notes { margin: 24px 0; }
+#runevel-app .runevel-commerce-product-notes h3 { margin: 0 0 12px; }
+#runevel-app .runevel-commerce-product-notes blockquote { margin: 12px 0; padding-left: 16px; border-left: 3px solid var(--runevel-line); }
+#runevel-app .runevel-commerce-product-notes ul { margin: 8px 0 0; padding-left: 24px; list-style: disc; }
+#runevel-app .runevel-commerce-product-notes li > a[href] { display: inline-flex; }
+
+/* Own content analysis; no rules for unrelated screens. */
+.runevel-content-pane { padding: 12px; overflow-wrap: anywhere; }
+.runevel-content-pane label { display: block; margin: 14px 0 5px; }
+.runevel-content-pane textarea, .runevel-content-pane select { width: 100%; max-width: 100%; min-height: 44px; box-sizing: border-box; }
+.runevel-content-pane button, .runevel-content-pane button.button { min-height: 44px; margin: 12px 0; white-space: normal; }
+
+#runevel-opportunities pre { max-width: 100%; white-space: pre-wrap; overflow-wrap: anywhere; }
+#runevel-opportunities output { overflow-wrap: anywhere; }
+#runevel-opportunities button.button { min-height: 44px; }
+.runevel-content-pane details { margin: 10px 0; }
+.runevel-content-pane summary { min-height: 44px; cursor: pointer; }
+.runevel-content-pane code, .runevel-content-pane output { white-space: pre-wrap; overflow-wrap: anywhere; }
+.runevel-content-pane dd { margin: 3px 0 12px; }
+.runevel-content-finding, .runevel-content-phrase { border-top: 1px solid var(--runevel-line, #CBD5E1); margin-top: 12px; padding-top: 12px; }
+.runevel-content-synonyms li { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.runevel-content-pane .runevel-content-synonyms button.button { margin: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+.runevel-content-pane iframe { width: 100%; height: 280px; border: 1px solid var(--runevel-line, #CBD5E1); box-sizing: border-box; margin: 12px 0; }
+/* Finite native link graph: long URLs, IDs and raw spans stay inside each card. */
+.runevel-link-graph .runevel-link-value,
+.runevel-link-graph .runevel-link-source-title,
+.runevel-link-graph .runevel-anchor-distribution dt {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.runevel-link-graph pre.runevel-link-value {
+    white-space: pre-wrap;
+    max-height: 24rem;
+    overflow: auto;
+}
+.runevel-link-graph form[data-runevel-link-write] {
+    margin-block: 0.75rem;
+}
+.runevel-link-graph form[data-runevel-link-write] > label,
+.runevel-link-graph form[data-runevel-link-write] .runevel-card > label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    overflow-wrap: anywhere;
+    margin-block-end: 0.5rem;
+}
+.runevel-link-graph form[data-runevel-link-write] label > input[type="checkbox"] {
+    flex: none;
+    margin: 0;
+}
+.runevel-link-graph .runevel-selected-link {
+    border-bottom: 1px solid var(--runevel-line, #CBD5E1);
+    padding-block: 0.75rem;
+}
+.runevel-languages-editor { margin-top: 24px; }
+.runevel-languages-form, .runevel-languages-select { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; max-width: 960px; }
+.runevel-languages-form label, .runevel-languages-select label { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.runevel-languages-form label:has(input[type="checkbox"]) { display: block; }
+.runevel-languages-row { display: grid; grid-template-columns: minmax(160px, 1fr) minmax(96px, .5fr) minmax(220px, 1.5fr); gap: 12px; margin: 12px 0; }
+.runevel-languages-form input:not([type="checkbox"]), .runevel-languages-form select, .runevel-languages-select select { width: 100%; max-width: 100%; min-width: 0; }
+.runevel-languages-form button, .runevel-languages-select button { align-self: flex-start; white-space: normal; }
+.runevel-languages-table-scroll { overflow-x: auto; max-width: 100%; }
+.runevel-languages-table-scroll td, .runevel-languages-preview li { overflow-wrap: anywhere; }
+@media (max-width: 782px) { .runevel-languages-row { grid-template-columns: minmax(0, 1fr); } }
+#runevel-app .runevel-measurement-observation {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--runevel-border, #d5dce5);
+  border-radius: 10px;
+}
+#runevel-app .runevel-measurement-observation > summary {
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+#runevel-app .runevel-measurement-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 24px;
+  margin-top: 20px;
+}
+#runevel-app .runevel-measurement-grid > details {
+  min-width: 0;
+}
+#runevel-app .runevel-measurement-grid dl {
+  margin: 16px 0;
+}
+#runevel-app .runevel-measurement-grid dt {
+  margin-top: 12px;
+  font-weight: 600;
+}
+#runevel-app .runevel-measurement-grid dd {
+  margin: 4px 0 0;
+  overflow-wrap: anywhere;
+}
+#runevel-app .runevel-measurement-grid code {
+  white-space: normal;
+}
+#runevel-app .runevel-measurement-grid .button {
+  max-width: 100%;
+  white-space: normal;
+}
+#runevel-app .runevel-measurement-weekly-table code,
+#runevel-app .runevel-measurement-observation code {
+  font: inherit;
+}
+#runevel-app .runevel-measurement-chart {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid var(--runevel-border, #d5dce5);
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+#runevel-app .runevel-measurement-chart figcaption p {
+  margin: 8px 0 16px;
+}
+#runevel-app .runevel-measurement-chart-row + .runevel-measurement-chart-row {
+  margin-top: 16px;
+}
+#runevel-app .runevel-measurement-chart-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 8px;
+}
+#runevel-app .runevel-measurement-chart-label code {
+  white-space: normal;
+  font-size: 14px;
+  line-height: 20px;
+}
+#runevel-app .runevel-measurement-chart-label strong {
+  margin-left: auto;
+}
+#runevel-app .runevel-measurement-chart-track {
+  height: 18px;
+  background: var(--runevel-canvas, #F5F7FA);
+  border-radius: 4px;
+  overflow: hidden;
+}
+#runevel-app .runevel-measurement-chart-track span {
+  display: block;
+  height: 100%;
+  background: var(--runevel-primary, #1D4ED8);
+  border-radius: 4px;
+}
+#runevel-app .runevel-measurement-chart-unknown {
+  height: 18px;
+  box-sizing: border-box;
+  border: 1px dashed #65758b;
+  border-radius: 4px;
+}
+@media (min-width: 783px) {
+  @container runevel-panel (min-width: 720px) {
+    #runevel-app .runevel-table-wrap .runevel-measurement-weekly-table {
+      min-width: 3240px;
+      table-layout: fixed;
+    }
+    #runevel-app .runevel-table-wrap .runevel-measurement-decision-table {
+      min-width: 2520px;
+      table-layout: fixed;
+    }
+    #runevel-app .runevel-table-wrap .runevel-measurement-typed-table {
+      min-width: 1800px;
+      table-layout: fixed;
+    }
+    #runevel-app .runevel-table-wrap .runevel-measurement-cohort-table {
+      min-width: 1600px;
+      table-layout: fixed;
+    }
+    #runevel-app .runevel-measurement-cohort-table th:first-child,
+    #runevel-app .runevel-measurement-cohort-table td:first-child {
+      width: 320px;
+    }
+    #runevel-app .runevel-measurement-decision-table th:nth-child(-n+2),
+    #runevel-app .runevel-measurement-decision-table td:nth-child(-n+2) {
+      width: 128px;
+    }
+  }
+}
+@container runevel-panel (max-width: 719px) {
+  #runevel-app .runevel-measurement-weekly-table td[aria-hidden="true"] {
+    display: none;
+  }
+}
+@media (max-width: 782px) {
+  #runevel-app .runevel-measurement-weekly-table td[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+@container runevel-panel (max-width: 1099px) {
+  #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table.runevel-measurement-weekly-table td > details {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table.runevel-measurement-weekly-table td.runevel-weekly-comparability {
+    display: block;
+    overflow-wrap: normal;
+  }
+  #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table.runevel-measurement-weekly-table td.runevel-weekly-comparability::before {
+    display: block;
+    margin-bottom: 4px;
+  }
+  #runevel-app .runevel-measurement-weekly-table .runevel-weekly-comparability p {
+    margin: 4px 0 0;
+  }
+}
+
+/* Audit reasons cannot shrink date, version and object identity columns. */
+@media (min-width: 783px) {
+  @container runevel-panel (min-width: 1000px) {
+    #runevel-app .runevel-table-wrap .runevel-audit-table {
+      min-width: 1000px;
+      table-layout: fixed;
+    }
+    #runevel-app .runevel-audit-table th:nth-child(1),
+    #runevel-app .runevel-audit-table td:nth-child(1) { width: 140px; }
+    #runevel-app .runevel-audit-table th:nth-child(2),
+    #runevel-app .runevel-audit-table td:nth-child(2) { width: 120px; }
+    #runevel-app .runevel-audit-table th:nth-child(3),
+    #runevel-app .runevel-audit-table td:nth-child(3) { width: 176px; }
+    #runevel-app .runevel-audit-table th:nth-child(4),
+    #runevel-app .runevel-audit-table td:nth-child(4) { width: 216px; }
+    #runevel-app .runevel-audit-table th:nth-child(5),
+    #runevel-app .runevel-audit-table td:nth-child(5) { width: 104px; }
+  }
+}
+
+@media (min-width: 783px) {
+  @container runevel-panel (min-width: 720px) and (max-width: 999px) {
+    #runevel-app .runevel-table-wrap .runevel-audit-table {
+      min-width: 0;
+      table-layout: auto;
+    }
+    #runevel-app .runevel-audit-table th,
+    #runevel-app .runevel-audit-table td {
+      overflow-wrap: normal;
+      word-break: normal;
+    }
+  }
+}
+
+/* A narrow preview-action layout rule; no control or copy changes. */
+#runevel-app .runevel-preview form { margin: 0 0 8px; }
+@media (min-width: 768px) {
+  #runevel-app .runevel-preview .widefat td:nth-child(2),
+  #runevel-app .runevel-preview .widefat td:nth-child(3) { min-width: 8rem; white-space: nowrap; }
+}
+
+
+/* Native metadata controls: readable groups and a separate bulk action. */
+#runevel-app .runevel-metadata-form { display: grid; gap: 24px; }
+#runevel-app .runevel-metadata-inheritance { margin: 0; padding: 12px 16px; background: var(--runevel-soft); border-left: 3px solid var(--runevel-brand); }
+#runevel-app .runevel-metadata-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+#runevel-app .runevel-metadata-form .runevel-metadata-field { display: grid; gap: 8px; min-width: 0; margin: 0; align-content: start; }
+#runevel-app .runevel-metadata-form .runevel-metadata-field > span { margin: 0; }
+#runevel-app .runevel-metadata-fields input, #runevel-app .runevel-metadata-fields textarea { width: 100%; max-width: 100%; margin: 0; }
+#runevel-app .runevel-metadata-fields textarea { resize: vertical; }
+#runevel-app .runevel-metadata-field--canonical, #runevel-app .runevel-metadata-field--social_image_id, #runevel-app .runevel-metadata-field--social_image_alt { grid-column: 1 / -1; }
+#runevel-app .runevel-metadata-options { padding: 16px; border: 1px solid var(--runevel-line); border-radius: 10px; }
+#runevel-app .runevel-metadata-options .runevel-metadata-choice { margin: 0; }
+#runevel-app .runevel-metadata-options .runevel-metadata-choice + .runevel-metadata-choice { margin-top: 16px; }
+#runevel-app .runevel-metadata-bulk { padding: 16px; border: 1px solid var(--runevel-line); border-radius: 10px; }
+#runevel-app .runevel-metadata-bulk summary { cursor: pointer; font-weight: 600; }
+#runevel-app .runevel-metadata-bulk[open] .runevel-metadata-field { margin-top: 16px; }
+#runevel-app .runevel-metadata-form > .button { justify-self: start; }
+#runevel-app .runevel-metadata-form + .runevel-metadata-result { margin-top: 24px; }
+#runevel-app .runevel-registry-table { table-layout: auto; }
+#runevel-app .runevel-registry-table th, #runevel-app .runevel-registry-table td { word-break: normal; overflow-wrap: normal; }
+#runevel-app .runevel-registry-table td:first-child { min-width: 180px; overflow-wrap: anywhere; }
+#runevel-app .runevel-registry-table td:nth-child(3) { min-width: 160px; }
+#runevel-app .runevel-registry-type a { overflow-wrap: normal; word-break: normal; }
+#runevel-app .runevel-registry-table-wrap:focus-visible { outline: 2px solid var(--runevel-brand); outline-offset: 2px; }
+@container runevel-panel (max-width: 719px) {
+ #runevel-app .runevel-metadata-fields { grid-template-columns: minmax(0, 1fr); }
+ #runevel-app .runevel-registry-table td:first-child, #runevel-app .runevel-registry-table td:nth-child(3) { min-width: 0; }
+}
+
+/* Separate resolved output, confirmation preview, and rollback action. */
+#runevel-app #runevel-metadata .runevel-metadata-result + [data-runevel-meta-preview],
+#runevel-app #runevel-metadata .runevel-metadata-result + form { margin-top: 24px; }
+
+/* Localized native file picker: keep the real input and keyboard focus. */
+#runevel-app .runevel-file-picker { position: relative; display: flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; margin: 0; padding: 8px 16px; box-sizing: border-box; cursor: pointer; }
+#runevel-app .runevel-file-picker input[type="file"] { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#runevel-app .runevel-file-picker:focus-within { outline: 2px solid var(--runevel-brand); outline-offset: 2px; }
+#runevel-app .runevel-schema-import .runevel-file-picker { width: fit-content; max-width: 100%; }
+
+
+#runevel-app #runevel-page-plans > form:not(.runevel-form-grid) {
+    margin-bottom: 12px;
+}
+
+/* The native skip link becomes visible while it has keyboard focus. */
+#runevel-app .screen-reader-text[href="#runevel-panel"]:focus {
+    position: static;
+    display: inline-flex;
+    align-items: center;
+    clip: auto;
+    clip-path: none;
+    width: auto;
+    height: auto;
+    min-height: 44px;
+    max-width: 100%;
+    margin: 0;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    overflow: visible;
+    color: var(--runevel-brand);
+    background: #fff;
+    border: 1px solid var(--runevel-line);
+}
+
+/* Keep the native import job actions separated by the catalog button gap. */
+#runevel-app .runevel-import-job > form { display: flex; margin: 0; }
+#runevel-app .runevel-import-job > form + form { margin-top: 8px; }
+#runevel-app .runevel-import-job > form > input[type="submit"] { margin: 0; }
+
+/* Обычные слова не уменьшают естественную ширину колонок; непрерывные адреса переносятся при необходимости. */
+#runevel-app #runevel-query-groups .runevel-responsive-table th,
+#runevel-app #runevel-query-groups .runevel-responsive-table td {
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+#runevel-app #runevel-query-groups .runevel-responsive-table td:nth-child(2) { overflow-wrap: normal; }
+#runevel-app #runevel-query-groups .runevel-form-grid button[type="submit"] {
+    white-space: normal;
+    height: auto;
+}
+@container runevel-panel (min-width: 900px) {
+    #runevel-app #runevel-query-groups .runevel-responsive-table td:first-child { min-width: 180px; }
+}
+/* Восемь колонок «Запросов» используют те же подписанные карточки на более узкой панели. */
+@container runevel-panel (min-width: 720px) and (max-width: 899px) {
+    #runevel-app #runevel-query-groups .runevel-table-wrap { overflow: visible; border: 0; background: transparent; }
+    #runevel-app #runevel-query-groups .runevel-responsive-table,
+    #runevel-app #runevel-query-groups .runevel-responsive-table tbody,
+    #runevel-app #runevel-query-groups .runevel-responsive-table tr { display: block; width: 100%; min-width: 0; }
+    #runevel-app #runevel-query-groups .runevel-responsive-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    #runevel-app #runevel-query-groups .runevel-responsive-table tr { margin: 0 0 14px; overflow: hidden; border: 1px solid var(--runevel-line, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    #runevel-app #runevel-query-groups .runevel-responsive-table td { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(180px,30%) minmax(0,1fr); gap: 16px; height: auto; min-height: 48px; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--runevel-line, #CBD5E1); background: transparent; text-align: left; white-space: normal; }
+    #runevel-app #runevel-query-groups .runevel-responsive-table td:last-child { border-bottom: 0; }
+    #runevel-app #runevel-query-groups .runevel-responsive-table td::before { content: attr(data-label); color: var(--runevel-muted, #475569); font-weight: 600; }
+}
+
+/* Обычные слова Signals сохраняют естественную ширину, непрерывные URL переносятся. */
+#runevel-app .runevel-table-wrap .runevel-signals-table { table-layout: auto; }
+#runevel-app .runevel-table-wrap .runevel-signals-table th,
+#runevel-app .runevel-table-wrap .runevel-signals-table td,
+#runevel-app .runevel-table-wrap .runevel-signals-table td::before {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+#runevel-app .runevel-table-wrap .runevel-signals-table td:first-child { overflow-wrap: anywhere; }
+#runevel-app .runevel-signals-table .runevel-period-zone { display: block; }
+
+/* Узкая панель Signals показывает все восемь полей в подписанных карточках. */
+@container runevel-panel (min-width: 720px) and (max-width: 899px) {
+    #runevel-app .runevel-signals-table-wrap { overflow: visible; border: 0; background: transparent; }
+    #runevel-app .runevel-signals-table.runevel-responsive-table,
+    #runevel-app .runevel-signals-table.runevel-responsive-table tbody,
+    #runevel-app .runevel-signals-table.runevel-responsive-table tr { display: block; width: 100%; min-width: 0; }
+    #runevel-app .runevel-signals-table.runevel-responsive-table thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+    #runevel-app .runevel-signals-table.runevel-responsive-table tr { margin: 0 0 14px; overflow: hidden; border: 1px solid var(--runevel-line, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+    #runevel-app .runevel-signals-table.runevel-responsive-table td { display: grid; width: 100%; min-width: 0; grid-template-columns: minmax(180px,30%) minmax(0,1fr); gap: 16px; height: auto; min-height: 48px; padding: 10px 12px; border: 0; border-bottom: 1px solid var(--runevel-line, #CBD5E1); background: transparent; text-align: left; white-space: normal; }
+    #runevel-app .runevel-signals-table.runevel-responsive-table td:last-child { border-bottom: 0; }
+    #runevel-app .runevel-signals-table.runevel-responsive-table td::before { content: attr(data-label); color: var(--runevel-muted, #475569); font-weight: 600; }
+}
+#runevel-app .runevel-signals-table .runevel-period-value,
+#runevel-app .runevel-signals-table .runevel-period-zone { overflow-wrap: normal; word-break: normal; }
+
+/* Results: подписи 14/20; значения, поля и строки данных 16/24. */
+#runevel-app[data-runevel-screen="results"] .runevel-form-grid > label,
+#runevel-app[data-runevel-screen="results"] .runevel-common-filters > label {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app[data-runevel-screen="results"] .runevel-form-grid input:not(.button):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]),
+#runevel-app[data-runevel-screen="results"] .runevel-form-grid select,
+#runevel-app[data-runevel-screen="results"] .runevel-form-grid textarea,
+#runevel-app[data-runevel-screen="results"] .runevel-common-filters input:not(.button):not([type="hidden"]):not([type="checkbox"]):not([type="radio"]) {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app[data-runevel-screen="results"] .runevel-table-wrap tbody td,
+#runevel-app[data-runevel-screen="results"] .runevel-table-wrap tbody td code {
+    font-size: 16px;
+    line-height: 24px;
+}
+
+#runevel-app[data-runevel-screen="results"] .runevel-table-wrap tbody td > details > summary {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Results: подписи адаптивных ячеек 14/20, отступы 12x16. */
+#runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table tbody td {
+    padding: 12px 16px;
+}
+
+#runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table tbody td::before {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app .runevel-measurement-period-error {
+    display: block;
+    margin-top: 8px;
+    color: var(--runevel-danger);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+#runevel-app #runevel-measurement-period[aria-invalid="true"] {
+    border-color: var(--runevel-danger);
+}
+
+#runevel-app .runevel-read-error,
+#runevel-app .runevel-measurement-validation {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--runevel-danger);
+    background: #fef2f2;
+    color: var(--runevel-danger);
+}
+
+#runevel-app [data-runevel-state="validation_error"] .runevel-form-grid {
+    align-items: start;
+}
+
+
+/* Match the presentation of equal-level Pages disclosures. */
+#runevel-app[data-runevel-screen="pages"] details:is(
+    .runevel-redirect-manager, [data-runevel-section="content"], [data-runevel-section="navigation"],
+    [data-runevel-section="media"], [data-runevel-section="commerce"]
+):not([open]) {
+    padding: 16px 24px;
+}
+
+#runevel-app[data-runevel-screen="pages"] details:is(
+    .runevel-redirect-manager, [data-runevel-section="content"], [data-runevel-section="navigation"],
+    [data-runevel-section="media"], [data-runevel-section="commerce"]
+) > summary {
+    min-height: 44px;
+    padding: 8px 0;
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+#runevel-app[data-runevel-screen="pages"] :is(.runevel-redirect-manager, .runevel-navigation-manager) > summary h2 {
+    display: inline;
+    margin: 0;
+    font: inherit;
+}
+
+#runevel-app #runevel-store-period,
+#runevel-app .runevel-seo-import-form select {
+    padding-inline-end: 32px;
+}
+
+/* History records keep their native audit data and declared readable table tokens. */
+#runevel-app[data-runevel-screen="history"] .runevel-history-actions { margin: 16px 0; }
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table { min-width: 0; width: 100%; }
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table td {
+    font-size: 16px; line-height: 24px; padding: 12px 16px; color: #172033;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-history-community-table td:nth-child(2) {
+    overflow-wrap: anywhere; word-break: normal;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table th {
+    font-size: 14px; line-height: 20px; padding: 12px 16px;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table td::before {
+    font-size: 14px; line-height: 20px;
+}
+@media (min-width: 783px) {
+    #runevel-app[data-runevel-screen="history"] .runevel-history-community-table { table-layout: fixed; }
+}
+
+/* Author tokens: table text 14/20; responsive card values retain body 16/24. */
+@media (min-width: 783px) {
+    #runevel-app[data-runevel-screen="history"] .runevel-audit-table td {
+        font-size: 14px; line-height: 20px;
+    }
+}
+
+
+/* History captions wrap only between words; long opaque values use their own span. */
+#runevel-app[data-runevel-screen="history"] .runevel-common-filters > label {
+    font-size: 14px; line-height: 20px;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table th,
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table th > span,
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table td::before,
+#runevel-app[data-runevel-screen="history"] .runevel-audit-table summary {
+    overflow-wrap: normal; word-break: normal;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-history-object-id {
+    overflow-wrap: anywhere; word-break: normal;
+}
+@media (min-width: 783px) {
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table {
+        min-width: 780px;
+        table-layout: auto;
+    }
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table th,
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table td {
+        padding-inline: 12px;
+        overflow-wrap: normal;
+        word-break: normal;
+    }
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table td:last-child {
+        overflow-wrap: anywhere;
+    }
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table td summary {
+        display: block;
+        position: relative;
+        margin-block-start: 6px;
+        padding-block: 8px;
+        padding-inline-start: 14px;
+        list-style: none;
+    }
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table td summary::-webkit-details-marker {
+        display: none;
+    }
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table td summary::before {
+        position: absolute;
+        inset-block-start: 13px;
+        inset-inline-start: 0;
+        border-block: 5px solid transparent;
+        border-inline-start: 8px solid currentColor;
+        content: "";
+    }
+    #runevel-app[data-runevel-screen="history"] .runevel-history-pro-table td details[open] > summary::before {
+        transform: rotate(90deg);
+    }
+}
+
+/* Only the genuine empty History branch: one heading, paragraph and supported next action. */
+#runevel-app[data-runevel-screen="history"] .runevel-history-empty h3 {
+    margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-history-empty p {
+    margin: 8px 0 0; font-size: 16px; line-height: 24px;
+}
+#runevel-app[data-runevel-screen="history"] .runevel-history-empty form {
+    margin: 16px 0 0;
+}
+
+/* Settings: exact table-cell padding is retained in responsive SEO cards. */
+#runevel-app[data-runevel-screen="settings"] #runevel-seo-owner .runevel-responsive-table tbody td {
+    padding: 12px 16px;
+}
+
+/* Ошибка существующего Source JSON: рядом с полем, без переноса WordPress notice. */
+#runevel-app .runevel-entity-error-summary {
+    border-left-color: transparent;
+    background-image: linear-gradient(to right, var(--runevel-danger) 0 3px, transparent 3px 100%);
+}
+#runevel-app .runevel-entity-source-field-error {
+    grid-column: 2;
+    grid-row: 4;
+    align-self: start;
+    margin: 0;
+    color: var(--runevel-danger);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+}
+@media (max-width: 960px) {
+    #runevel-app .runevel-entity-source-field-error {
+        grid-row: 5;
+    }
+}
+@media (max-width: 782px) {
+    #runevel-app .runevel-entity-source-field-error {
+        grid-column: auto;
+        grid-row: auto;
+    }
+}
+
+/* Возврат к проверке после отклонённого действия на последнем шаге. */
+.runevel-wizard[data-runevel-screen="wizard-done"] .runevel-error-summary { margin: 12px 0 20px; }
+.runevel-wizard [data-runevel-done-error] { border-left: 4px solid #B91C1C; padding: 12px; }
+.runevel-wizard [data-runevel-done-error] .runevel-wizard-field-error { margin: 0 0 12px; font-size: 14px; line-height: 20px; }
+.runevel-wizard [data-runevel-done-error] .runevel-wizard-actions { margin-top: 0; }
+.runevel-wizard #runevel-wizard-review-return:focus { outline: 2px solid var(--runevel-brand, #1D4ED8); outline-offset: 2px; }
+
+/* Цвета нативных элементов меняются только внутри собственных корней. */
+#runevel-app,
+.runevel-wizard {
+    --runevel-brand: #1D4ED8;
+    --runevel-brand-dark: #1E40AF;
+    --runevel-control-radius: 6px;
+    --wp-admin-theme-color: #1D4ED8;
+    --wp-admin-theme-color--rgb: 29,78,216;
+    --wp-admin-theme-color-darker-10: #1E40AF;
+    --wp-admin-theme-color-darker-10--rgb: 30,64,175;
+    --wp-admin-theme-color-darker-20: #1E40AF;
+    --wp-admin-theme-color-darker-20--rgb: 30,64,175;
+}
+
+#runevel-app :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.button), select, textarea),
+.runevel-wizard :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.button), select, textarea) {
+    border-radius: var(--runevel-control-radius);
+}
+
+.runevel-wizard :is(input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.button), select, textarea) {
+    color: inherit;
+}
+
+.runevel-wizard .button,
+.runevel-wizard button {
+    border-radius: var(--runevel-control-radius);
+    border-color: var(--runevel-brand);
+    color: var(--runevel-brand);
+    background: #FFFFFF;
+}
+
+.runevel-wizard .button-primary {
+    border-color: var(--runevel-brand);
+    color: #FFFFFF;
+    background: var(--runevel-brand);
+}
+
+.runevel-wizard .button:hover,
+.runevel-wizard button:hover {
+    border-color: var(--runevel-brand-dark);
+    color: var(--runevel-brand-dark);
+}
+
+.runevel-wizard .button-primary:hover {
+    border-color: var(--runevel-brand-dark);
+    color: #FFFFFF;
+    background: var(--runevel-brand-dark);
+}
+
+.runevel-wizard-main h1 {
+    color: inherit;
+}
+
+/* Наследование базового текста устраняет Core-цвета только в собственном UI. */
+#runevel-app :is(h1, h2, h3, h4, h5, h6),
+.runevel-wizard :is(h1, h2, h3, h4, h5, h6) {
+    color: inherit;
+}
+
+#runevel-app :where(table.widefat) {
+    color: var(--runevel-ink);
+}
+
+#runevel-app :where(.widefat thead, .widefat tbody, .widefat tfoot, .widefat td, .widefat th) {
+    color: inherit;
+}
+
+.runevel-wizard label {
+    color: inherit;
+}
+
+/* Технические значения предпросмотра сохраняют размер основного текста. */
+#runevel-app .runevel-links-preview code {
+    font-size: inherit;
+    line-height: inherit;
+}
+
+/* Пустая после фильтра сетка не оставляет собственные интервалы. */
+#runevel-app[data-runevel-screen="links"] .runevel-card-grid:not(:has(> :not([hidden]))) {
+    display: none;
+}
+
+
+/* Широкие списки сохраняют все поля и читаемые подписи при ограниченной панели. */
+@container runevel-panel (min-width: 720px) and (max-width: 1099px) {
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap:has(.runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table)) {
+        overflow: visible;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table),
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) tbody,
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) tr,
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) td {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) tr {
+        margin: 0 0 14px;
+        overflow: hidden;
+        border: 1px solid var(--runevel-line, #CBD5E1);
+        border-radius: var(--runevel-panel-radius, 10px);
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) td {
+        display: grid;
+        grid-template-columns: minmax(180px, 30%) minmax(0, 1fr);
+        gap: 16px;
+        height: auto;
+        min-height: 48px;
+        padding: 10px 12px;
+        border: 0;
+        border-bottom: 1px solid var(--runevel-line, #CBD5E1);
+        background: transparent;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        word-break: normal;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) td:last-child {
+        border-bottom: 0;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) td::before {
+        content: attr(data-label);
+        color: var(--runevel-muted, #475569);
+        font-weight: 600;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) .runevel-table-empty-row td {
+        display: block;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) .runevel-table-empty-row td::before {
+        content: none;
+    }
+
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) td > * { grid-column: 2; min-width: 0; }
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) td[aria-hidden="true"] { display: none; }
+    #runevel-app[data-runevel-screen="results"] .runevel-table-wrap .runevel-responsive-table:is(.runevel-measurement-weekly-table, .runevel-measurement-decision-table, .runevel-measurement-typed-table, .runevel-measurement-cohort-table) tr:last-child { margin-bottom: 0; }
+}
+
+
+/* Keep every comparison field readable when its columns do not fit the component. */
+#runevel-app .runevel-comparison-preview { container-type: inline-size; }
+#runevel-app .runevel-comparison-table table {
+    display: var(--runevel-comparison-flow, table);
+    min-width: var(--runevel-comparison-minimum, calc(200px * var(--runevel-comparison-columns, 3)));
+}
+#runevel-app .runevel-comparison-table thead { display: var(--runevel-comparison-flow, table-header-group); }
+#runevel-app .runevel-comparison-table tbody { display: var(--runevel-comparison-flow, table-row-group); }
+#runevel-app .runevel-comparison-table tr { display: var(--runevel-comparison-flow, table-row); }
+#runevel-app .runevel-comparison-table th,
+#runevel-app .runevel-comparison-table td {
+    display: var(--runevel-comparison-flow, table-cell);
+    height: var(--runevel-comparison-cell-height, 48px);
+    min-width: 0;
+}
+#runevel-app .runevel-comparison-table thead th > .runevel-comparison-object-number { display: var(--runevel-comparison-number, none); }
+#runevel-app .runevel-comparison-table thead th > [data-runevel-runtime-data="source-label"] { display: var(--runevel-comparison-heading, block); }
+#runevel-app .runevel-comparison-table .runevel-comparison-cell-object {
+    display: var(--runevel-comparison-flow, none);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+#runevel-app .runevel-comparison-table tbody tr { margin-top: 16px; }
+#runevel-app .runevel-comparison-table tbody td,
+#runevel-app .runevel-comparison-table thead th + th { border-top-width: var(--runevel-comparison-seam, 1px); }
+@container (width < 600px) {
+    #runevel-app .runevel-comparison-table[data-entities="2"] {
+        --runevel-comparison-flow: block;
+        --runevel-comparison-minimum: 0;
+        --runevel-comparison-cell-height: auto;
+        --runevel-comparison-number: inline;
+        --runevel-comparison-heading: inline;
+        --runevel-comparison-seam: 0px;
+    }
+    #runevel-app .runevel-comparison-table[data-entities="2"] thead th:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+@container (width < 800px) {
+    #runevel-app .runevel-comparison-table[data-entities="3"] {
+        --runevel-comparison-flow: block;
+        --runevel-comparison-minimum: 0;
+        --runevel-comparison-cell-height: auto;
+        --runevel-comparison-number: inline;
+        --runevel-comparison-heading: inline;
+        --runevel-comparison-seam: 0px;
+    }
+    #runevel-app .runevel-comparison-table[data-entities="3"] thead th:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+@container (width < 1000px) {
+    #runevel-app .runevel-comparison-table[data-entities="4"] {
+        --runevel-comparison-flow: block;
+        --runevel-comparison-minimum: 0;
+        --runevel-comparison-cell-height: auto;
+        --runevel-comparison-number: inline;
+        --runevel-comparison-heading: inline;
+        --runevel-comparison-seam: 0px;
+    }
+    #runevel-app .runevel-comparison-table[data-entities="4"] thead th:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+@container (width < 1200px) {
+    #runevel-app .runevel-comparison-table[data-entities="5"] {
+        --runevel-comparison-flow: block;
+        --runevel-comparison-minimum: 0;
+        --runevel-comparison-cell-height: auto;
+        --runevel-comparison-number: inline;
+        --runevel-comparison-heading: inline;
+        --runevel-comparison-seam: 0px;
+    }
+    #runevel-app .runevel-comparison-table[data-entities="5"] thead th:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+@container (width < 1400px) {
+    #runevel-app .runevel-comparison-table[data-entities="6"] {
+        --runevel-comparison-flow: block;
+        --runevel-comparison-minimum: 0;
+        --runevel-comparison-cell-height: auto;
+        --runevel-comparison-number: inline;
+        --runevel-comparison-heading: inline;
+        --runevel-comparison-seam: 0px;
+    }
+    #runevel-app .runevel-comparison-table[data-entities="6"] thead th:first-child {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+    }
+}
+
+#runevel-app .runevel-literal-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#runevel-app .runevel-literal-copy,
+.runevel-metadata .runevel-literal-copy,
+.runevel-editor-metadata .runevel-literal-copy {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-height: 72px;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  color: #1E293B;
+  background: #F8FAFC;
+  font: 13px/1.5 ui-monospace, SFMono-Regular, Consolas, monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+#runevel-app .runevel-literal-copy[hidden],
+.runevel-metadata .runevel-literal-copy[hidden],
+.runevel-editor-metadata .runevel-literal-copy[hidden] {
+  display: none;
+}
+
+.runevel-order-counts {
+    margin: 0;
+}
+
+.runevel-order-counts > div {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) max-content;
+    gap: .8em;
+    align-items: start;
+    padding: .45em 0;
+    border-bottom: 1px solid #dcdcde;
+}
+
+.runevel-order-counts dd {
+    margin: 0;
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+}
+
+#runevel-app #runevel-alice li {
+  overflow-wrap: anywhere;
+}

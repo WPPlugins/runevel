@@ -1,0 +1,541 @@
+{
+  "schema": "runevel.html5-vendor.v1",
+  "namespace_prefix": "Runevel\\Vendor\\Html5",
+  "transformation": "В PHP добавлен префикс Runevel\\Vendor\\Html5 к корневым пространствам MensBeam и Psr с сохранением экранирования обратных слешей. Исходные лицензии и авторские уведомления не изменены. В Parser/Data.php добавлена пакетная обработка валидного UTF-8 в состояниях Data и RCDATA при отключённом сборе ошибок.",
+  "packages": [
+    {
+      "name": "mensbeam/html-parser",
+      "version": "1.4.6",
+      "license": [
+        "MIT"
+      ],
+      "source": {
+        "url": "https://github.com/mensbeam/HTML-Parser.git",
+        "type": "git",
+        "reference": "f7868770672bd4d660cfb68d6d469da1f297fc0c"
+      },
+      "dist": {
+        "url": "https://api.github.com/repos/mensbeam/HTML-Parser/zipball/f7868770672bd4d660cfb68d6d469da1f297fc0c",
+        "type": "zip",
+        "shasum": "",
+        "reference": "f7868770672bd4d660cfb68d6d469da1f297fc0c"
+      }
+    },
+    {
+      "name": "mensbeam/intl",
+      "version": "0.9.4",
+      "license": [
+        "MIT"
+      ],
+      "source": {
+        "url": "https://github.com/mensbeam/Intl.git",
+        "type": "git",
+        "reference": "4cddddc30fe147b9249b1ffe751ebffd68ff3745"
+      },
+      "dist": {
+        "url": "https://api.github.com/repos/mensbeam/Intl/zipball/4cddddc30fe147b9249b1ffe751ebffd68ff3745",
+        "type": "zip",
+        "shasum": "",
+        "reference": "4cddddc30fe147b9249b1ffe751ebffd68ff3745"
+      }
+    },
+    {
+      "name": "mensbeam/mimesniff",
+      "version": "0.4.0",
+      "license": [
+        "MIT"
+      ],
+      "source": {
+        "url": "https://github.com/mensbeam/mime.git",
+        "type": "git",
+        "reference": "67af89a2d679832f7e2c1e4c1b7db3abcba73b9f"
+      },
+      "dist": {
+        "url": "https://api.github.com/repos/mensbeam/mime/zipball/67af89a2d679832f7e2c1e4c1b7db3abcba73b9f",
+        "type": "zip",
+        "shasum": "",
+        "reference": "67af89a2d679832f7e2c1e4c1b7db3abcba73b9f"
+      }
+    },
+    {
+      "name": "psr/http-message",
+      "version": "2.0",
+      "license": [
+        "MIT"
+      ],
+      "source": {
+        "url": "https://github.com/php-fig/http-message.git",
+        "type": "git",
+        "reference": "402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+      },
+      "dist": {
+        "url": "https://api.github.com/repos/php-fig/http-message/zipball/402d35bcb92c70c026d1a6a9883f06b2ead23d71",
+        "type": "zip",
+        "shasum": "",
+        "reference": "402d35bcb92c70c026d1a6a9883f06b2ead23d71"
+      }
+    }
+  ],
+  "files": [
+    {
+      "path": "mensbeam/html-parser/DOMParser.php",
+      "original_sha256": "412b44bbb9e9c4e601dba4dfbc1759515fc6e695fa9e1eefd56b2d9ebc61973a",
+      "sha256": "ed0104e4ed59940180382abd84c7712d6e7812c5efa4d35f4e910eeb667ddd8d"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser.php",
+      "original_sha256": "b22a4f0deb722f4a3ec7c293c82a753ecbda0410350bcaeda46f14cb11482eee",
+      "sha256": "4f8619b296030dd83a248e422b2da7b8324c4201e387b3d52fd1f97b9b22c8ce"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/ActiveFormattingElementsList.php",
+      "original_sha256": "7e8454f91a376f0931cb70b70d763d383a9c2cf925fa6b6b45872722ad9d5d6f",
+      "sha256": "d34e35f650bad32806e85a60c2b3b2ba2f87fd48d3f69fd50981bbded0a8a61c"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/AttributeSetter.php",
+      "original_sha256": "ded1353e516a3aef6d37cc852c3b03c5827481f02ac6a783bcfa0b9ae2271667",
+      "sha256": "a111dfe9192507f554a98fa6d1ade461fa1dc6be58cd8ab494893e16a0e25e57"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/CharacterReference.php",
+      "original_sha256": "522572418da02278dcfd91f2670f81b06e96123e3c48c1868ce6f5c69afa429a",
+      "sha256": "4b2abec94db710988582ed6b0198b952e0e354a31422b86907ff7d792f600349"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Charset.php",
+      "original_sha256": "7ab3bb87042c73c0999b7c7116518d492ec92507650d5f224f9709e9a09dd081",
+      "sha256": "2f1a3f4a370f090737d1e45ac677b7408ef79424b527f3313121c90be78233ce"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Config.php",
+      "original_sha256": "6b8f5ebc515839cc3d2dc6bbec50517e26568e217ad9985fffe007f30f931438",
+      "sha256": "931430e27ea6402cf88ede918aa28243b649ea232762a85cab78f502632a7d02"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/ctype.php",
+      "original_sha256": "629cf5a5f7f384eedac13cf84fcd822e0279dfe9553d3c4bc71eb09daaf85704",
+      "sha256": "6e1e42018f1aa9f19697f56cc154da587d319ce642c1eadb052c52a1772d705b"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Data.php",
+      "original_sha256": "cc5b312f14e47e3fce197d48fc82a59865b438fb16c60232f8573359d677280e",
+      "sha256": "fff369029a8b85b7dc6e925dfe93404012ec5d28d983369e572ce4f53d46b09a"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/EncodingChangeException.php",
+      "original_sha256": "d24e47a6d79e086ee7b5d2cf1d49a5ae536b64eadca684bc41f8b1f1098fe0a2",
+      "sha256": "9c66a2cbd90d717f31d8b5c476d7d4804bba57f357d5c7954a09c129ee8fa622"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Exception.php",
+      "original_sha256": "7200353fd2e9acc013db7f18a82c42bcf1fd5900b55789b35897bb3f338453f1",
+      "sha256": "a28030ffb49a45c9105a46389bcdb40d22847a35f79b1138a720a9dc0fb01d69"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/NameCoercion.php",
+      "original_sha256": "9b0a649c3189eeb9b14636eb159aa586a958fb411a5d7d05f03a8db9c595ec70",
+      "sha256": "3efcb75ac536f3ec007ebc75b2cd230a8c9b37534ef7a11964f47ea98568789f"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/OpenElementsStack.php",
+      "original_sha256": "13dfba835f9802468433d8c2b8284b870b80a3f3cfd170029043675f6e1b8527",
+      "sha256": "b6ede4dbdc9ca4b125b357e8ed3cb37e68780510b912385dade1a751c1a35955"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Output.php",
+      "original_sha256": "dab073c350f4f02213fffc26eaf5507d363e1e0339d6d7bbdd0dbb63a6b6ff01",
+      "sha256": "438f0e3ded1c9d77409e0682070cff42feaa9619d2dcb86b4eae1b5b563f754c"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/ParseError.php",
+      "original_sha256": "37dbc747d0b3366c69abd1bbed60951b06b043f8d0dd755b95287f337603c73c",
+      "sha256": "5dd2d2e202b34d33cd2a2bd7497312b4e2fdc8908fd4deafdee491e42a91fa45"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/ParseErrorEmitter.php",
+      "original_sha256": "37af05e2d75521b837bb11a856e82d73a1da30008dca7f82d6a07e3d178195b2",
+      "sha256": "c89e7887d49762a22bd3ad0d758ec1d1faeaf5493fe77ee22741de76b7e09be3"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Serializer.php",
+      "original_sha256": "cb6d6d30f845a3c43d232f810a2e7ce25c200357c1235e0dfd245e01ff977720",
+      "sha256": "d3d6989c3fc0e2112ced1c56e81fd6f5cc5b06043af6db75fbac061bcf015882"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Stack.php",
+      "original_sha256": "224f017b88e009f318cdc76523e353d06e0b6596e102e2b62f223ecec9ddec92",
+      "sha256": "d70792c0cc73f7598ac4b02ff2aca30acad2a9fcb8c77b5e5f01a5e70e50993b"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/TemplateInsertionModesStack.php",
+      "original_sha256": "5afbf1adebaf9bbb569a649eadde3a67f905bff8c1dd5bbfa9eb6651016b2635",
+      "sha256": "20d0316e20640db6e39b51250ce036983eff163983af30475c63d24e966eb7eb"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Token.php",
+      "original_sha256": "5577712db32f6fd0c482461fc4a6ed72fc256f4174887ae0a3de45457088f8cb",
+      "sha256": "e97732adb74e34f0b379c7cc01844ce7add1a3faa5545cbc09f5279bcd325e07"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/Tokenizer.php",
+      "original_sha256": "fa7b70a82a00fa976249d32fc76fa3df3bf3b8103e2141a07bf4ce607cf5a4a0",
+      "sha256": "6e925256054c642860d67b28d423d92f8bea70f10c5f767a163a40095eecfa4b"
+    },
+    {
+      "path": "mensbeam/html-parser/Parser/TreeConstructor.php",
+      "original_sha256": "b062f57624e1dfd3832955e3e3f4d031ad9c4edf416c0251379dcbb748659b12",
+      "sha256": "5ecc04e1c82686068a7979814125d7d431157f50f079bae2ee78343ed127bd6d"
+    },
+    {
+      "path": "mensbeam/intl/Encoding.php",
+      "original_sha256": "10d2b1fa9fb37cc8ef51a5562df292729d7f3d4bbf9095ea262616c0c7fdaa3d",
+      "sha256": "9cc973772c32aef191afd2f7028ed8825f172cc326cf61c30537ed16b7507b87"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/AbstractEncoding.php",
+      "original_sha256": "a07b43946e3731229ed52435102d344c061d4865431bdbc0b17522cc80d83655",
+      "sha256": "4e261ab5def4487d3873eaa829f63afed62c0163649d394835a6a4099d8a7198"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Big5.php",
+      "original_sha256": "d000610d82b29f8a7fd7caa7e6d3f63ddc08056c214212ee5130e8335cd26395",
+      "sha256": "e15852643069fd3c351378d1bddfd3b4605aad96188e9a7e114e8b00162fb6b6"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Coder.php",
+      "original_sha256": "26cce2506d3d7d1766dc9a5089729d8aaefe02d27cee8919a0294f2c906c77d3",
+      "sha256": "df69409d2015a758b6c0425d3aadec87ab19f92a21edeb1aac171c71dcb5b427"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Decoder.php",
+      "original_sha256": "41515c8cbe4747b5805c0f8ceeca8ef0e3b1562f61aa752e54472c28baea0ced",
+      "sha256": "56a5d479b99942436f613df4bbaa6a9cea98e8415479be207d5eb8d0181e8851"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/DecoderException.php",
+      "original_sha256": "092499354a989fb0ba735e8c63155970345321aa9dda041cfb893e11489ec20b",
+      "sha256": "98773293bff93106a4f6e2e6f304fa0132064b88b2b3ac4ab7227f818bd66aad"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Encoder.php",
+      "original_sha256": "dc95ed7f0c597324c1aa4c71ed4e6718057132037a004ce61cfb76aaaf616b49",
+      "sha256": "362c77abd87685b36886bfcccf57015e81ffb9f0edf8a3f5670b5d9a9f90f2cb"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/EncoderException.php",
+      "original_sha256": "f7e7de99e589a8b6c592aee0bba525164feae63aa2e2f6c429207842ae0e251e",
+      "sha256": "15b20fb1316b308394e0821c15ef6c018087b0f5ed80d04f17c42c7bf4479990"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/EncodingException.php",
+      "original_sha256": "6d5eeccb04d2832eebf90a182792a22825d057be24bfd8c657788322cf2f5d9e",
+      "sha256": "c95e692a2ff92c9ffa379d39924f8279949f879c8f08db26f7471db9a9c72208"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/EUCJP.php",
+      "original_sha256": "9e9b0bc0ed7cfcec6fd5a3bc6625cd80c7e0310132bb7c3460deac0e2e24aefc",
+      "sha256": "0c0bb95baae42a1b7e6b26315ed052f7ee538b455e0e7184f4385b60487f2fb1"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/EUCKR.php",
+      "original_sha256": "ef52e201b950e11675d812df0680f30ca07850412aac463edde6a901448d5fe5",
+      "sha256": "d552cfb86e62afd3897f28cc04318060eb8c105e1ab0d23b22ee5c007f9ba332"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/GB18030.php",
+      "original_sha256": "dd3b2e8d853ab1e15b850314195d9ecd6257dcad41bd5963db7853c30b323c50",
+      "sha256": "9f5c5cb31fbf0063ac5c3502357a56370f4900fe815c2e75a5aeb93a326e77e3"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/GBCommon.php",
+      "original_sha256": "ace2bab4aeb389811d9b4c2e0dfd5797f029071f860269b8e2433a7a1454a546",
+      "sha256": "ef4d1d52623e6017307ae95e334675befcada0f96fd0764d6d50d7a27d47ab7f"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/GBK.php",
+      "original_sha256": "47b2915825509738206f6b6600f716fc397391676712fbccdef20cc28abca9e6",
+      "sha256": "bce661c5ff5b799d07b6877a5085dd71834b85668eb98827273623ed5e5ea10b"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/IBM866.php",
+      "original_sha256": "d4dc6fa57764b39ab5222643aaebcc923fecece8f92178b3d8e61e79e8a20f48",
+      "sha256": "c38a308119d8f63f7e9e6d6d6d41b8715274c6a98596b56d1f1c070299bda553"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO2022JP.php",
+      "original_sha256": "8ea172bb83f5f05aedad0a01de7c290e57cde9f186ae877c4384c5abdd8abdb1",
+      "sha256": "d2711ebb42726390b7b1d7a5d16753a3b36e5b87ee35854f02db038958e27ed2"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO885910.php",
+      "original_sha256": "cf67165b04b9a0bde55abc8069272d253f9ea64836c828d952940eb24783db0e",
+      "sha256": "59fab8c4759d8f5f21b0631955d6b9e019e69599cd19f449e7971e10bcb7863c"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO885913.php",
+      "original_sha256": "88bbfeaad5a3c8e6c57780c96ff3a131ccfc8c047d7416f1c32857f7644e6921",
+      "sha256": "21106fead10340f804e21457c7b5dec998edc4ed0a5b906fcf17c1eb64ec20c3"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO885914.php",
+      "original_sha256": "ba15e07eb17cec6ec9700ed235fb0f3419e3146ebec476e992c186586b7c607c",
+      "sha256": "47e7e472e3a0d56d869e885674a34d2a0683d757f698676eaab59f05ee1f8879"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO885915.php",
+      "original_sha256": "c739beb8547110de6a0c1dab54a8901a83310fa70fabbcc1615efab50677d8d7",
+      "sha256": "fd72bf99f84536d0da346078dbfdbd8ce36f1ac586e64978edda2fd602092c33"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO885916.php",
+      "original_sha256": "1722ba75164190cf09f213d571f309eddd6a8682158d7c68a3a1e2a09b4965b0",
+      "sha256": "b3180f253ab8fd3302bbc92a60bdbc5885b78fd0ec9179df0b07044db1935003"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88592.php",
+      "original_sha256": "7dcabadd5280a88034b5ec42b6086bc2d1ace74b17fc27699c2146d87f71e38a",
+      "sha256": "60aa0c24f5a8d0e290b9de2a62c93a0d3863cff69ca774d2a3a65d2bfa9fc219"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88593.php",
+      "original_sha256": "b1b66a2d40d7bf7652107368612e8a63e3cbaec963d92c8cf71c9b44a4fc4f8f",
+      "sha256": "4aec940b848a63e49ab867af88f316c2218f874168fc79f91e7124b1564bcf4d"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88594.php",
+      "original_sha256": "9a8d70d5e14437d1844f711a4fcb633ba7bfa755b33503b0890e477751cac7b7",
+      "sha256": "d8ea3a69e0022e895a8fccd06541c32e5d399c9120daf3849a9ccebdb5365167"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88595.php",
+      "original_sha256": "50eea91fbbdc9c2bce6efe6f8c73e5097974a6b5566035a59dcbe6ab1096e851",
+      "sha256": "aa1d0e6bdb901bd4aef3d0713ef3cf73878a230563de57b9ac8960788e29851b"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88596.php",
+      "original_sha256": "b574b4d0934b2fd99b7dad3bbdfe1ed56333721d2894e51a5e78f970f90d80a5",
+      "sha256": "4b5526b8be16332a71007292721e4cbeb654de8f4fa3ef5e658b67b6bf0068b0"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88597.php",
+      "original_sha256": "2e2e29148c7f76688aba91a5b8b3b46460582c480491e7c8528b6ef60cb8eb42",
+      "sha256": "928d667535ca17dc514bce5217e91d80c243766bb7c0d9ef26b184d1e7bdadc1"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88598.php",
+      "original_sha256": "55e6549aef23d616e70100a1df6d95d53386b92483f730f62b93ede59c2fe3fa",
+      "sha256": "0a229b01039810964ec66600546acce1c5a9a2b0b70605f04b3c340becc62316"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ISO88598I.php",
+      "original_sha256": "0edcd7de486d632514703d113f04444da42c8bb5bfc885544a09889d9f16a4bd",
+      "sha256": "f084a92feb8fa0d0a4aebe364faf9b7ebf31e91e756fab67f3d3722dc61505f4"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/KOI8R.php",
+      "original_sha256": "130fabdbfd0c7a68d66b10fabaa5188ed990eea385e859aea3986b37e8521c66",
+      "sha256": "13407c17d025ae9c6d19025b869b2e8d9df8cfc20ca151477e57613d74af92cb"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/KOI8U.php",
+      "original_sha256": "5bea592d10281cebdf9e6f9466d36b6ff59ebdab7578d928937cbe2bc1a32943",
+      "sha256": "f33b5244e9c663bed081830cbcbcca38d6cb5e5137edbd7494400be5f128a9d2"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Macintosh.php",
+      "original_sha256": "1a6bf705225868e6ec4a3ca1f20beafb8c6e05a52a7778c1356cf08d857f5aec",
+      "sha256": "637fb0b4ed33b082cc99022cab63a3f7e1a3f698779a50583ecade6336848ddd"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ModalCoder.php",
+      "original_sha256": "0477ea5a5caecd226794dacdf45913636d39e0b9bdd4fc624803e2a682be6c01",
+      "sha256": "e9d2159c86034b16eab61d935d654a538d36ed48973bf570f3c7fedede40d25a"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Replacement.php",
+      "original_sha256": "83230ee8ece34a5bf4b4ff2dbeaf27d344de72fa6aa07dac74c0e3cec6aaf28c",
+      "sha256": "5574e49e0aac14f11d04771bd147588ffc0601584b64226cfe346c6ff045f7b7"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/ShiftJIS.php",
+      "original_sha256": "45f1c54a5ff8247f73587a1123de0272deaa976b5cef0bbd178a0f38200e3007",
+      "sha256": "b438f57007f6606ddfe1d4b9633630b776524ad82829a76fe678c69044376db8"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/SingleByteEncoding.php",
+      "original_sha256": "f1127b6e480092f64646903b62a643ba5d916821cf4bcbd68e381f2d418f5ee6",
+      "sha256": "6119141aa5f991d42e37ec824bae569d0f7578c9f6155da89471a67c2c89de00"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/UTF16.php",
+      "original_sha256": "5b70006eee786328f5e71936f852bedfc3be7a51fca4375647ab0b2dd27756e7",
+      "sha256": "0ee845e04e600fc99515350b35c1b175373a028409472b8e5283aabdacb1d6ca"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/UTF16BE.php",
+      "original_sha256": "a88717e776acb8929f0912cf85941097e17cd3f6362e4eb3c7a956ce8e6ce7cc",
+      "sha256": "976153bf03f4f4b7196d2e0ebbad81fa0f8fee8e0d2d4e6e9c415f85ace87fda"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/UTF16LE.php",
+      "original_sha256": "3f04c31c0930a2fc918eebfc417078c83812aebd6e404b0c37ca6d4e7fca0fe2",
+      "sha256": "c354bd56eb41746397cf4705ef91047c0919ee8043bd092e059491002e0dd301"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/UTF8.php",
+      "original_sha256": "969924e61a81dfc2d77d781e0922b334d6ceacc2b0991e779e17b3e4e42121e5",
+      "sha256": "984c861ed75d7ea8f419a6e783fd066209284c49a299c89f17f1b60bf88d8034"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1250.php",
+      "original_sha256": "8d9fdfaf50773a59e63c3729fb967900446b0064c00dbe776ea2f128d32f7dc3",
+      "sha256": "2d4317cb79baa5dc6b8b8d53fa39788908da8151417d97cbd03b2c97a4bcaaa6"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1251.php",
+      "original_sha256": "0cc2fdc3023fc3fc8c5eff39ba51ca2116f881c98605ad5f4146d32878646b6e",
+      "sha256": "cdc1b69e2042d8f40bfc741fd5f4e07f5d12340602c563cac362d95cffcae018"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1252.php",
+      "original_sha256": "b750ed5831a9df4ca1821722fcf201f3338335b2c1e20d4b15e7c392c842143f",
+      "sha256": "ad833eb1d09dd9cc65df07929f2ce39243313dc3bbdb2d627ecf95a60fd6b898"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1253.php",
+      "original_sha256": "92eda9560806574d99756b463a6ebcf5ef136d0c8605af0eda45e3ae9ed1bee9",
+      "sha256": "08ef7854d4fbf9343b65a87107ea1f8a596a919200b050fb49259dc0cefe430f"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1254.php",
+      "original_sha256": "fa25e388830b4b8ae808e0f11d89a76a2f09dd766ea906727ff4201d58df657d",
+      "sha256": "f465215b814263e6df7acbc152b3d31715af73fd0628be36e3743327951ae99b"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1255.php",
+      "original_sha256": "8185a99ee84d1fc7686f17ef0d7e086be2d575520e2203c7325e418751986ecd",
+      "sha256": "8df04f65057c8d07fdf4d489a22c039557ffd82e896310d330df0fdb3d131c42"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1256.php",
+      "original_sha256": "b5c2d380c14f116f47dcf064cb922f66f002e9ae96cc616716a883e2205c3c28",
+      "sha256": "2193163dd05b922c3be1497488d4c836cb8fc818e3bafe77f32a7c4a4d1dba4b"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1257.php",
+      "original_sha256": "0359c126ff1fdb135a33ffc19089eee9d68aab51abe580373aa7bcbff28ecff6",
+      "sha256": "dc8a6766b6b906f3b0b4142c1118181079d889201cced08900dcd9b7c569f24b"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows1258.php",
+      "original_sha256": "aace0641b249de25935cec5206d46694cc12b5bc08cd193106607de256882014",
+      "sha256": "b120627bba0e85ce0bfeb81df6e627149bf50ca24e7ddcb7e3d4dab540fe1a26"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/Windows874.php",
+      "original_sha256": "2898cfc1419feb28e5ce78c53d0a4c9a1e6b0843cbd3824dc147c1dc4df784fb",
+      "sha256": "a4379fbb56046e56a0559441af959a5c0bbb133a2e83920fe39305afd3e58334"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/XMacCyrillic.php",
+      "original_sha256": "6c36060b9f0f9f170e89abfbb820c2185501824a5cc05c958da6a65aaa9d1c6e",
+      "sha256": "f93e561ea7ab4513e2663c2fde4c2b6c4e1bbed5f62a61c36bb4c1fdcc235f99"
+    },
+    {
+      "path": "mensbeam/intl/Encoding/XUserDefined.php",
+      "original_sha256": "5badf92a602ac98078293b9636904f2d250e682288a253953e71cc5623b14185",
+      "sha256": "9443db11d7c30713770287e68abe48b861abd3d24cbc781c408326ca5d994b04"
+    },
+    {
+      "path": "mensbeam/mimesniff/MimeType.php",
+      "original_sha256": "822af9affafb0f80c9805c51bdcce0ac7791dff133ce508e842363f4b935a5d8",
+      "sha256": "11ee1e0f1d88aae247d3b536d91bf75fc9289e37868f4de27b362bfe67941a8f"
+    },
+    {
+      "path": "mensbeam/mimesniff/Sniffing.php",
+      "original_sha256": "85ba9ee8bdefa88ac207f4b54c80b67d7ed8ac09d78714bb69f19a9b0384b835",
+      "sha256": "4933a837706d0b729acd558e0a50cfd66a62841994b98953ee7d0ca13df732a5"
+    },
+    {
+      "path": "psr/http-message/MessageInterface.php",
+      "original_sha256": "1ef5798924509ccea3ff3e596af4c5b6b63e121f7d0441503310b29cf837b9df",
+      "sha256": "a1b29d8123ac0d62cc5459f62482b5f91fe63f041a3b7fb1e33a456eef82a7a1"
+    },
+    {
+      "path": "psr/http-message/RequestInterface.php",
+      "original_sha256": "3d7531e17a3e704d7bed9f0f2bb37ffc7f1842a2cd39f789ce7e7a4023d434f9",
+      "sha256": "4ccbd4df9e5c25f4926c8dc9b4091433ffc1f55edee14639cd023e94c0187648"
+    },
+    {
+      "path": "psr/http-message/ResponseInterface.php",
+      "original_sha256": "1cc32dded30a668714b17688a2be8a0053effb7fabe7655bd4459ecfbc6eeb44",
+      "sha256": "7926e9fd17dbd4dd363da0bb84352704d5d1c840c1a452f2e12000f592e35b0f"
+    },
+    {
+      "path": "psr/http-message/ServerRequestInterface.php",
+      "original_sha256": "43c218d6c4426c7f1d354b20736ec77be924b94e7c1b11786057de6c3f3f66e8",
+      "sha256": "9f63237b951acf8a9cf7c60c96b4755e85eba89c79df9c5b6cbbd3432f223838"
+    },
+    {
+      "path": "psr/http-message/StreamInterface.php",
+      "original_sha256": "0a3267552ebbcac5f0cd522dd10d96ad985595fd4f90d8566b449db2e060b385",
+      "sha256": "77b191f72d9eecfa34b7881abbbe115cd8e7a066fdb50b09637bf529effe5322"
+    },
+    {
+      "path": "psr/http-message/UploadedFileInterface.php",
+      "original_sha256": "2823ae936f8f0030879fe12a507080d4eb91c6a534f57ff38e8f37561d78916c",
+      "sha256": "812a6eb2b5534657fb66656921ebfc17c57768525823499ea909f4429b690fb5"
+    },
+    {
+      "path": "psr/http-message/UriInterface.php",
+      "original_sha256": "8d96e63fb984db31eaedd858ae60549dcf6332c939d4cc940ca97f1fe6d91d1e",
+      "sha256": "5d52f166a9a85008ee66e407c333cda027f9695c1c9364c9664d3673e489dfc0"
+    },
+    {
+      "path": "autoload.php",
+      "sha256": "5e8e3e0931ccd0e80f95a206fe1d08040601cf91c57234be8e9a28f07560b12f",
+      "origin": "Runevel"
+    },
+    {
+      "path": "README.md",
+      "sha256": "33e04441b52fa4a0fee5b5f7ea856e4e37365b802b1ad27b1165d758ce166452",
+      "origin": "Runevel"
+    },
+    {
+      "path": "psr/http-message/LICENSE",
+      "sha256": "8d36e938943b04ef01994bb148793c971685b746d0ced31da03a97594a47ee62",
+      "origin": "upstream_notice"
+    },
+    {
+      "path": "mensbeam/mimesniff/AUTHORS",
+      "sha256": "c1647d949d68f371df0dd52ba00b163d1187016cd13fe823f8cc2ba061cd3263",
+      "origin": "upstream_notice"
+    },
+    {
+      "path": "mensbeam/mimesniff/LICENSE",
+      "sha256": "442ccb52b2e70d29cdfcad375ae52c49248352913bc92071e732dc225b714b12",
+      "origin": "upstream_notice"
+    },
+    {
+      "path": "mensbeam/intl/AUTHORS",
+      "sha256": "67fff0e36af85caeb049814c7242d7f622a8b08c7ff26ab0b6a87a18afc4254f",
+      "origin": "upstream_notice"
+    },
+    {
+      "path": "mensbeam/intl/LICENSE",
+      "sha256": "07a936145ff21a66013102940e3adb23d8dbaab036c179b15bfc7311f96633e9",
+      "origin": "upstream_notice"
+    },
+    {
+      "path": "mensbeam/html-parser/AUTHORS",
+      "sha256": "38911f968e892b2c6ac82fc198bc789bdd258d1907e4e743883b8c6d78498672",
+      "origin": "upstream_notice"
+    },
+    {
+      "path": "mensbeam/html-parser/LICENSE",
+      "sha256": "a094be107773b1085191b80ead072b252509b8cd3569e639a1491d81f8faf9e4",
+      "origin": "upstream_notice"
+    }
+  ]
+}

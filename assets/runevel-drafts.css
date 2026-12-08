@@ -1,0 +1,28 @@
+.runevel-drafts { max-width: 1100px; scroll-margin-top: 40px; }
+.runevel-drafts, .runevel-drafts * { box-sizing: border-box; }
+.runevel-drafts-panel { margin: 16px 0; padding: 18px; border: 1px solid var(--runevel-border, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; min-width: 0; }
+.runevel-drafts-panel > summary { cursor: pointer; font-weight: 600; }
+.runevel-drafts-form, .runevel-drafts-fields { display: grid; gap: 14px; margin-top: 16px; min-width: 0; }
+.runevel-drafts-form label:not(.runevel-drafts-choice) { display: grid; gap: 6px; min-width: 0; }
+.runevel-drafts-form input:not([type=checkbox]):not([type=hidden]), .runevel-drafts-form select, .runevel-drafts-form textarea { width: 100%; max-width: 100%; min-width: 0; margin: 0; }
+.runevel-drafts-form textarea { resize: vertical; }
+.runevel-drafts-form fieldset { border: 1px solid var(--runevel-border, #CBD5E1); padding: 12px; display: grid; gap: 10px; min-width: 0; }
+.runevel-drafts-choice { display: flex; align-items: flex-start; gap: 9px; }
+.runevel-drafts-choice input { flex: 0 0 auto; margin-top: 3px; }
+.runevel-drafts-choice > span { min-width: 0; }
+.runevel-drafts-grid, .runevel-drafts-diff { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; }
+.runevel-drafts-values { display: grid; gap: 10px; margin: 12px 0; }
+.runevel-drafts-values > div { display: grid; grid-template-columns: minmax(150px,35%) minmax(0,1fr); gap: 12px; }
+.runevel-drafts-values dt { font-weight: 600; }
+.runevel-drafts-values dd { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.runevel-drafts pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 12px; background: #F5F7FA; max-height: 320px; overflow: auto; }
+.runevel-drafts p, .runevel-drafts summary, .runevel-drafts label { overflow-wrap: anywhere; }
+.runevel-drafts .button { white-space: normal; min-height: 36px; max-width: 100%; line-height: 1.4; padding: 7px 12px; }
+.runevel-draft-image { display: block; max-width: 100%; max-height: 480px; height: auto; object-fit: contain; }
+.runevel-drafts [hidden] { display: none !important; }
+.runevel-drafts [aria-busy=true] { opacity: .8; }
+@media (max-width: 600px) {
+  .runevel-drafts-panel { padding: 12px; }
+  .runevel-drafts-grid, .runevel-drafts-diff, .runevel-drafts-values > div { grid-template-columns: minmax(0,1fr); gap: 7px; }
+  .runevel-drafts-values > div + div { border-top: 1px solid var(--runevel-border, #CBD5E1); padding-top: 10px; }
+}

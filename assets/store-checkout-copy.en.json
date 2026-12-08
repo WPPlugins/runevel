@@ -1,0 +1,21 @@
+{
+  "COMMON_STATUS": "Status",
+  "ERROR_GENERIC": "Could not load the data. Please try again.",
+  "ACTIVATION_TITLE": "Runevel license",
+  "ACTIVATION_UNAVAILABLE": "The verification service is temporarily unavailable. Please try again later.",
+  "ACTIVATION_BUY": "Upgrade to Pro",
+  "ACTIVATION_PLAN": "Plan",
+  "ACTIVATION_PERSONAL": "Personal - 1 site",
+  "ACTIVATION_AGENCY": "Agency - 10 sites",
+  "ACTIVATION_PERIOD": "Billing period",
+  "ACTIVATION_MONTH": "Month",
+  "ACTIVATION_YEAR": "Year",
+  "ACTIVATION_PRICE": "{price}",
+  "ACTIVATION_CONTINUE": "Continue to checkout",
+  "ACTIVATION_CLOSED": "Sales are not open yet",
+  "ACTIVATION_CLOSED_BODY": "Pricing and purchase terms have not been published yet. You can continue using the available features.",
+  "ACTIVATION_MANAGE": "Open your account",
+  "PLAN_RETAINED_USE": "The period applies to updates and support. The purchased version already installed is retained.",
+  "STORE_LANGUAGE": "Purchase and license language",
+  "SAVE_LANGUAGE": "Save language"
+}

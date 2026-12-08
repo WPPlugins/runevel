@@ -1,0 +1,21 @@
+.runevel-external .runevel-external-form { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:850px;margin:24px 0; }
+.runevel-external-form label { display:flex;flex-direction:column;gap:6px;min-width:0; }
+.runevel-external-form input,.runevel-external-form select,.runevel-external-form textarea { width:100%;max-width:none;box-sizing:border-box; }
+.runevel-external-form details,.runevel-external-form fieldset,.runevel-external-form button,.runevel-external-form [role] { grid-column:1/-1; }
+.runevel-external-form fieldset { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;border:1px solid var(--runevel-border, #CBD5E1);padding:16px; }
+.runevel-external-form details>label { margin-top:12px; }
+.runevel-external-observations { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:24px 0; }
+.runevel-external .runevel-connection-card dl { display:grid;gap:12px;margin:0; }
+.runevel-external .runevel-connection-card dt { font-weight:600; }
+.runevel-external .runevel-connection-card dd { margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere; }
+.runevel-external pre { white-space:pre-wrap;overflow-wrap:anywhere;max-height:320px;overflow:auto; }
+.runevel-external-export,.runevel-external-pages { display:flex;gap:12px;align-items:end;flex-wrap:wrap; }
+.runevel-demand-form { display:grid;gap:16px;max-width:38rem;margin:16px 0 24px; }
+.runevel-demand-form label { display:grid;gap:6px;min-width:0; }
+.runevel-demand-form input:not([type=hidden]):not([type=checkbox]),.runevel-demand-form select,.runevel-demand-form textarea { box-sizing:border-box;max-width:100%;width:100%; }
+.runevel-demand-form select { padding:6px; }
+.runevel-demand-form p { margin:0; }
+.runevel-demand-form .runevel-demand-confirm { display:flex;align-items:flex-start; }
+.runevel-demand-form .button { justify-self:start; }
+.runevel-external-export label { display:flex;flex-direction:column;gap:6px; }
+@media(max-width:782px) { .runevel-external .runevel-external-form,.runevel-external-observations,.runevel-external-form fieldset { grid-template-columns:minmax(0,1fr); } }

@@ -1,0 +1,179 @@
+.runevel-public-comparison[data-runevel="comparison"],
+.runevel-public-links[data-runevel="links"],
+.runevel-public-links[data-runevel-screen="public-links"] {
+  color: #172033;
+  font: 16px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  max-width: 100%;
+}
+
+.runevel-public-comparison[data-runevel="comparison"] *,
+.runevel-public-links[data-runevel="links"] *,
+.runevel-public-links[data-runevel-screen="public-links"] * {
+  box-sizing: border-box;
+}
+
+.runevel-public-comparison h2,
+.runevel-public-links h2,
+.runevel-public-links h3 {
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 28px;
+  margin: 0 0 16px;
+}
+
+.runevel-public-comparison > * + *,
+.runevel-public-links > * + * {
+  margin-top: 24px;
+}
+
+.runevel-public-comparison + .runevel-public-links {
+  margin-block-start: 24px;
+}
+
+.runevel-public-comparison .runevel-public-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.runevel-public-comparison .runevel-public-sources p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.runevel-public-comparison .runevel-public-sources p + p {
+  margin-top: 8px;
+}
+
+.runevel-public-comparison a,
+.runevel-public-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  min-width: 44px;
+  max-width: 100%;
+  color: #1D4ED8;
+  overflow-wrap: anywhere;
+}
+
+.runevel-public-comparison :focus-visible,
+.runevel-public-links :focus-visible {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 2px;
+}
+
+.runevel-public-comparison .runevel-public-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.runevel-public-comparison .runevel-public-table table {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.runevel-public-comparison .runevel-public-table caption {
+  padding-bottom: 12px;
+  text-align: start;
+  color: #475569;
+}
+
+.runevel-public-comparison .runevel-comparison-issue {
+  display: block;
+  margin-top: 8px;
+  color: #475569;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+.runevel-public-comparison .runevel-public-table tr {
+  height: 48px;
+}
+
+.runevel-public-comparison .runevel-public-table th,
+.runevel-public-comparison .runevel-public-table td {
+  padding: 12px 16px;
+  border: 1px solid #CBD5E1;
+  text-align: start;
+  vertical-align: top;
+}
+
+.runevel-public-comparison .runevel-public-more summary {
+  width: fit-content;
+  max-width: 100%;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 6px;
+  color: #1D4ED8;
+  cursor: pointer;
+}
+
+.runevel-public-comparison .runevel-public-more[open] > .runevel-public-table {
+  margin-top: 16px;
+}
+
+.runevel-public-comparison .runevel-public-more:not([open]) [data-runevel-copy="public.collapse"],
+.runevel-public-comparison .runevel-public-more[open] [data-runevel-copy="public.expand"] {
+  display: none;
+}
+
+.runevel-public-links {
+  max-width: 100%;
+}
+
+.runevel-public-links .runevel-public-link {
+  padding-block: 16px;
+  border-block-start: 1px solid #CBD5E1;
+}
+
+.runevel-public-links .runevel-public-link h3 {
+  margin-block: 0 .25rem;
+}
+
+/* The public field/object/value relation remains explicit on narrow components. */
+.runevel-public-comparison { container-type: inline-size; }
+@container (width < 480px) {
+  .runevel-public-comparison .runevel-public-table table {
+    display: block;
+    min-width: 0;
+  }
+  .runevel-public-comparison .runevel-public-table caption,
+  .runevel-public-comparison .runevel-public-table tbody,
+  .runevel-public-comparison .runevel-public-table tr,
+  .runevel-public-comparison .runevel-public-table th,
+  .runevel-public-comparison .runevel-public-table td {
+    display: block;
+    height: auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    word-break: normal;
+  }
+  .runevel-public-comparison .runevel-public-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .runevel-public-comparison .runevel-public-table tbody tr { margin-bottom: 16px; }
+  .runevel-public-comparison .runevel-public-table th,
+  .runevel-public-comparison .runevel-public-table td { min-height: 48px; }
+  .runevel-public-comparison .runevel-public-table td { border-top: 0; }
+  .runevel-public-comparison .runevel-public-table td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+}
+
+.runevel-public-comparison .runevel-literal-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}

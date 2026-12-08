@@ -1,0 +1,87 @@
+.runevel-breadcrumbs {
+    color: #172033;
+    font: 16px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+/* Only the explicitly rendered Navira navigation component is styled. */
+.runevel-breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 0.4em 0;
+}
+.runevel-breadcrumbs li {
+    display: inline-flex;
+    align-items: baseline;
+    min-width: 0;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+.runevel-breadcrumbs a,
+.runevel-breadcrumbs [aria-current="page"] {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.runevel-breadcrumbs a:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+.runevel-breadcrumb-separator {
+    flex: none;
+    padding-inline: 0.5em;
+    opacity: 0.65;
+}
+/* Editor chrome stays inside this block and never changes the theme canvas. */
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 720px;
+    margin: 16px auto;
+    padding: 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background: #FFFFFF;
+    color: #172033;
+    font: 16px/24px -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+}
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) > p {
+    margin: 12px 0 0;
+    font-size: 14px;
+    line-height: 20px;
+    color: #475569;
+}
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) a {
+    color: #1d4ed8;
+}
+
+.runevel-breadcrumbs a,
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) a {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    min-width: 44px;
+    min-height: 44px;
+    max-width: 100%;
+    color: #1D4ED8;
+    text-decoration: underline;
+    overflow-wrap: anywhere;
+}
+.runevel-breadcrumbs a:hover,
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) a:hover {
+    color: #1E40AF;
+}
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) a:focus-visible {
+    outline: 2px solid #1D4ED8;
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+.editor-styles-wrapper :is(.wp-block-runevel-breadcrumbs,.wp-block-navira-breadcrumbs) > p > a {
+    display: flex;
+    width: fit-content;
+    margin-top: 16px;
+}

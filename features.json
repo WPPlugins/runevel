@@ -1,0 +1,378 @@
+{
+  "schema": "runevel.feature_matrix.bound.v1",
+  "public_names": {
+    "community": "Runevel",
+    "pro": "Runevel Pro"
+  },
+  "release_version": "1.4.96",
+  "community": {
+    "license_check_required": false,
+    "artificial_timer": false,
+    "page_limit": null,
+    "features": [
+      "native registry of public post types",
+      "local crawl/indexability observations without claiming real index status",
+      "internal link inventory, broken links, orphan findings",
+      "manual notes on local findings",
+      "history of own actions",
+      "read-only export of own audit",
+      "backup/export and own-data purge",
+      "generic metadata, canonical/robots, social output under explicit ownership",
+      "XML/HTML/image sitemaps; typed structured data editor",
+      "basic content and media checks; organization/person data",
+      "site market selection, local business directory guidance and manual search engine site verification",
+      "redirect editing, SEO settings import and language annotations",
+      "local SEO previews and scoped integration API with explicit human approval",
+      "all scope-independent integrity and rollback/export protections"
+    ]
+  },
+  "pro": {
+    "requires_community": "ships self-contained shared implementation and loads once; both installed combination supported",
+    "features": [
+      "all community features",
+      "GSC/Yandex Webmaster/GA4/Metrika native file import",
+      "query groups and manual primary URL",
+      "all signal and priority detectors",
+      "plans and approval queue",
+      "typed comparisons",
+      "contextual internal link proposals and bounded manual apply",
+      "incoming and outgoing internal link counts in WordPress content lists",
+      "sorting by either internal link count in WordPress content lists",
+      "link count details for the selected WordPress post or page",
+      "sortable external link counts and details in WordPress content lists",
+      "link graph filters for links with or without nofollow, combined with link type",
+      "preview, approval and rollback for removing nofollow from one saved internal link",
+      "recorded HTTP responses and redirect and status filters in the link graph",
+      "optional same-site redirect destination checks with preview, approval and undo of a saved link replacement",
+      "native editor links for source titles in the link graph and audit, scoped to capability",
+      "filter for content without incoming internal links in WordPress lists",
+      "before/after measurements and funnel",
+      "versioned audit/CAS/rollback",
+      "signed update entitlement interface",
+      "Универсальные сущности и товарные данные; управление SEO, метаданные, разметка, индексирование, карты сайта, перенаправления, навигация, медиа, языки, организация и люди; прямые подключения, уведомления, наблюдения для ИИ, внешние данные, черновики, API интеграций и оценка изменений согласно установленной редакции. Внешние сервисы требуют настройки и явного разрешения."
+    ],
+    "local_code_never_remote_deleted": true,
+    "expiry": "no updates/support beyond paid term; data, history, export, backup and rollback retained; already installed local features are not sabotaged",
+    "perpetual": "purchased major version remains usable; 12 month update right represented but no live billing yet"
+  },
+  "packages": [
+    "dist/runevel-1.2.4.zip",
+    "dist/runevel-pro-1.2.4.zip"
+  ],
+  "prohibited": [
+    "trial timer in Community",
+    "hidden unlock in Community code",
+    "mandatory SaaS for local audit",
+    "false claim of real provider activation"
+  ],
+  "ownership_unknown_blocks": "external distribution only, not private implementation/test",
+  "shared_runtime": {
+    "version": "1.2.4",
+    "delivery": "self_contained_in_each_edition",
+    "load_policy": "highest_plugin_version_then_pro_on_equal_version_once",
+    "shared_major_mismatch": "explicit_diagnostic",
+    "verified_plugin_combinations": [
+      {
+        "community": "1.1.0",
+        "pro": null
+      },
+      {
+        "community": null,
+        "pro": "1.1.0"
+      },
+      {
+        "community": "1.1.0",
+        "pro": "1.1.0"
+      }
+    ],
+    "update_install_policy": "verified_entitlement_signed_manifest_matching_product_site_major_and_package_sha256"
+  },
+  "capability_groups": [
+    {
+      "feature_keys": [
+        "typed_entities",
+        "custom_fields",
+        "custom_taxonomies",
+        "multisite_identity"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "generic_migration",
+        "shadow_switch",
+        "idempotent_upgrade"
+      ],
+      "community": "native supported Runevel schema migrations; arbitrary source data is not migrated automatically",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "generic_copy",
+        "semantic_mapping",
+        "no_literal_fallback"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "ownership_modes",
+        "coexistence",
+        "standalone_seo"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "meta_templates",
+        "social_cards",
+        "bulk_editor",
+        "search_preview",
+        "image_overlays"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "robots_meta",
+        "canonical_rules",
+        "archives_facets",
+        "robots_editor"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "xml_sitemap",
+        "html_sitemap",
+        "image_sitemap",
+        "video_sitemap",
+        "news_sitemap"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "jsonld_graph",
+        "schema_builder",
+        "schema_import",
+        "schema_templates"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "redirect_manager",
+        "404_monitor",
+        "redirect_csv",
+        "safe_patterns"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "breadcrumbs",
+        "primary_taxonomy",
+        "rss_controls",
+        "crawl_cleanup"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "image_audit",
+        "alt_editor",
+        "media_context"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "seo_importers",
+        "macro_conversion",
+        "migration_preview"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "readability",
+        "focus_phrases",
+        "editor_sidebar",
+        "rendered_text_evidence"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "cannibalization",
+        "content_decay",
+        "intent_gaps",
+        "trend_provenance"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "link_graph",
+        "orphan_recovery",
+        "anchor_analysis",
+        "bounded_bulk_links"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "woocommerce",
+        "digital_products",
+        "product_variants",
+        "product_feeds"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "hreflang",
+        "multilingual_maps",
+        "multisite"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "local_seo",
+        "multiple_locations",
+        "author_metadata",
+        "contact_blocks"
+      ],
+      "community": "native",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "incremental_sources",
+        "url_inspection",
+        "oauth_integrity"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "indexnow",
+        "eligible_google_indexing",
+        "idempotent_notifications"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "ai_search_readiness",
+        "optional_llms_export",
+        "citation_provenance"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "serp_rank_import",
+        "backlink_import",
+        "keyword_volume_import",
+        "content_gap_import",
+        "speed_observations",
+        "rendered_capture"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "ai_text_drafts",
+        "optional_vision_alt",
+        "optional_image_drafts",
+        "byo_ai_budget"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "rest_headless",
+        "scoped_api",
+        "local_mcp_bridge"
+      ],
+      "community": "scoped reads and metadata previews; changes require prior human approval; MCP is read-only",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "impact_graph",
+        "change_plan",
+        "cas_preconditions"
+      ],
+      "community": "native local metadata and redirect previews with approval; contextual link plans require Pro",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    },
+    {
+      "feature_keys": [
+        "cohort_comparison",
+        "source_trace",
+        "no_false_causality"
+      ],
+      "community": "read-only relevant shared diagnostics; no disabled Pro unlock code",
+      "pro": "native",
+      "external_services": "only_configured_and_explicitly_authorized_when_required"
+    }
+  ],
+  "local_operation_rights": {
+    "account_required_for_community": false,
+    "installed_local_features_retained_without_entitlement": true,
+    "history_export_backup_rollback_retained": true,
+    "update_support_rights_separate": true,
+    "default_seo_mode": "observe_only",
+    "parallel_writer_without_ownership_transfer": false
+  }
+}

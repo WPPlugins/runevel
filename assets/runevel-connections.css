@@ -1,0 +1,43 @@
+.runevel-connections { margin: 2rem 0; scroll-margin-top: 3rem; overflow-wrap: anywhere; }
+.runevel-connections [hidden] { display: none !important; }
+.runevel-connection-cards, .runevel-connection-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.runevel-connection-card { border: 1px solid var(--runevel-border, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; padding: 1rem; min-width: 0; }
+.runevel-connection-card dl > div { margin: .75rem 0; }
+.runevel-connection-card dt { font-weight: 600; }
+.runevel-connection-card dd { margin: .3rem 0 0; }
+:is(.runevel-connection-form, .runevel-notify-form) { margin: 1rem 0; }
+:is(.runevel-connection-form, .runevel-notify-form) label { display: flex; flex-direction: column; gap: .4rem; margin: .65rem 0; }
+:is(.runevel-connection-form, .runevel-notify-form) label:has(input[type=checkbox]) { display: block; }
+#runevel-app .runevel-notify-form input[type="checkbox"] { flex-shrink: 0; }
+:is(.runevel-connection-form, .runevel-notify-form) input:not([type=checkbox]):not([type=hidden]), :is(.runevel-connection-form, .runevel-notify-form) select, :is(.runevel-connection-form, .runevel-notify-form) textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+:is(.runevel-connection-form, .runevel-notify-form) button { margin: .3rem .4rem .3rem 0; white-space: normal; height: auto; }
+#runevel-app .runevel-connection-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: .6rem; }
+#runevel-app .runevel-connection-actions .button { margin: 0; max-width: 100%; }
+:is(.runevel-connection-form, .runevel-notify-form) fieldset { border: 1px solid var(--runevel-border, #CBD5E1); padding: 1rem; min-width: 0; }
+.runevel-connection-loading { border-left: 4px solid var(--runevel-brand, #1D4ED8); padding: .6rem; }
+.runevel-notify-jobs { display: grid; gap: 1rem; margin-top: 1rem; }
+.runevel-connections input:focus-visible, .runevel-connections select:focus-visible, .runevel-connections textarea:focus-visible, .runevel-connections button:focus-visible, .runevel-connections a:focus-visible { outline: 2px solid var(--runevel-brand, #1D4ED8); outline-offset: 2px; }
+@media (max-width: 780px) { .runevel-connection-cards, .runevel-connection-fields { grid-template-columns: minmax(0, 1fr); } }
+
+#runevel-app .runevel-table-wrap .runevel-source-records td:nth-child(5) {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+#runevel-app .runevel-table-wrap .runevel-source-records td:nth-child(2),
+#runevel-app .runevel-table-wrap .runevel-source-records td:nth-child(3) {
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+#runevel-app .runevel-source-period {
+    min-width: 0;
+}
+
+#runevel-app .runevel-source-period .runevel-source-date {
+    display: inline-block;
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+}

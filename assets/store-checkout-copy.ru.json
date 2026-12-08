@@ -1,0 +1,21 @@
+{
+  "COMMON_STATUS": "Статус",
+  "ERROR_GENERIC": "Не удалось загрузить данные. Попробуйте ещё раз.",
+  "ACTIVATION_TITLE": "Лицензия Runevel",
+  "ACTIVATION_UNAVAILABLE": "Сервис проверки временно недоступен. Повторите позже.",
+  "ACTIVATION_BUY": "Перейти на Pro",
+  "ACTIVATION_PLAN": "Тариф",
+  "ACTIVATION_PERSONAL": "Personal - 1 сайт",
+  "ACTIVATION_AGENCY": "Agency - 10 сайтов",
+  "ACTIVATION_PERIOD": "Период оплаты",
+  "ACTIVATION_MONTH": "Месяц",
+  "ACTIVATION_YEAR": "Год",
+  "ACTIVATION_PRICE": "{price}",
+  "ACTIVATION_CONTINUE": "Перейти к оплате",
+  "ACTIVATION_CLOSED": "Продажи пока не открыты",
+  "ACTIVATION_CLOSED_BODY": "Цена и условия покупки ещё не опубликованы. Можно продолжить работу с доступными функциями.",
+  "ACTIVATION_MANAGE": "Открыть личный кабинет",
+  "PLAN_RETAINED_USE": "Период относится к обновлениям и поддержке. Установленная приобретённая версия сохраняется.",
+  "STORE_LANGUAGE": "Язык покупки и лицензии",
+  "SAVE_LANGUAGE": "Сохранить язык"
+}

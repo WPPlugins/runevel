@@ -1,0 +1,70 @@
+.runevel-organization-editor { margin: 2rem 0; scroll-margin-top: 3rem; }
+.runevel-organization-editor [hidden] { display: none !important; }
+.runevel-organization-fields, .runevel-organization-list, .runevel-organization-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.runevel-organization-editor label { display: flex; flex-direction: column; gap: .4rem; margin: .65rem 0; }
+.runevel-organization-editor input:not([type=checkbox]):not([type=hidden]), .runevel-organization-editor select, .runevel-organization-editor textarea { width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; }
+.runevel-author-education { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; border-bottom: 1px solid var(--runevel-border, #CBD5E1); }
+.runevel-organization-editor .runevel-author-posts {
+    border: 1px solid var(--runevel-border, #CBD5E1); border-radius: 6px; max-height: 12rem; overflow: auto; padding: .25rem .6rem;
+}
+.runevel-organization-editor .runevel-author-posts label:has(input[type=checkbox]) {
+    display: flex; flex-direction: row; align-items: flex-start; margin: .25rem 0; padding: .2rem; overflow-wrap: anywhere;
+}
+.runevel-organization-editor .runevel-author-posts input[type=checkbox] { flex: none; margin: .2rem 0 0; }
+.runevel-organization-editor label:has(input[type=checkbox]) { display: block; }
+.runevel-organization-editor fieldset { border: 1px solid var(--runevel-border, #CBD5E1); padding: 1rem; margin: 1rem 0; min-width: 0; }
+.runevel-organization-editor legend { padding: 0 .4rem; font-weight: 600; }
+.runevel-organization-day { display: grid; grid-template-columns: minmax(6rem, .7fr) minmax(0, 1.5fr) minmax(5rem, .8fr) minmax(5rem, .8fr); gap: .7rem; align-items: center; border-bottom: 1px solid #CBD5E1; }
+.runevel-organization-day output { font-weight: 600; }
+.runevel-organization-extra-hours { grid-column: 3 / -1; margin-bottom: .65rem; }
+.runevel-organization-extra-hours summary { cursor: pointer; }
+.runevel-organization-extra-hours > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+.runevel-organization-saved, .runevel-organization-compare > div { border: 1px solid var(--runevel-border, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; padding: 1rem; min-width: 0; }
+.runevel-organization-loading { border-left: 4px solid var(--runevel-brand, #1D4ED8); padding: .6rem; }
+.runevel-organization-editor input:focus-visible, .runevel-organization-editor select:focus-visible, .runevel-organization-editor textarea:focus-visible, .runevel-organization-editor button:focus-visible, .runevel-organization-editor a:focus-visible { outline: 2px solid var(--runevel-brand, #1D4ED8); outline-offset: 2px; }
+.runevel-organization-editor .notice { padding: .75rem; overflow-wrap: anywhere; }
+.runevel-organization-form { margin: 1rem 0; }
+.runevel-contact-card { min-width: 0; overflow-wrap: anywhere; margin: 1rem 0; }
+.runevel-contact-card dl > div { margin: .6rem 0; }
+.runevel-contact-card dt { font-weight: 600; }
+.runevel-contact-card dd { margin: .25rem 0 0; }
+.runevel-contact-card img { object-fit: contain; max-width: 100%; height: auto; }
+.runevel-contact-card ul { padding-left: 1.3rem; }
+.runevel-contact-map { display: block; width: 100%; max-width: 100%; height: 280px; border: 0; }
+.runevel-public-contacts, .runevel-public-author { overflow-wrap: anywhere; }
+.runevel-location-search { scroll-margin-top: 2.5rem; }
+.runevel-location-search form > label { display: block; margin-bottom: .35rem; font-weight: 600; }
+.runevel-location-search-fields { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.runevel-location-search-fields input[type=search], .runevel-location-search-fields button,
+.runevel-location-search-preview input[type=search] { box-sizing: border-box; min-height: 2.5rem; padding: .4rem .65rem; font: inherit; }
+.runevel-location-search-fields input[type=search] { flex: 1 1 16rem; width: 100%; min-width: 0; max-width: 28rem; }
+.runevel-location-search-fields button { cursor: pointer; }
+.runevel-location-nearby { margin-top: .75rem; }
+.runevel-location-nearby[hidden], .runevel-location-nearby [hidden] { display: none !important; }
+.runevel-location-nearby-controls { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.runevel-location-nearby-controls label { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.runevel-location-nearby-controls button, .runevel-location-nearby-controls select {
+    box-sizing: border-box; min-height: 2.75rem; padding: .4rem .65rem; font: inherit;
+}
+.runevel-location-nearby-controls button { cursor: pointer; }
+.runevel-location-nearby-controls button:disabled { cursor: wait; }
+.runevel-location-nearby [data-runevel-nearby-status] { margin: 0; }
+.runevel-location-nearby [data-runevel-nearby-status]:not(:empty) { margin-top: .55rem; }
+.runevel-location-distance { margin: .3rem 0 .65rem; }
+.runevel-location-map { margin-top: .9rem; }
+.runevel-location-map[hidden], .runevel-location-map [hidden] { display: none !important; }
+.runevel-location-map button[data-runevel-map-toggle] {
+    box-sizing: border-box; min-height: 2.75rem; padding: .4rem .65rem; font: inherit; cursor: pointer;
+}
+.runevel-location-map-panel { width: 100%; height: clamp(17rem, 48vw, 28rem); margin-top: .65rem; z-index: 0; }
+.runevel-location-map [data-runevel-map-status] { margin: 0; }
+.runevel-location-map [data-runevel-map-status]:not(:empty) { margin-top: .55rem; }
+.runevel-location-map-popup p { margin: .2rem 0 .65rem; }
+.runevel-location-search-preview { display: block; width: 100%; max-width: 34rem; }
+.runevel-location-search-preview input[type=search] { display: block; width: 100%; margin-top: .35rem; }
+@media (max-width: 780px) {
+    .runevel-author-education { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .runevel-organization-fields, .runevel-organization-list, .runevel-organization-compare { grid-template-columns: minmax(0, 1fr); }
+    .runevel-organization-day { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); padding: .6rem 0; }
+    .runevel-organization-day > label:nth-of-type(-n + 2), .runevel-organization-extra-hours { grid-column: 1 / -1; }
+}

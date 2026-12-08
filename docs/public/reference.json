@@ -1,0 +1,1554 @@
+{
+  "schema": "navira.documentation-index.v1",
+  "version": "1.1.0",
+  "topics": [
+    {
+      "id": "installation",
+      "title": "help.installation.title",
+      "body": "help.installation.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=installation"
+    },
+    {
+      "id": "first_run",
+      "title": "help.first_run.title",
+      "body": "help.first_run.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=first_run"
+    },
+    {
+      "id": "import",
+      "title": "help.import.title",
+      "body": "help.import.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=import"
+    },
+    {
+      "id": "sources",
+      "title": "help.sources.title",
+      "body": "help.sources.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=sources"
+    },
+    {
+      "id": "workflow",
+      "title": "help.workflow.title",
+      "body": "help.workflow.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=workflow",
+      "guide_blocks": [
+        19,
+        20,
+        21,
+        22,
+        24,
+        25,
+        26,
+        27,
+        28
+      ]
+    },
+    {
+      "id": "comparisons",
+      "title": "help.comparisons.title",
+      "body": "help.comparisons.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=comparisons"
+    },
+    {
+      "id": "links",
+      "title": "help.links.title",
+      "body": "help.links.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=links"
+    },
+    {
+      "id": "measurements",
+      "title": "help.measurements.title",
+      "body": "help.measurements.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=measurements"
+    },
+    {
+      "id": "rollback",
+      "title": "help.rollback.title",
+      "body": "help.rollback.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=rollback",
+      "guide_blocks": [
+        30,
+        31,
+        32
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "help.privacy.title",
+      "body": "help.privacy.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=privacy"
+    },
+    {
+      "id": "limits",
+      "title": "help.limits.title",
+      "body": "help.limits.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=limits"
+    },
+    {
+      "id": "troubleshooting",
+      "title": "help.troubleshooting.title",
+      "body": "help.troubleshooting.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=troubleshooting"
+    },
+    {
+      "id": "licensing",
+      "title": "help.licensing.title",
+      "body": "help.licensing.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=licensing"
+    },
+    {
+      "id": "uninstall",
+      "title": "help.uninstall.title",
+      "body": "help.uninstall.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=uninstall"
+    },
+    {
+      "id": "compatibility",
+      "title": "help.compatibility.title",
+      "body": "help.compatibility.body",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=compatibility"
+    },
+    {
+      "id": "editions",
+      "title": "seo.documentation.editions",
+      "route": "/wp-admin/admin.php?page=runevel&view=help&topic=editions",
+      "guide_blocks": [
+        97,
+        98,
+        99,
+        100,
+        101,
+        102,
+        103,
+        104,
+        105,
+        106,
+        107,
+        108,
+        109,
+        110,
+        111,
+        112,
+        113,
+        114,
+        115,
+        116,
+        117,
+        118,
+        119,
+        120,
+        121,
+        122,
+        123,
+        124,
+        125,
+        126,
+        127,
+        128,
+        129,
+        130,
+        131
+      ]
+    }
+  ],
+  "error_topics": {
+    "error.file": "import",
+    "error.context": "import",
+    "error.mixed": "import",
+    "error.required": "import",
+    "error.invalid_url": "import",
+    "error.invalid_period": "import",
+    "error.invalid_number": "import",
+    "error.invalid_timezone": "import",
+    "error.file_missing": "import",
+    "error.file_large": "import",
+    "error.decoded_large": "import",
+    "error.rows_limit": "import",
+    "error.columns_limit": "import",
+    "error.format": "import",
+    "error.encoding": "import",
+    "error.json_invalid": "import",
+    "error.json_duplicate": "import",
+    "error.json_depth": "import",
+    "error.csv_invalid": "import",
+    "error.schema": "import",
+    "error.provider": "import",
+    "error.foreign_site": "import",
+    "error.mapping": "import",
+    "error.row_value": "import",
+    "error.future_date": "import",
+    "error.duplicate_request": "import",
+    "error.job_busy": "import",
+    "error.cancelled": "import",
+    "error.offline": "sources",
+    "error.network": "sources",
+    "error.blocked_address": "sources",
+    "error.redirect": "sources",
+    "error.rate_limit": "sources",
+    "error.index": "sources",
+    "error.empty": "sources",
+    "error.license": "licensing",
+    "error.license_signature": "licensing",
+    "error.license_site": "licensing",
+    "error.no_target": "links",
+    "error.self_link": "links",
+    "error.existing_link": "links",
+    "error.no_slot": "links",
+    "error.anchor_missing": "links",
+    "error.invalid_target": "links",
+    "error.units": "comparisons",
+    "error.currencies": "comparisons",
+    "error.missing_object": "comparisons",
+    "error.incomplete": "measurements",
+    "error.zero_denominator": "measurements",
+    "error.changed_event": "measurements",
+    "error.changed_context": "measurements",
+    "error.rollback_conflict": "rollback",
+    "error.rollback": "rollback",
+    "error.migration": "installation",
+    "error.newer_schema": "installation",
+    "error.purge_confirm": "uninstall",
+    "error.forbidden": "troubleshooting",
+    "error.nonce": "troubleshooting",
+    "error.builder": "troubleshooting",
+    "error.not_found": "troubleshooting",
+    "error.no_permission_page": "troubleshooting",
+    "error.invalid_transition": "troubleshooting",
+    "error.reason_required": "troubleshooting",
+    "error.version": "troubleshooting",
+    "error.apply": "troubleshooting",
+    "error.recovery_pending": "troubleshooting",
+    "error.copy_failed": "troubleshooting",
+    "error.export_failed": "troubleshooting",
+    "error.translation": "troubleshooting",
+    "error.unknown": "troubleshooting",
+    "error.approval_required": "troubleshooting",
+    "error.preview_unavailable": "troubleshooting",
+    "error.read_unavailable": "troubleshooting",
+    "error.apply_unconfirmed": "troubleshooting",
+    "seo.state.error": "troubleshooting",
+    "seo.error.mapping": "troubleshooting",
+    "seo.error.ownership": "troubleshooting",
+    "seo.error.validation": "troubleshooting",
+    "seo.error.budget": "troubleshooting",
+    "seo.error.denominator": "measurements",
+    "seo.error.scope": "troubleshooting",
+    "seo.error.version": "troubleshooting",
+    "seo.error.schema_type": "troubleshooting",
+    "seo.error.notification_type": "troubleshooting",
+    "seo.error.empty_selection": "troubleshooting",
+    "seo.error.authorization": "troubleshooting",
+    "seo.error.unmapped": "troubleshooting",
+    "seo.navigation_editor.error_primary_term": "troubleshooting",
+    "seo.navigation_editor.error_private_ancestor": "troubleshooting",
+    "seo.navigation_editor.error_parent_cycle": "troubleshooting",
+    "seo.navigation_editor.error_permalink_conflict": "troubleshooting",
+    "seo.navigation_editor.error_ownership": "troubleshooting",
+    "seo.navigation_editor.error_validation": "troubleshooting",
+    "seo.indexing.error_snippet": "troubleshooting",
+    "seo.indexing.error_video": "troubleshooting",
+    "seo.indexing.error_query_map": "troubleshooting",
+    "seo.indexing.error_reopen": "troubleshooting",
+    "seo.indexing.error_external_canonical": "troubleshooting",
+    "seo.reason.owner": "troubleshooting",
+    "seo.reason.owner_changed": "troubleshooting",
+    "seo.reason.request_auth": "troubleshooting",
+    "seo.reason.state_conflict": "troubleshooting",
+    "seo.reason.input": "troubleshooting",
+    "seo.reason.field": "troubleshooting",
+    "seo.reason.record": "troubleshooting",
+    "seo.reason.target": "troubleshooting",
+    "seo.reason.canonical": "troubleshooting",
+    "seo.reason.canonical_index": "troubleshooting",
+    "seo.reason.batch_id": "troubleshooting",
+    "seo.reason.batch_size": "troubleshooting",
+    "seo.reason.batch_state": "troubleshooting",
+    "seo.reason.duplicate": "troubleshooting",
+    "seo.reason.image": "troubleshooting",
+    "seo.reason.image_changed": "troubleshooting",
+    "seo.reason.variable": "troubleshooting",
+    "seo.reason.preview_store": "troubleshooting",
+    "seo.reason.save_unconfirmed": "troubleshooting",
+    "seo.reason.watermark": "limits",
+    "seo.reason.watermark_runtime": "limits",
+    "seo.reason.watermark_format": "limits",
+    "seo.reason.watermark_decode": "limits",
+    "seo.reason.watermark_encode": "limits",
+    "seo.reason.watermark_publish": "limits",
+    "seo.reason.robots_directive": "troubleshooting",
+    "seo.reason.robots_size": "troubleshooting",
+    "seo.reason.robots_text": "troubleshooting",
+    "seo.reason.query_map_size": "troubleshooting",
+    "seo.reason.rollback_conflict": "rollback",
+    "seo.reason.unknown": "troubleshooting"
+  },
+  "features": [
+    {
+      "key": "install",
+      "screen": "help",
+      "label": "screen.help.title",
+      "topic": "installation",
+      "route": "/wp-admin/admin.php?page=runevel&view=help"
+    },
+    {
+      "key": "setup",
+      "screen": "settings",
+      "label": "screen.settings.title",
+      "topic": "first_run",
+      "route": "/wp-admin/admin.php?page=runevel&view=settings"
+    },
+    {
+      "key": "file_import",
+      "screen": "sources",
+      "label": "screen.sources.title",
+      "topic": "import",
+      "route": "/wp-admin/admin.php?page=runevel&view=sources"
+    },
+    {
+      "key": "page_registry",
+      "screen": "pages",
+      "label": "screen.pages.title",
+      "topic": "workflow",
+      "route": "/wp-admin/admin.php?page=runevel&view=pages"
+    },
+    {
+      "key": "query_groups",
+      "screen": "queries",
+      "label": "screen.queries.title",
+      "topic": "workflow",
+      "route": "/wp-admin/admin.php?page=runevel&view=queries"
+    },
+    {
+      "key": "signals",
+      "screen": "signals",
+      "label": "screen.signals.title",
+      "topic": "sources",
+      "route": "/wp-admin/admin.php?page=runevel&view=signals"
+    },
+    {
+      "key": "plans",
+      "screen": "plans",
+      "label": "screen.plans.title",
+      "topic": "workflow",
+      "route": "/wp-admin/admin.php?page=runevel&view=plans"
+    },
+    {
+      "key": "comparisons",
+      "screen": "comparisons",
+      "label": "screen.comparisons.title",
+      "topic": "comparisons",
+      "route": "/wp-admin/admin.php?page=runevel&view=comparisons"
+    },
+    {
+      "key": "internal_links",
+      "screen": "links",
+      "label": "screen.links.title",
+      "topic": "links",
+      "route": "/wp-admin/admin.php?page=runevel&view=links"
+    },
+    {
+      "key": "measurement",
+      "screen": "results",
+      "label": "screen.results.title",
+      "topic": "measurements",
+      "route": "/wp-admin/admin.php?page=runevel&view=results"
+    },
+    {
+      "key": "versions",
+      "screen": "history",
+      "label": "screen.history.title",
+      "topic": "rollback",
+      "route": "/wp-admin/admin.php?page=runevel&view=history"
+    },
+    {
+      "key": "permissions",
+      "screen": "settings",
+      "label": "screen.settings.title",
+      "topic": "troubleshooting",
+      "route": "/wp-admin/admin.php?page=runevel&view=settings"
+    },
+    {
+      "key": "backup",
+      "screen": "help",
+      "label": "screen.help.title",
+      "topic": "installation",
+      "route": "/wp-admin/admin.php?page=runevel&view=help"
+    },
+    {
+      "key": "update",
+      "screen": "help",
+      "label": "screen.help.title",
+      "topic": "installation",
+      "route": "/wp-admin/admin.php?page=runevel&view=help"
+    },
+    {
+      "key": "uninstall",
+      "screen": "settings",
+      "label": "screen.settings.title",
+      "topic": "uninstall",
+      "route": "/wp-admin/admin.php?page=runevel&view=settings"
+    },
+    {
+      "key": "licensing",
+      "screen": "settings",
+      "label": "screen.settings.title",
+      "topic": "licensing",
+      "route": "/wp-admin/admin.php?page=runevel&view=settings"
+    },
+    {
+      "key": "privacy",
+      "screen": "help",
+      "label": "screen.help.title",
+      "topic": "privacy",
+      "route": "/wp-admin/admin.php?page=runevel&view=help"
+    },
+    {
+      "key": "limits",
+      "screen": "help",
+      "label": "screen.help.title",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help"
+    },
+    {
+      "key": "release_allowlist",
+      "section": "release",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "compiled_catalog_isolation",
+      "section": "release",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "origin_adapter_removal",
+      "section": "release",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "typed_entities",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "custom_fields",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "custom_taxonomies",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "multisite_identity",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "generic_migration",
+      "section": "release",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "shadow_switch",
+      "section": "release",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "idempotent_upgrade",
+      "section": "release",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "generic_copy",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "semantic_mapping",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "no_literal_fallback",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "ten_sector_fixtures",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "same_release_cross_sector",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "randomized_identity",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "ownership_modes",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "coexistence",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "standalone_seo",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "meta_templates",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "social_cards",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "bulk_editor",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "search_preview",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "image_overlays",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "robots_meta",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "canonical_rules",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "archives_facets",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "robots_editor",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "xml_sitemap",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "html_sitemap",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "image_sitemap",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "video_sitemap",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "news_sitemap",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "jsonld_graph",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "schema_builder",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "schema_import",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "schema_templates",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "redirect_manager",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "404_monitor",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "redirect_csv",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "safe_patterns",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "breadcrumbs",
+      "section": "media",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "primary_taxonomy",
+      "section": "media",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "rss_controls",
+      "section": "media",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "crawl_cleanup",
+      "section": "media",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "image_audit",
+      "section": "seo_import",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "alt_editor",
+      "section": "seo_import",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "media_context",
+      "section": "seo_import",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "seo_importers",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "macro_conversion",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "migration_preview",
+      "section": "documentation",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "readability",
+      "section": "content",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "focus_phrases",
+      "section": "content",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "editor_sidebar",
+      "section": "content",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "rendered_text_evidence",
+      "section": "content",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "cannibalization",
+      "section": "opportunities",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "content_decay",
+      "section": "opportunities",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "intent_gaps",
+      "section": "opportunities",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "trend_provenance",
+      "section": "opportunities",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "link_graph",
+      "section": "graph",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "orphan_recovery",
+      "section": "graph",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "anchor_analysis",
+      "section": "graph",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "bounded_bulk_links",
+      "section": "graph",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "woocommerce",
+      "section": "commerce",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "digital_products",
+      "section": "commerce",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "product_variants",
+      "section": "commerce",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "product_feeds",
+      "section": "commerce",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "hreflang",
+      "section": "languages",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "multilingual_maps",
+      "section": "languages",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "multisite",
+      "section": "languages",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "local_seo",
+      "section": "organization",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "multiple_locations",
+      "section": "organization",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "author_metadata",
+      "section": "organization",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "contact_blocks",
+      "section": "organization",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "incremental_sources",
+      "section": "connections",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "url_inspection",
+      "section": "connections",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "oauth_integrity",
+      "section": "connections",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "indexnow",
+      "section": "index_notify",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "eligible_google_indexing",
+      "section": "index_notify",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "idempotent_notifications",
+      "section": "index_notify",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "ai_search_readiness",
+      "section": "ai_readiness",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "optional_llms_export",
+      "section": "ai_readiness",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "citation_provenance",
+      "section": "ai_readiness",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "serp_rank_import",
+      "section": "external_data",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "backlink_import",
+      "section": "external_data",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "keyword_volume_import",
+      "section": "external_data",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "content_gap_import",
+      "section": "external_data",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "speed_observations",
+      "section": "external_data",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "rendered_capture",
+      "section": "external_data",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "ai_text_drafts",
+      "section": "ai_drafts",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "optional_vision_alt",
+      "section": "ai_drafts",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "optional_image_drafts",
+      "section": "ai_drafts",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "byo_ai_budget",
+      "section": "ai_drafts",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "rest_headless",
+      "section": "integrations",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "scoped_api",
+      "section": "integrations",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "local_mcp_bridge",
+      "section": "integrations",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "impact_graph",
+      "section": "impact",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "change_plan",
+      "section": "impact",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "cas_preconditions",
+      "section": "impact",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "cohort_comparison",
+      "section": "measurement",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "source_trace",
+      "section": "measurement",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    },
+    {
+      "key": "no_false_causality",
+      "section": "measurement",
+      "topic": "limits",
+      "route": "/wp-admin/admin.php?page=runevel&view=help#release"
+    }
+  ],
+  "guide_sections": [
+    {
+      "id": "media",
+      "ru_RU": "Изображения и контекст",
+      "en_US": "Images and context",
+      "de_DE": "Bilder und Verwendungskontext",
+      "en_GB": "Images and context",
+      "es_ES": "Imágenes y contexto",
+      "es_MX": "Imágenes y contexto",
+      "fr_FR": "Images et contexte d’utilisation",
+      "ja": "画像と掲載箇所",
+      "ko_KR": "이미지와 사용 위치",
+      "pt_BR": "Imagens e contexto de uso",
+      "zh_CN": "图片与使用位置",
+      "hi_IN": "छवियाँ और संदर्भ"
+    },
+    {
+      "id": "seo_import",
+      "ru_RU": "Перенос настроек SEO",
+      "en_US": "Migrating SEO settings",
+      "de_DE": "SEO-Einstellungen übernehmen",
+      "en_GB": "Migrating SEO settings",
+      "es_ES": "Migración de ajustes SEO",
+      "es_MX": "Migrar la configuración de SEO",
+      "fr_FR": "Importer les réglages SEO",
+      "ja": "SEO 設定の移行",
+      "ko_KR": "SEO 설정 이전",
+      "pt_BR": "Migração de configurações de SEO",
+      "zh_CN": "迁移 SEO 设置",
+      "hi_IN": "SEO सेटिंग्स को स्थानांतरित किया जा रहा है"
+    },
+    {
+      "id": "content",
+      "ru_RU": "Качество содержимого",
+      "en_US": "Content quality",
+      "de_DE": "Qualität der Inhalte",
+      "en_GB": "Content quality",
+      "es_ES": "Calidad del contenido",
+      "es_MX": "Calidad del contenido",
+      "fr_FR": "Qualité du contenu",
+      "ja": "コンテンツの品質",
+      "ko_KR": "콘텐츠 품질",
+      "pt_BR": "Qualidade do conteúdo",
+      "zh_CN": "内容质量",
+      "hi_IN": "सामग्री की गुणवत्ता"
+    },
+    {
+      "id": "opportunities",
+      "ru_RU": "Возможности для содержимого",
+      "en_US": "Content opportunities",
+      "de_DE": "Themen und inhaltliche Lücken",
+      "en_GB": "Content opportunities",
+      "es_ES": "Oportunidades de contenido",
+      "es_MX": "Oportunidades de contenido",
+      "fr_FR": "Sujets à développer",
+      "ja": "コンテンツの改善候補",
+      "ko_KR": "콘텐츠 개선 기회",
+      "pt_BR": "Oportunidades de conteúdo",
+      "zh_CN": "内容选题",
+      "hi_IN": "सामग्री के अवसर"
+    },
+    {
+      "id": "graph",
+      "ru_RU": "Ссылки и связи страниц",
+      "en_US": "Links and page relationships",
+      "de_DE": "Links und Seitenbeziehungen",
+      "en_GB": "Links and page relationships",
+      "es_ES": "Enlaces y relaciones entre páginas",
+      "es_MX": "Enlaces y relaciones entre páginas",
+      "fr_FR": "Liens et maillage interne",
+      "ja": "リンクとページ間の関係",
+      "ko_KR": "링크와 페이지 간 관계",
+      "pt_BR": "Links e relações entre páginas",
+      "zh_CN": "链接与页面关系",
+      "hi_IN": "लिंक और पृष्ठ संबंध"
+    },
+    {
+      "id": "commerce",
+      "ru_RU": "Товарные данные",
+      "en_US": "Product data",
+      "de_DE": "Produktdaten",
+      "en_GB": "Product data",
+      "es_ES": "Datos de producto",
+      "es_MX": "Datos de producto",
+      "fr_FR": "Données produit",
+      "ja": "商品データ",
+      "ko_KR": "상품 데이터",
+      "pt_BR": "Dados de produtos",
+      "zh_CN": "商品数据",
+      "hi_IN": "उत्पाद डेटा"
+    },
+    {
+      "id": "languages",
+      "ru_RU": "Языки и переводы",
+      "en_US": "Languages and translations",
+      "de_DE": "Sprachen und Übersetzungen",
+      "en_GB": "Languages and translations",
+      "es_ES": "Idiomas y traducciones",
+      "es_MX": "Idiomas y traducciones",
+      "fr_FR": "Langues et traductions",
+      "ja": "言語と翻訳",
+      "ko_KR": "언어와 번역",
+      "pt_BR": "Idiomas e traduções",
+      "zh_CN": "语言与翻译",
+      "hi_IN": "भाषाएँ और अनुवाद"
+    },
+    {
+      "id": "organization",
+      "ru_RU": "Организации, люди и адреса",
+      "en_US": "Organizations, people, and locations",
+      "de_DE": "Organisationen, Personen und Standorte",
+      "en_GB": "Organisations, people, and locations",
+      "es_ES": "Organizaciones, personas y ubicaciones",
+      "es_MX": "Organizaciones, personas y ubicaciones",
+      "fr_FR": "Organismes, personnes et lieux",
+      "ja": "組織、人物、拠点",
+      "ko_KR": "조직, 인물, 사업장",
+      "pt_BR": "Organizações, pessoas e locais",
+      "zh_CN": "组织、人物与地点",
+      "hi_IN": "संगठन, लोग और स्थान"
+    },
+    {
+      "id": "connections",
+      "ru_RU": "Подключения к источникам",
+      "en_US": "Source connections",
+      "de_DE": "Datenquellen verbinden",
+      "en_GB": "Source connections",
+      "es_ES": "Conexiones con las fuentes",
+      "es_MX": "Conexiones con las fuentes",
+      "fr_FR": "Connexion aux sources",
+      "ja": "データソースの接続",
+      "ko_KR": "데이터 소스 연결",
+      "pt_BR": "Conexões com fontes de dados",
+      "zh_CN": "连接数据源",
+      "hi_IN": "स्रोत कनेक्शन"
+    },
+    {
+      "id": "index_notify",
+      "ru_RU": "Уведомления поисковым системам",
+      "en_US": "Search engine notifications",
+      "de_DE": "Suchmaschinen benachrichtigen",
+      "en_GB": "Search engine notifications",
+      "es_ES": "Notificaciones a buscadores",
+      "es_MX": "Notificaciones a buscadores",
+      "fr_FR": "Signaler des URL aux moteurs",
+      "ja": "検索エンジンへの通知",
+      "ko_KR": "검색 엔진 알림",
+      "pt_BR": "Avisos aos mecanismos de busca",
+      "zh_CN": "通知搜索引擎",
+      "hi_IN": "खोज इंजन अधिसूचनाएँ"
+    },
+    {
+      "id": "ai_readiness",
+      "ru_RU": "Наблюдения о поиске и ИИ",
+      "en_US": "Search and AI observations",
+      "de_DE": "Sichtbarkeit in Suche und KI-Antworten",
+      "en_GB": "Search and AI observations",
+      "es_ES": "Observaciones sobre búsquedas e IA",
+      "es_MX": "Observaciones sobre búsquedas e IA",
+      "fr_FR": "Suivi de la visibilité dans les moteurs et les IA",
+      "ja": "検索と AI の観測",
+      "ko_KR": "검색 및 AI 노출 관측",
+      "pt_BR": "Observações sobre busca e IA",
+      "zh_CN": "搜索与 AI 可见性",
+      "hi_IN": "खोज और AI अवलोकन"
+    },
+    {
+      "id": "external_data",
+      "ru_RU": "Внешние измерения",
+      "en_US": "External measurements",
+      "de_DE": "Externe Messwerte",
+      "en_GB": "External measurements",
+      "es_ES": "Mediciones externas",
+      "es_MX": "Mediciones externas",
+      "fr_FR": "Mesures externes",
+      "ja": "外部の測定データ",
+      "ko_KR": "외부 측정값",
+      "pt_BR": "Medições externas",
+      "zh_CN": "外部测量",
+      "hi_IN": "बाहरी माप"
+    },
+    {
+      "id": "ai_drafts",
+      "ru_RU": "Черновики с помощью ИИ",
+      "en_US": "AI-assisted drafts",
+      "de_DE": "Entwürfe mit KI erstellen",
+      "en_GB": "AI-assisted drafts",
+      "es_ES": "Borradores con IA",
+      "es_MX": "Borradores con IA",
+      "fr_FR": "Préparer un brouillon avec l’IA",
+      "ja": "AI による下書き",
+      "ko_KR": "AI 초안",
+      "pt_BR": "Rascunhos com IA",
+      "zh_CN": "AI 辅助草稿",
+      "hi_IN": "AI-सहायता प्राप्त मसौदा"
+    },
+    {
+      "id": "integrations",
+      "ru_RU": "Доступ через интеграции",
+      "en_US": "Integration access",
+      "de_DE": "Zugriff über Integrationen",
+      "en_GB": "Integration access",
+      "es_ES": "Acceso de las integraciones",
+      "es_MX": "Acceso de las integraciones",
+      "fr_FR": "Accès des intégrations",
+      "ja": "外部連携の権限",
+      "ko_KR": "외부 연동 권한",
+      "pt_BR": "Acesso de integrações",
+      "zh_CN": "集成权限",
+      "hi_IN": "एकीकरण पहुँच"
+    },
+    {
+      "id": "impact",
+      "ru_RU": "Область влияния изменения",
+      "en_US": "Change impact",
+      "de_DE": "Auswirkungen einer Änderung",
+      "en_GB": "Change impact",
+      "es_ES": "Alcance de los cambios",
+      "es_MX": "Alcance de los cambios",
+      "fr_FR": "Portée d’une modification",
+      "ja": "変更の影響範囲",
+      "ko_KR": "변경 영향 범위",
+      "pt_BR": "Impacto das alterações",
+      "zh_CN": "更改的影响范围",
+      "hi_IN": "परिवर्तन का प्रभाव"
+    },
+    {
+      "id": "measurement",
+      "ru_RU": "Проверяемые измерения",
+      "en_US": "Verifiable measurements",
+      "de_DE": "Messwerte nachvollziehen",
+      "en_GB": "Verifiable measurements",
+      "es_ES": "Comprobación de las métricas",
+      "es_MX": "Comprobación de las métricas",
+      "fr_FR": "Vérifier le calcul des indicateurs",
+      "ja": "指標の確かめ方",
+      "ko_KR": "지표 검증",
+      "pt_BR": "Como conferir as métricas",
+      "zh_CN": "核实指标",
+      "hi_IN": "सत्यापन योग्य माप"
+    },
+    {
+      "id": "release",
+      "ru_RU": "Версия и совместимость",
+      "en_US": "Version and compatibility",
+      "de_DE": "Version und Kompatibilität",
+      "en_GB": "Version and compatibility",
+      "es_ES": "Versión y compatibilidad",
+      "es_MX": "Versión y compatibilidad",
+      "fr_FR": "Version et compatibilité",
+      "ja": "バージョンと互換性",
+      "ko_KR": "버전과 호환성",
+      "pt_BR": "Versão e compatibilidade",
+      "zh_CN": "版本与兼容性",
+      "hi_IN": "संस्करण और संगतता"
+    },
+    {
+      "id": "documentation",
+      "ru_RU": "Справка и выгрузки",
+      "en_US": "Help and exports",
+      "de_DE": "Hilfe und Datenexport",
+      "en_GB": "Help and exports",
+      "es_ES": "Ayuda y exportaciones",
+      "es_MX": "Ayuda y exportaciones",
+      "fr_FR": "Aide et export des données",
+      "ja": "ヘルプとエクスポート",
+      "ko_KR": "도움말과 내보내기",
+      "pt_BR": "Ajuda e exportações",
+      "zh_CN": "帮助与导出",
+      "hi_IN": "सहायता और निर्यात"
+    },
+    {
+      "id": "editions",
+      "ru_RU": "Возможности редакций",
+      "en_US": "Edition features",
+      "de_DE": "Funktionen nach Edition",
+      "en_GB": "Edition features",
+      "es_ES": "Funciones por edición",
+      "es_MX": "Funciones por edición",
+      "fr_FR": "Fonctions par édition",
+      "ja": "エディション別の機能",
+      "ko_KR": "에디션별 기능",
+      "pt_BR": "Recursos por edição",
+      "zh_CN": "版本功能对照",
+      "hi_IN": "संस्करण की विशेषताएं"
+    },
+    {
+      "id": "promotion",
+      "de_DE": "Kostenlose Verbreitung und Anzeigen in Deutschland",
+      "en_GB": "Promoting a website in the UK",
+      "en_US": "Free promotion and paid ads in the United States",
+      "es_ES": "Promoción orgánica y anuncios en España",
+      "es_MX": "Promoción gratuita y anuncios en México",
+      "fr_FR": "Faire connaître son site en France",
+      "ja": "日本向けの集客",
+      "ko_KR": "한국 시장에서 홍보하기",
+      "pt_BR": "Divulgação gratuita e anúncios no Brasil",
+      "ru_RU": "Бесплатное продвижение и платная реклама в России",
+      "zh_CN": "在中国市场推广网站",
+      "hi_IN": "भारत में वेबसाइट का प्रचार"
+    },
+    {
+      "id": "sitemap_and_author",
+      "ru_RU": "HTML-карта сайта и карточка автора",
+      "en_US": "HTML sitemap and author card",
+      "en_GB": "HTML sitemap and author card",
+      "de_DE": "HTML-Sitemap und Autorenkarte",
+      "fr_FR": "Plan de site HTML et fiche d’auteur",
+      "es_ES": "Mapa del sitio HTML y ficha de autor",
+      "es_MX": "Mapa del sitio HTML y ficha de autor",
+      "pt_BR": "Mapa HTML do site e cartão do autor",
+      "zh_CN": "HTML 站点地图和作者卡片",
+      "ja": "HTML サイトマップと著者カード",
+      "ko_KR": "HTML 사이트맵과 작성자 카드",
+      "hi_IN": "HTML साइटमैप और लेखक कार्ड"
+    }
+  ],
+  "compatibility": {
+    "product_version": "1.1.0",
+    "environments": [
+      {
+        "wordpress": "7.1",
+        "php": "8.3.33",
+        "database": "mysql 8.4.12",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.3.33",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mysql 8.4.12",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.5.10",
+        "database": "mysql 8.4.12",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.5.10",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.0.4",
+        "php": "8.3.33",
+        "database": "mysql 8.4.12",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.0.4",
+        "php": "8.3.33",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.0.4",
+        "php": "8.4.25",
+        "database": "mysql 8.4.12",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.0.4",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.0.4",
+        "php": "8.5.10",
+        "database": "mysql 8.4.12",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.0.4",
+        "php": "8.5.10",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {}
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyone 2.9",
+        "plugins": {
+          "classic-editor": "1.7.0"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "hello-elementor 3.5.1",
+        "plugins": {
+          "elementor": "4.2.4"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "woocommerce": "11.1.0"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "polylang": "3.8.9"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "wp-super-cache": "3.1.3",
+          "wordfence": "9.0.1"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "wordpress-seo": "28.4"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "seo-by-rank-math": "1.0.278"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "all-in-one-seo-pack": "5.0.1.1"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "wp-seopress": "10.2"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "hello-elementor 3.5.1",
+        "plugins": {
+          "elementor": "4.2.4",
+          "seo-by-rank-math": "1.0.278"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "woocommerce": "11.1.0",
+          "wordpress-seo": "28.4"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "polylang": "3.8.9",
+          "wp-seopress": "10.2"
+        }
+      },
+      {
+        "wordpress": "7.1",
+        "php": "8.4.25",
+        "database": "mariadb 11.4.13",
+        "theme": "twentytwentyfive 1.5",
+        "plugins": {
+          "wp-super-cache": "3.1.3",
+          "wordfence": "9.0.1",
+          "seo-by-rank-math": "1.0.278"
+        }
+      }
+    ]
+  }
+}

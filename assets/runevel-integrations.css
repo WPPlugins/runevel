@@ -1,0 +1,16 @@
+.runevel-integrations { border-block: 1px solid #CBD5E1; margin-block: 24px; padding-block: 20px; min-width: 0; }
+.runevel-integrations dl div { margin-block: 8px; }
+.runevel-integrations dt { font-weight: 600; }
+.runevel-integrations dd { margin: 4px 0; overflow-wrap: anywhere; }
+.runevel-integrations code { overflow-wrap: anywhere; white-space: normal; }
+.runevel-integrations-form { display: flex; flex-direction: column; gap: 12px; max-width: 650px; margin-block: 16px; }
+.runevel-integrations-form > label:not(.runevel-integration-choice) { display: flex; flex-direction: column; gap: 6px; }
+.runevel-integrations input:not([type=checkbox]):not([type=hidden]) { width: 100%; min-width: 0; box-sizing: border-box; }
+.runevel-integrations fieldset { border: 1px solid #CBD5E1; padding: 12px; }
+.runevel-integrations legend { font-weight: 600; }
+.runevel-integrations .runevel-integration-choice { display: flex; align-items: flex-start; gap: 8px; margin-block: 8px; }
+.runevel-integration-choice input[type=checkbox] { flex-shrink: 0; margin-top: 4px; }
+.runevel-integrations button { align-self: flex-start; white-space: normal; max-width: 100%; }
+.runevel-integration-key, .runevel-integration-plan { border: 1px solid var(--runevel-border, #CBD5E1); border-radius: var(--runevel-panel-radius, 10px); background: #fff; margin-block: 16px; padding: 16px; min-width: 0; }
+.runevel-integrations pre { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100%; font-size: 12px; line-height: 1.6; }
+.runevel-integrations form[aria-busy=true] { opacity: .65; }

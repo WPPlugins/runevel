@@ -1,0 +1,30 @@
+.runevel-impact-form{display:grid;gap:12px;max-width:100%;margin:16px 0}
+.runevel-impact-form>label:not(.runevel-impact-choice){display:grid;gap:6px}
+.runevel-impact-form input:not([type=checkbox]),.runevel-impact-form select{max-width:100%;width:100%;box-sizing:border-box}
+.runevel-impact-choice{display:flex;align-items:flex-start;gap:8px;line-height:1.5}
+.runevel-impact-choice input{flex:0 0 auto;margin:4px 0 0}
+.runevel-impact-row{padding:12px 0;border-top:1px solid var(--runevel-border,#CBD5E1);min-width:0}
+.runevel-impact a,.runevel-impact code{overflow-wrap:anywhere}
+.runevel-impact-detail{margin:10px 0;min-width:0}
+.runevel-impact-detail summary{cursor:pointer;line-height:1.5}
+.runevel-impact-detail pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;padding:12px;background:var(--runevel-surface-muted,#F5F7FA);box-sizing:border-box}
+.runevel-impact-form[aria-busy=true]{opacity:.65}
+.runevel-impact-form [hidden]{display:none!important}
+.runevel-impact-diff{display:grid;gap:12px;margin:12px 0}
+.runevel-impact-change h4{margin:0 0 8px}
+.runevel-impact-pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.runevel-impact-pair>div{min-width:0;padding:12px;background:var(--runevel-surface-muted,#F5F7FA);border-radius:var(--runevel-panel-radius,10px)}
+.runevel-impact-pair>div>strong{display:block;margin-bottom:8px}
+.runevel-impact-pair pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 0}
+.runevel-impact-list{min-width:0;margin:24px 0}
+.runevel-impact-list>ul{margin:12px 0;padding:0;list-style:none}
+.runevel-impact-list>ul>li{padding:12px;border:1px solid var(--runevel-border,#CBD5E1);border-radius:var(--runevel-panel-radius,10px);margin:8px 0;min-width:0;overflow-wrap:anywhere}
+.runevel-impact-list li p{margin:8px 0 0}
+.runevel-impact-list pre{white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%}
+@media(max-width:600px){.runevel-impact-pair{grid-template-columns:minmax(0,1fr)}}
+
+#runevel-app #impact .runevel-impact-validation-summary{margin:16px 0;padding:12px 16px;border-left:3px solid var(--runevel-danger,#B91C1C);background:#FFF1F2}
+#runevel-app #impact .runevel-impact-validation-summary p{margin:0 0 8px}
+#runevel-app #impact .runevel-impact-validation-summary a{display:inline-flex;align-items:center;min-height:44px}
+#runevel-app #impact[data-runevel-state="validation_error"] [aria-invalid="true"]{border-color:var(--runevel-danger,#B91C1C)}
+#runevel-app #impact .runevel-impact-field-error{display:block;color:var(--runevel-danger,#B91C1C);font-size:14px;line-height:20px;margin-top:8px}
