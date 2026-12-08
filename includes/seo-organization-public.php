@@ -114,7 +114,26 @@ final class Runevel_Organization_Public
         return '<time datetime="' . esc_attr($value) . '">' . esc_html(wp_date((string) get_option('date_format'), $date->getTimestamp(), $zone)) . '</time>';
     }
 
-    public static function card(array $entity, bool $admin = false): string
+    private static function status_indicator(array $entity): string
+    {
+        if ($entity['kind'] !== 'Location' || $entity['timezone'] === '') { return ''; }
+        $zone = new DateTimeZone($entity['timezone']);
+        // An overnight interval can still be active on the day after a dated exception.
+        $yesterday = current_datetime()->setTimezone($zone)->modify('-1 day')->format('Y-m-d');
+        $periods = array_values(array_filter($entity['special_hours'] ?? array(),
+            static fn($period) => $period['through'] >= $yesterday));
+        if ($entity['hours'] === array() && $periods === array()) { return ''; }
+
+        $schedule = wp_json_encode(array('zone' => $entity['timezone'], 'weekly' => $entity['hours'], 'dates' => $periods,
+            'labels' => array('open' => Runevel_Copy::text('seo.organization.open_now'),
+                'closed' => Runevel_Copy::text('seo.organization.closed_now'))));
+        if (!is_string($schedule)) { return ''; }
+        wp_enqueue_script('runevel-location-hours-status', RUNEVEL_URL . 'assets/runevel-location-hours-status.js',
+            array(), RUNEVEL_VERSION, true);
+        return '<p class="runevel-contact-status" data-runevel-hours-status="' . esc_attr($schedule) . '" role="status" hidden></p>';
+    }
+
+    public static function card(array $entity, bool $admin = false, bool $show_status = false): string
     {
         $html = '<article class="runevel-contact-card" data-runevel-entity="' . esc_attr($entity['id']) . '">'
             . '<h3>' . esc_html(str_replace('&', '&amp;', (string) ($entity['name']))) . '</h3><dl>';
@@ -190,6 +209,7 @@ final class Runevel_Organization_Public
             $html .= self::detail('seo.organization.timezone', esc_html($entity['timezone']), $admin);
         }
         $html .= '</dl>';
+        if ($show_status) { $html .= self::status_indicator($entity); }
         if ($entity['map_url'] !== '' && $entity['map_consent'] && Runevel_Organization_Model::map_embed($entity['map_url'])) {
             $html .= '<iframe class="runevel-contact-map" title="' . esc_attr(Runevel_Copy::text('seo.organization.location') . ': ' . $entity['address'])
                 . '" src="' . esc_url(str_replace('&', '&amp;', (string) ($entity['map_url']))) . '" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-same-origin"></iframe>';
@@ -201,11 +221,12 @@ final class Runevel_Organization_Public
     {
         if (Runevel_Organization_Model::public_post((int) get_the_ID()) === null) { return ''; }
         // Both shortcode names retain the established attribute-filter contract.
-        $attributes = shortcode_atts(array('id' => ''), is_array($attributes) ? $attributes : array(), 'navira_contacts');
+        $attributes = shortcode_atts(array('id' => '', 'show_status' => ''), is_array($attributes) ? $attributes : array(), 'navira_contacts');
         $selected = self::contact_entities((string) $attributes['id'], self::entities());
         if (!$selected) { return ''; }
+        $show_status = ($attributes['show_status'] ?? null) === 'yes';
         return '<section class="runevel-public-contacts" aria-label="' . esc_attr(Runevel_Copy::text('seo.section.organization')) . '">'
-            . implode('', array_map(array(__CLASS__, 'card'), $selected)) . '</section>';
+            . implode('', array_map(static fn($entity) => self::card($entity, false, $show_status), $selected)) . '</section>';
     }
 
     public static function author($attributes = array()): string

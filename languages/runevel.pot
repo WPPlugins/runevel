@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Runevel 1.4.97\n"
+"Project-Id-Version: Runevel 1.4.98\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -8876,6 +8876,10 @@ msgctxt "seo.organization.closed"
 msgid "Closed on this day"
 msgstr ""
 
+msgctxt "seo.organization.closed_now"
+msgid "Closed now"
+msgstr ""
+
 msgctxt "seo.organization.closes"
 msgid "Closing time"
 msgstr ""
@@ -8992,6 +8996,10 @@ msgctxt "seo.organization.open"
 msgid "Scheduled opening"
 msgstr ""
 
+msgctxt "seo.organization.open_now"
+msgid "Open now"
+msgstr ""
+
 msgctxt "seo.organization.opens"
 msgid "Opening time"
 msgstr ""
@@ -9034,6 +9042,10 @@ msgstr ""
 
 msgctxt "seo.organization.special_through"
 msgid "End date, inclusive (optional)"
+msgstr ""
+
+msgctxt "seo.organization.status_shortcode"
+msgid "Contact card with opening status"
 msgstr ""
 
 msgctxt "seo.organization.telephone"

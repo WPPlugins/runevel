@@ -44730,6 +44730,57 @@
       "pt_BR": "Digite as horas no formato HH:MM e no fuso do horário de funcionamento. Selecione “Fechado neste dia” em dias sem expediente ou “Aberto 24 horas” para atendimento contínuo.",
       "hi_IN": "अनुसूची के समय क्षेत्र का उपयोग करके एच. एच.: एम. एम. प्रारूप में समय दर्ज करें। बंद दिन के लिए \"इस दिन बंद\" या पूरे दिन के उद्घाटन के लिए \"24 घंटे खोलें\" का चयन करें।"
     },
+    "seo.organization.open_now": {
+      "ru_RU": "Сейчас открыто",
+      "en_US": "Open now",
+      "en_GB": "Open now",
+      "group": "seo",
+      "kind": "text",
+      "params": [],
+      "zh_CN": "营业中",
+      "ja": "営業中",
+      "ko_KR": "영업 중",
+      "es_ES": "Abierto ahora",
+      "es_MX": "Abierto ahora",
+      "de_DE": "Jetzt geöffnet",
+      "fr_FR": "Ouvert actuellement",
+      "pt_BR": "Aberto agora",
+      "hi_IN": "अभी खुला है"
+    },
+    "seo.organization.closed_now": {
+      "ru_RU": "Сейчас закрыто",
+      "en_US": "Closed now",
+      "en_GB": "Closed now",
+      "group": "seo",
+      "kind": "text",
+      "params": [],
+      "zh_CN": "已打烊",
+      "ja": "営業時間外",
+      "ko_KR": "영업 종료",
+      "es_ES": "Cerrado ahora",
+      "es_MX": "Cerrado ahora",
+      "de_DE": "Jetzt geschlossen",
+      "fr_FR": "Fermé actuellement",
+      "pt_BR": "Fechado agora",
+      "hi_IN": "अभी बंद है"
+    },
+    "seo.organization.status_shortcode": {
+      "ru_RU": "Карточка со статусом работы",
+      "en_US": "Contact card with opening status",
+      "en_GB": "Contact card with opening status",
+      "group": "seo",
+      "kind": "text",
+      "params": [],
+      "zh_CN": "显示营业状态的联系卡片",
+      "ja": "営業状況付きの連絡先カード",
+      "ko_KR": "영업 상태가 표시되는 연락처 카드",
+      "es_ES": "Ficha de contacto con estado de apertura",
+      "es_MX": "Ficha de contacto con estado de apertura",
+      "de_DE": "Kontaktkarte mit Öffnungsstatus",
+      "fr_FR": "Fiche de contact avec statut d’ouverture",
+      "pt_BR": "Cartão de contato com status de funcionamento",
+      "hi_IN": "खुलने की स्थिति वाला संपर्क कार्ड"
+    },
     "seo.organization.special_hours": {
       "ru_RU": "Особый график",
       "en_US": "Special opening hours",
@@ -58896,7 +58947,7 @@
       "params": []
     }
   },
-  "message_count": 3427,
+  "message_count": 3430,
   "placements": [
     {
       "screen": "settings",
@@ -147989,6 +148040,9 @@
     "seo.organization.person_name",
     "seo.organization.same_as",
     "seo.organization.second_interval",
+    "seo.organization.open_now",
+    "seo.organization.closed_now",
+    "seo.organization.status_shortcode",
     "seo.organization.special_hours",
     "seo.organization.special_from",
     "seo.organization.special_through",
