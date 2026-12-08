@@ -33,7 +33,12 @@ final class Runevel_SEO_Content_Model
 
     private static function fold(string $value): string
     {
-        if (class_exists('Normalizer')) { $value = Normalizer::normalize($value, Normalizer::FORM_C) ?: $value; }
+        if (class_exists('Normalizer')) {
+            $value = Normalizer::normalize($value, Normalizer::FORM_C) ?: $value;
+        } elseif (str_contains($value, "\u{3099}") || str_contains($value, "\u{309a}")) {
+            require_once __DIR__ . '/seo-content-cjk.php';
+            $value = Runevel_SEO_CJK_Words::compose_kana($value);
+        }
         // Bounded Cyrillic NFC fallback; no global replacement of Russian endings.
         $value = str_replace(array("е\u{0308}", "Е\u{0308}", "и\u{0306}", "И\u{0306}"), array('ё', 'Ё', 'й', 'Й'), $value);
         return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8')
@@ -46,29 +51,76 @@ final class Runevel_SEO_Content_Model
         return $locale === 'zh_CN' || $locale === 'ja';
     }
 
-    /** Original UTF-8 offsets, including when case folding changes the byte length. */
-    private static function word_spans(string $text, string $locale): Generator
+    /** PHP can expose IntlBreakIterator while its ICU data omits the CJK dictionary. */
+    private static function cjk_backend(string $locale): string
     {
-        if (self::dictionary_breaks($locale) && class_exists('IntlBreakIterator')) {
+        static $backends = array();
+        if (isset($backends[$locale])) { return $backends[$locale]; }
+        if (class_exists('IntlBreakIterator')) {
+            $sample = $locale === 'ja' ? '寿司を食べる' : '我在北京学习中文';
+            if (iterator_count(self::icu_word_spans($sample, $locale)) > 1) {
+                return $backends[$locale] = 'icu';
+            }
+        }
+        require_once __DIR__ . '/seo-content-cjk.php';
+        return $backends[$locale] = Runevel_SEO_CJK_Words::bundled() !== null ? 'bundled' : 'literal';
+    }
+
+    private static function icu_word_spans(string $text, string $locale): Generator
+    {
+        $split = static function (string $value) use ($locale): Generator {
             $iterator = IntlBreakIterator::createWordInstance($locale);
-            $iterator->setText($text);
+            if ($iterator === null || !$iterator->setText($value)) { return; }
             $start = $iterator->first();
             while (($end = $iterator->next()) !== IntlBreakIterator::DONE) {
                 if ($iterator->getRuleStatus() >= IntlBreakIterator::WORD_NONE_LIMIT) {
-                    yield $start => substr($text, $start, $end - $start);
+                    yield $start => substr($value, $start, $end - $start);
                 }
                 $start = $end;
             }
-            return;
+        };
+        if (str_contains($text, "\u{3099}") || str_contains($text, "\u{309a}")) {
+            require_once __DIR__ . '/seo-content-cjk.php';
+            yield from Runevel_SEO_CJK_Words::canonical_spans($text, 0, $split);
+        } else {
+            yield from $split($text);
         }
-        // Without ICU, match Han and kana literally, keeping intervening Latin words intact.
-        $pattern = self::dictionary_breaks($locale)
-            ? '/[\p{Han}\p{Hiragana}\p{Katakana}]\p{M}*|(?:(?![\p{Han}\p{Hiragana}\p{Katakana}])[\p{L}\p{M}\p{N}])+(?:[\x{2019}\x{0027}-](?:(?![\p{Han}\p{Hiragana}\p{Katakana}])[\p{L}\p{M}\p{N}])+)*+/u'
-            : self::WORD_PATTERN;
+    }
+
+    /** Original UTF-8 offsets, including when case folding changes the byte length. */
+    private static function word_spans(string $text, string $locale): Generator
+    {
+        $pattern = self::WORD_PATTERN;
+        $dictionary = null;
+        if (self::dictionary_breaks($locale)) {
+            $backend = self::cjk_backend($locale);
+            if ($backend === 'icu') {
+                yield from self::icu_word_spans($text, $locale);
+                return;
+            }
+            $dictionary = Runevel_SEO_CJK_Words::bundled();
+            $range = Runevel_SEO_CJK_Words::CJK_RANGE;
+            $glyph = '[' . $range . ']';
+            $asian = $dictionary === null ? $glyph . '\p{M}*' : $glyph . '[' . $range . '\p{M}]*+';
+            $other = '(?:(?!' . $glyph . ')[\p{L}\p{M}\p{N}])';
+            $pattern = '/(?<asian>' . $asian . ')|' . $other . '++(?:[\x{2019}\x{0027}-]' . $other . '++)*+/u';
+        }
         $next = 0;
         while (preg_match($pattern, $text, $match, PREG_OFFSET_CAPTURE, $next) === 1) {
             [$word, $start] = $match[0];
-            yield $start => $word;
+            if (isset($match['asian']) && $match['asian'][1] >= 0) {
+                // Script_Extensions can classify CJK punctuation with the adjacent script.
+                $pieces = preg_split('/[^\p{L}\p{M}\p{N}]+/u', $word, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_OFFSET_CAPTURE);
+                foreach ($pieces ?: array() as [$piece, $offset]) {
+                    if ($dictionary !== null) {
+                        yield from $dictionary->spans($piece, $start + $offset);
+                    } else {
+                        yield $start + $offset => $piece;
+                    }
+                }
+            } else {
+                yield $start => $word;
+            }
             $next = $start + strlen($word);
         }
     }
@@ -268,7 +320,11 @@ final class Runevel_SEO_Content_Model
         $alternatives = $alternatives ?? self::phrase_alternatives($p, $locale);
         foreach ($blocks as $b) {
             $examples = array(); $word_base = 0;
-            foreach ($b['phrase_runs'] ?? array($b['text']) as $run) {
+            $runs = $b['phrase_runs'] ?? array($b['text']);
+            if (self::dictionary_breaks($locale)) {
+                $runs = array_merge(...array_map(static fn($run) => preg_split('/[。！？!?]+/u', $run, -1, PREG_SPLIT_NO_EMPTY) ?: array(), $runs));
+            }
+            foreach ($runs as $run) {
                 $tokens = self::words($run, $locale); $lemmas = array_map(static fn($w) => self::lemma($w, $locale), $tokens);
                 for ($i = 0; $i < count($tokens); ++$i) {
                     $exact = $phrase !== array() && array_slice($tokens, $i, count($phrase)) === $phrase;
@@ -521,7 +577,8 @@ final class Runevel_SEO_Content_Model
         if (is_wp_error($original) || is_wp_error($main)) { return is_wp_error($original) ? $original : $main; }
         // Attribute-only server parsing cannot certify visibility controlled by stylesheets.
         $visible_verified = $visibility !== null || !preg_match('/<style\b|<link\b|\bclass\s*=/i', $rendered);
-        $word_count_available = !self::dictionary_breaks($locale) || class_exists('IntlBreakIterator');
+        $word_break = self::dictionary_breaks($locale) ? self::cjk_backend($locale) : 'unicode';
+        $word_count_available = $word_break !== 'literal';
         $metrics = array('word_count' => $word_count_available ? 0 : null, 'sentence_count' => 0,
             'long_sentences' => $word_count_available ? 0 : null, 'paragraph_length' => $word_count_available ? 0 : null);
         $out = array('schema' => 'navira.content-observation.v1', 'locale' => $locale,
@@ -634,8 +691,12 @@ final class Runevel_SEO_Content_Model
             }
             $out['phrases'][] = $counts;
         }
-        $out['formulas'] = array('word_count' => self::dictionary_breaks($locale)
-            ? ($word_count_available ? 'word_count=|ICU_word_segments|' : 'word_count=unknown') : 'word_count=|UnicodeTokens|', 'sentence_count' => 'sentence_count=|locale_sentence_segments|',
+        $out['formulas'] = array('word_count' => match ($word_break) {
+            'icu' => 'word_count=|ICU_word_segments|',
+            'bundled' => 'word_count=|CJK_dictionary_segments|',
+            'literal' => 'word_count=unknown',
+            default => 'word_count=|UnicodeTokens|',
+        }, 'sentence_count' => 'sentence_count=|locale_sentence_segments|',
             'long_sentences' => 'long_sentences=Σ(words(sentence)>25)', 'paragraph_length' => 'paragraph_length=max(words(paragraph))',
             'exact_matches' => 'exact_matches=Σ(NFC_casefold_tokens==phrase_tokens)', 'normalized_matches' => $profiles
                 ? 'normalized_matches=Σ(tokens match focus or confirmed variant exactly or by dictionary word forms)'
